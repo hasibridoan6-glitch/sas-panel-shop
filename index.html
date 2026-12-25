@@ -174,6 +174,19 @@
             color: white; box-shadow: 0 8px 22px rgba(124, 108, 255, 0.35);
         }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(124, 108, 255, 0.48); }
+        .google-divider {
+            display: flex; align-items: center; gap: 10px;
+            margin: 14px 0; color: var(--text-muted); font-size: 12px;
+        }
+        .google-divider::before, .google-divider::after {
+            content: ""; flex: 1; height: 1px; background: rgba(148, 163, 184, 0.22);
+        }
+        .btn-google {
+            background: #ffffff; color: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+        }
+        .btn-google:hover { background: #f1f5f9; transform: translateY(-1px); }
         .btn-success { background: linear-gradient(135deg, #00d09c, #00b894); color: #051310; }
         .btn-danger { background: linear-gradient(135deg, #ff4d6d, #d63031); color: white; }
         .btn-warning { background: linear-gradient(135deg, #ffd166, #f4a261); color: #0b0f19; }
@@ -473,6 +486,11 @@
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Sign Up with Gmail</button>
             </form>
 
+            <div class="google-divider">OR</div>
+            <button type="button" id="google-login-btn" class="btn btn-google">
+                <i class="fa-brands fa-google" style="color: #ea4335;"></i> Continue with Google
+            </button>
+
             <div class="auth-switch">
                 <p id="switch-text">Don't have an account? <span onclick="window.toggleAuthMode()">Sign Up Now</span></p>
             </div>
@@ -699,10 +717,13 @@
         </main>
     </div>
 
-    <!-- ==================== FIREBASE FIRESTORE SDK ==================== -->
+    <!-- ==================== FIREBASE FIRESTORE & AUTH SDK ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+        import {
+            getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
         import {
             getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
             onSnapshot, query, where, runTransaction
@@ -722,7 +743,10 @@
         if (location.protocol !== 'file:') {
             try { getAnalytics(app); } catch (_) {}
         }
+        const auth = getAuth(app);
         const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
 
         const DEFAULT_CATEGORIES = ['NON ROOT', 'ROOT', 'IOS', 'PC'];
 
@@ -1043,6 +1067,73 @@
             if (currentUser && currentUser.role === 'admin') renderAdminFiles();
         });
 
+        async function syncGoogleUserAndLogin(user) {
+            if (!user || !user.email) return showToast('Google account email পাওয়া যায়নি!', true);
+            const email = user.email.trim().toLowerCase();
+            const userRef = doc(db, "users", email);
+            const snap = await getDoc(userRef);
+
+            if (!snap.exists()) {
+                const newUser = {
+                    name: user.displayName || email.split("@")[0],
+                    email,
+                    role: email === "admin@saspanel.com" ? "admin" : "user",
+                    balance: 0,
+                    provider: "google",
+                    uid: user.uid
+                };
+                await setDoc(userRef, newUser, { merge: true });
+                currentUser = newUser;
+            } else {
+                const existing = snap.data();
+                currentUser = {
+                    ...existing,
+                    name: existing.name || user.displayName || email.split("@")[0],
+                    email,
+                    provider: "google",
+                    uid: user.uid
+                };
+                await setDoc(userRef, {
+                    name: currentUser.name,
+                    provider: "google",
+                    uid: user.uid
+                }, { merge: true });
+            }
+            playLoginIntro(email);
+        }
+
+        document.getElementById('google-login-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('google-login-btn');
+            btn.disabled = true;
+            unlockAudioContext();
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                await syncGoogleUserAndLogin(result.user);
+            } catch (err) {
+                if (
+                    err.code === 'auth/popup-blocked' ||
+                    err.code === 'auth/operation-not-supported-in-this-environment'
+                ) {
+                    try {
+                        await signInWithRedirect(auth, googleProvider);
+                        return;
+                    } catch (redirErr) {
+                        showToast(redirErr.message || 'Google Sign-In failed!', true);
+                    }
+                } else if (err.code !== 'auth/popup-closed-by-user') {
+                    showToast(err.message || 'Google Sign-In failed!', true);
+                }
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        getRedirectResult(auth)
+            .then(async (result) => {
+                if (result?.user) await syncGoogleUserAndLogin(result.user);
+            })
+            .catch(() => {});
+
         let isLoginMode = true;
         window.toggleAuthMode = () => {
             isLoginMode = !isLoginMode;
@@ -1111,12 +1202,13 @@
             playLoginIntro(email);
         });
 
-        window.logout = () => {
+        window.logout = async () => {
             clearTimeout(introTimer);
             document.getElementById('intro-splash').classList.remove('show');
             unsubscribers.forEach(unsub => unsub());
             unsubscribers = [];
             currentUser = null;
+            try { await signOut(auth); } catch (_) {}
             document.getElementById('login-form').reset();
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('app-screen').style.display = 'none';
@@ -1207,7 +1299,7 @@
             await setDoc(doc(db, "categories", slug), { name: catName, order: cachedCategories.length }, { merge: true });
             activePanelCategory = catName;
             e.target.reset();
-            showToast(`"${catName}" category PANEL-এ যোগ হয়েছে!`);
+            showToast(`"${catName}" category PANEL-এ যোগ হয়েছে!`);
         });
 
         window.deleteCategory = async (catName) => {
@@ -1340,7 +1432,7 @@
             if (trx.length < 6) return showToast('Valid Transaction ID (TrxID) দিন!', true);
 
             const dupSnap = await getDocs(query(collection(db, "deposits"), where("trx", "==", trx)));
-            if (!dupSnap.empty) return showToast('এই TrxID আগে থেকেই ব্যবহার করা হয়েছে!', true);
+            if (!dupSnap.empty) return showToast('এই TrxID আগে থেকেই ব্যবহার করা হয়েছে!', true);
 
             await addDoc(collection(db, "deposits"), {
                 email: currentUser.email,
