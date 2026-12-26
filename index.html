@@ -252,6 +252,10 @@
         .stock-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
         .stock-ok { background: rgba(0, 208, 156, 0.18); color: var(--success); border: 1px solid rgba(0, 208, 156, 0.35); }
         .stock-out { background: rgba(255, 77, 109, 0.18); color: var(--danger); border: 1px solid rgba(255, 77, 109, 0.35); }
+        .discount-badge {
+            display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+            background: rgba(0, 229, 223, 0.18); color: var(--secondary); border: 1px solid rgba(0, 229, 223, 0.38);
+        }
         .platform-badge {
             display: inline-block; background: rgba(124, 108, 255, 0.24); color: #f1f5f9;
             padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
@@ -264,6 +268,7 @@
             font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 8px;
             background: rgba(124, 108, 255, 0.22); color: #f1f5f9; border: 1px solid rgba(124, 108, 255, 0.42);
         }
+        .strike-price { text-decoration: line-through; color: var(--text-muted); font-size: 13px; margin-left: 6px; font-weight: 500; }
         .product-price { font-size: 20px; font-weight: 800; color: var(--warning); margin-bottom: 14px; }
         .file-link-box {
             background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.28);
@@ -471,7 +476,7 @@ KEY-333"></textarea></div>
                 <li><a onclick="window.showSection('files')" id="nav-files"><i class="fa-solid fa-file-arrow-down"></i> Files (EXE / APK)</a></li>
                 <li><a onclick="window.showSection('add-money')" id="nav-add-money"><i class="fa-solid fa-wallet"></i> Add Money</a></li>
                 <li><a onclick="window.showSection('orders')" id="nav-orders"><i class="fa-solid fa-box-open"></i> My Orders</a></li>
-                <li id="reseller-menu-item" style="display: none;"><a onclick="window.showSection('reseller')" id="nav-reseller" style="color: var(--secondary);"><i class="fa-solid fa-user-tie"></i> Reseller Panel</a></li>
+                <li id="reseller-menu-item" style="display: none;"><a onclick="window.showSection('reseller')" id="nav-reseller" style="color: var(--secondary);"><i class="fa-solid fa-store"></i> Reseller Shop</a></li>
                 <li id="admin-menu-item" style="display: none;"><a onclick="window.showSection('admin')" id="nav-admin" style="color: var(--accent);"><i class="fa-solid fa-shield-halved"></i> Main Admin</a></li>
                 <li class="nav-logout"><a onclick="window.logout()" style="color: var(--danger); font-weight: 600;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
             </ul>
@@ -562,21 +567,19 @@ KEY-333"></textarea></div>
             </section>
 
             <section id="section-reseller" class="section">
-                <div class="card-panel"><h3><i class="fa-solid fa-user-tie" style="color: var(--secondary);"></i> Reseller Access & Device Lock</h3><p id="reseller-status-info" style="color: var(--text-muted); font-size: 13px; margin-top: 8px; line-height: 1.7;"></p></div>
                 <div class="card-panel">
-                    <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Quick Add Panel (Reseller)</h3>
-                    <form id="reseller-add-product-form" class="form-grid">
-                        <input type="text" id="res-prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <select id="res-prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="PHONE">PHONE</option><option value="PC">PC</option></select>
-                        <select id="res-prod-cat" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></select>
-                        <select id="res-prod-stock-status" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="IN_STOCK">In Stock</option><option value="STOCK_OUT">Stock Out</option></select>
-                        <input type="number" id="res-prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <input type="text" id="res-prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <input type="text" id="res-prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <textarea id="res-prod-keys" rows="2" placeholder="Keys / Login Info (1 per line)" required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></textarea>
-                        <button type="submit" class="btn btn-primary">Add Panel</button>
-                    </form>
+                    <h3><i class="fa-solid fa-store" style="color: var(--secondary);"></i> Reseller Shop (Auto 30% Off Main Panel Price)</h3>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 6px;">Main Admin যে প্যানেল ও দাম সেট করবে, Reseller Shop-এ সেগুলো স্বয়ংক্রিয়ভাবে <b>30% ছাড়ে</b> দেখাবে। নতুন প্যানেল অ্যাড করার সুযোগ Reseller-দের নেই।</p>
+                    <p id="reseller-status-info" style="color: var(--text-muted); font-size: 12px; margin-top: 8px; line-height: 1.7;"></p>
                 </div>
+                <div class="panel-tabs" id="reseller-tabs-container" role="tablist" aria-label="Reseller Panel Categories"></div>
+                <div class="shop-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="reseller-search-input" placeholder="Search reseller panels..." oninput="window.renderResellerShop()">
+                    </div>
+                </div>
+                <div class="products-grid" id="reseller-products-container"></div>
             </section>
 
             <section id="section-admin" class="section">
@@ -755,11 +758,16 @@ KEY-333"></textarea></div>
 
         const DEFAULT_CATEGORIES = ['NON ROOT', 'ROOT', 'IOS', 'PC'];
         const DEVICE_STORAGE_KEY = 'sas_panel_device_id_v1';
+        const RESELLER_DISCOUNT_RATE = 0.30;
 
         let currentUser = null, cachedCategories = [...DEFAULT_CATEGORIES], cachedProducts = [], cachedFiles = [], cachedNotices = [], cachedOrders = [];
         let cachedSettings = { bkash: "01700-000000", nagad: "01800-000000", rocket: "01900-000000", linkTitle: "", linkUrl: "", videoUrl: "" };
-        let unsubscribers = [], sfxCtx = null, pendingBuyProduct = null, selectedPlanIndex = 0, activePanelCategory = 'ROOT', adminPlatformFilter = 'ALL', activeReceipt = null;
+        let unsubscribers = [], sfxCtx = null, pendingBuyProduct = null, pendingBuyMode = 'user', selectedPlanIndex = 0, activePanelCategory = 'ROOT', activeResellerCategory = 'ROOT', adminPlatformFilter = 'ALL', activeReceipt = null;
         let introTimer = null, popupTimer = null, expiryInterval = null, isLoggingIn = false, isPurchasing = false;
+
+        function isResellerUser() { return Boolean(currentUser && currentUser.role === 'reseller'); }
+        function getResellerPrice(price) { return Math.max(1, Math.round(Number(price || 0) * (1 - RESELLER_DISCOUNT_RATE))); }
+        function getEffectivePlanPrice(price, mode) { return mode === 'reseller' ? getResellerPrice(price) : Number(price || 0); }
 
         function getDeviceId() {
             let id = localStorage.getItem(DEVICE_STORAGE_KEY);
@@ -919,7 +927,8 @@ KEY-333"></textarea></div>
 
         function syncCategorySelects(selectedEditValue = null) {
             const optionsHtml = cachedCategories.map(c => `<option value="${c}">${c}</option>`).join('');
-            ['prod-cat', 'res-prod-cat'].forEach(id => { const el = document.getElementById(id); if (el) { const prev = el.value; el.innerHTML = optionsHtml; if (cachedCategories.includes(prev)) el.value = prev; } });
+            const prodCat = document.getElementById('prod-cat');
+            if (prodCat) { const prev = prodCat.value; prodCat.innerHTML = optionsHtml; if (cachedCategories.includes(prev)) prodCat.value = prev; }
             const editSelect = document.getElementById('edit-prod-cat');
             if (editSelect) { editSelect.innerHTML = optionsHtml; if (selectedEditValue && cachedCategories.includes(selectedEditValue)) editSelect.value = selectedEditValue; }
         }
@@ -929,6 +938,13 @@ KEY-333"></textarea></div>
             if (!cachedCategories.includes(activePanelCategory)) activePanelCategory = cachedCategories[0] || 'ROOT';
             container.innerHTML = cachedCategories.map(cat => `<button type="button" class="panel-tab-btn ${cat === activePanelCategory ? 'active' : ''}" onclick="window.selectPanelCategory('${cat.replace(/'/g, "\\'")}')"><i class="fa-solid ${getCategoryIcon(cat)}"></i> ${cat}</button>`).join('');
             if (document.getElementById('section-shop')?.classList.contains('active')) document.getElementById('page-title').textContent = `PANEL • ${activePanelCategory}`;
+
+            const resContainer = document.getElementById('reseller-tabs-container');
+            if (resContainer) {
+                if (!cachedCategories.includes(activeResellerCategory)) activeResellerCategory = cachedCategories[0] || 'ROOT';
+                resContainer.innerHTML = cachedCategories.map(cat => `<button type="button" class="panel-tab-btn ${cat === activeResellerCategory ? 'active' : ''}" onclick="window.selectResellerCategory('${cat.replace(/'/g, "\\'")}')"><i class="fa-solid ${getCategoryIcon(cat)}"></i> ${cat}</button>`).join('');
+                if (document.getElementById('section-reseller')?.classList.contains('active')) document.getElementById('page-title').textContent = `Reseller Shop • ${activeResellerCategory}`;
+            }
         }
 
         function renderAdminCategories() {
@@ -981,7 +997,7 @@ KEY-333"></textarea></div>
         onSnapshot(collection(db, "categories"), (snap) => {
             const fromDb = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 999) - (b.order ?? 999)).map(d => normalizeCategory(d.name || d.id));
             const merged = [...DEFAULT_CATEGORIES]; fromDb.forEach(c => { if (!merged.includes(c)) merged.push(c); });
-            cachedCategories = merged; renderPanelTabs(); syncCategorySelects(); window.renderProducts();
+            cachedCategories = merged; renderPanelTabs(); syncCategorySelects(); window.renderProducts(); window.renderResellerShop();
             if (currentUser && currentUser.role === 'admin') renderAdminCategories();
         });
 
@@ -1006,7 +1022,8 @@ KEY-333"></textarea></div>
         onSnapshot(collection(db, "products"), (snap) => {
             cachedProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             document.getElementById('stat-products').textContent = cachedProducts.length;
-            window.renderProducts(); if (currentUser && currentUser.role === 'admin') renderAdminProducts();
+            window.renderProducts(); window.renderResellerShop();
+            if (currentUser && currentUser.role === 'admin') renderAdminProducts();
         });
 
         onSnapshot(collection(db, "files"), (snap) => {
@@ -1059,13 +1076,17 @@ KEY-333"></textarea></div>
         };
 
         window.showSection = (sectionId) => {
+            if (sectionId === 'reseller' && !isResellerUser() && currentUser?.role !== 'admin') {
+                return showToast('Reseller access required!', true);
+            }
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
             document.getElementById(`section-${sectionId}`).classList.add('active'); document.getElementById(`nav-${sectionId}`)?.classList.add('active');
-            const titles = { dashboard: 'Dashboard', shop: `PANEL • ${activePanelCategory}`, files: 'Files (EXE / APK)', 'add-money': 'Add Money', orders: 'My Orders', reseller: 'Reseller Panel', admin: 'Main Admin Panel' };
+            const titles = { dashboard: 'Dashboard', shop: `PANEL • ${activePanelCategory}`, files: 'Files (EXE / APK)', 'add-money': 'Add Money', orders: 'My Orders', reseller: `Reseller Shop • ${activeResellerCategory}`, admin: 'Main Admin Panel' };
             document.getElementById('page-title').textContent = titles[sectionId]; document.getElementById('sidebar').classList.remove('open');
         };
 
         window.selectPanelCategory = (category) => { activePanelCategory = normalizeCategory(category); renderPanelTabs(); document.getElementById('page-title').textContent = `PANEL • ${activePanelCategory}`; window.renderProducts(); };
+        window.selectResellerCategory = (category) => { activeResellerCategory = normalizeCategory(category); renderPanelTabs(); document.getElementById('page-title').textContent = `Reseller Shop • ${activeResellerCategory}`; window.renderResellerShop(); };
         window.setAdminPlatformFilter = (platform) => { adminPlatformFilter = platform; ['ALL', 'PHONE', 'PC'].forEach(p => document.getElementById(`filter-tab-${p}`)?.classList.toggle('active', p === platform)); renderAdminProducts(); };
         window.toggleSidebar = () => document.getElementById('sidebar').classList.toggle('open');
 
@@ -1098,8 +1119,8 @@ KEY-333"></textarea></div>
             document.getElementById('auth-screen').style.display = 'none'; document.getElementById('app-screen').style.display = 'block';
             const isAdmin = currentUser.role === 'admin', isReseller = currentUser.role === 'reseller';
             document.getElementById('admin-menu-item').style.display = isAdmin ? 'block' : 'none'; document.getElementById('reseller-menu-item').style.display = isReseller ? 'block' : 'none';
-            document.getElementById('role-label').textContent = isAdmin ? 'Main Administrator' : (isReseller ? 'Reseller Panel' : 'Customer Panel');
-            renderPanelTabs(); syncCategorySelects(); window.showSection('shop');
+            document.getElementById('role-label').textContent = isAdmin ? 'Main Administrator' : (isReseller ? 'Reseller (30% Off)' : 'Customer Panel');
+            renderPanelTabs(); syncCategorySelects(); window.renderResellerShop(); window.showSection('shop');
 
             clearInterval(expiryInterval);
             if (isReseller) {
@@ -1117,7 +1138,7 @@ KEY-333"></textarea></div>
                     if (latest.status === 'expired' || (exp > 0 && Date.now() >= exp)) { await forceAutoLogout('Reseller duration expired! Auto logged out.'); return; }
                     if (latest.lockedDeviceId && latest.lockedDeviceId !== getDeviceId()) { await forceAutoLogout('Login limit reached! Logged out from this device.'); return; }
                     const badge = document.getElementById('reseller-expiry-badge'), remDays = Math.max(0, Math.ceil((exp - Date.now()) / (1000 * 60 * 60 * 24)));
-                    badge.textContent = `Reseller: ${remDays}d left`; badge.style.display = 'inline-block';
+                    badge.textContent = `Reseller: ${remDays}d left • 30% Off`; badge.style.display = 'inline-block';
                     document.getElementById('reseller-status-info').textContent = `Expires: ${exp ? new Date(exp).toLocaleString() : 'N/A'} | Locked Device ID: ${latest.lockedDeviceId || 'Will lock on first login'}`;
                 }
                 currentUser = latest; document.getElementById('display-username').textContent = currentUser.name; document.getElementById('user-balance').textContent = currentUser.balance; document.getElementById('stat-balance').textContent = currentUser.balance;
@@ -1164,36 +1185,47 @@ KEY-333"></textarea></div>
         window.extendResellerDays = async (email, addDays) => { const ref = doc(db, "users", email), snap = await getDoc(ref); if (!snap.exists()) return; await updateDoc(ref, { expiresAt: Math.max(Date.now(), Number(snap.data().expiresAt || 0)) + addDays * 86400000, status: 'active' }); showToast(`Extended ${email} by +${addDays} days!`); };
         window.revokeReseller = async (email) => { await updateDoc(doc(db, "users", email), { status: 'expired', expiresAt: Date.now() - 1000 }); showToast(`Revoked ${email}!`, true); };
 
-        document.getElementById('reseller-add-product-form').addEventListener('submit', async (e) => {
-            e.preventDefault(); if (!currentUser || currentUser.role !== 'reseller') return showToast('Reseller access required!', true);
-            const keyPool = parseKeyLines(document.getElementById('res-prod-keys').value); if (!keyPool.length) return showToast('At least 1 key required!', true);
-            await addDoc(collection(db, "products"), { name: document.getElementById('res-prod-name').value.trim(), platform: document.getElementById('res-prod-platform').value, category: normalizeCategory(document.getElementById('res-prod-cat').value), stockStatus: document.getElementById('res-prod-stock-status').value, price: parseInt(document.getElementById('res-prod-price').value, 10), plansText: document.getElementById('res-prod-plans').value.trim(), desc: document.getElementById('res-prod-desc').value.trim(), keyPool, secret: keyPool[0], createdBy: currentUser.email });
-            e.target.reset(); showToast('Panel added!');
-        });
-
-        document.getElementById('add-category-form').addEventListener('submit', async (e) => { e.preventDefault(); const catName = normalizeCategory(document.getElementById('new-cat-name').value); if (!catName) return; await setDoc(doc(db, "categories", catName.toLowerCase().replace(/[^a-z0-9]+/g, '-')), { name: catName, order: cachedCategories.length }, { merge: true }); activePanelCategory = catName; e.target.reset(); showToast(`"${catName}" category added!`); });
-        window.deleteCategory = async (catName) => { const norm = normalizeCategory(catName); if (DEFAULT_CATEGORIES.includes(norm)) return showToast('Default category delete করা যাবে না!', true); await deleteDoc(doc(db, "categories", norm.toLowerCase().replace(/[^a-z0-9]+/g, '-'))); if (activePanelCategory === norm) activePanelCategory = 'ROOT'; showToast(`"${norm}" deleted!`, true); };
+        document.getElementById('add-category-form').addEventListener('submit', async (e) => { e.preventDefault(); const catName = normalizeCategory(document.getElementById('new-cat-name').value); if (!catName) return; await setDoc(doc(db, "categories", catName.toLowerCase().replace(/[^a-z0-9]+/g, '-')), { name: catName, order: cachedCategories.length }, { merge: true }); activePanelCategory = catName; activeResellerCategory = catName; e.target.reset(); showToast(`"${catName}" category added!`); });
+        window.deleteCategory = async (catName) => { const norm = normalizeCategory(catName); if (DEFAULT_CATEGORIES.includes(norm)) return showToast('Default category delete করা যাবে না!', true); await deleteDoc(doc(db, "categories", norm.toLowerCase().replace(/[^a-z0-9]+/g, '-'))); if (activePanelCategory === norm) activePanelCategory = 'ROOT'; if (activeResellerCategory === norm) activeResellerCategory = 'ROOT'; showToast(`"${norm}" deleted!`, true); };
 
         window.renderProducts = () => {
             const container = document.getElementById('products-container'), qText = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
             const filtered = cachedProducts.filter(p => normalizeCategory(p.category) === activePanelCategory && (!qText || String(p.name || '').toLowerCase().includes(qText) || String(p.desc || '').toLowerCase().includes(qText)));
             container.innerHTML = filtered.length ? filtered.map(p => {
                 const plans = parsePlans(p), minPrice = Math.min(...plans.map(x => x.price)), cat = normalizeCategory(p.category), plat = inferPlatform(p), inStock = getStockStatus(p) === 'IN_STOCK';
-                return `<div class="product-card"><div><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:10px;"><span class="product-badge" style="margin-bottom:0;">${cat}</span><span class="platform-badge"><i class="fa-solid ${plat === 'PC' ? 'fa-desktop' : 'fa-mobile-screen-button'}"></i> ${plat}</span><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></div><h3 class="product-title">${p.name}</h3><p class="product-desc">${p.desc || 'Instant automated delivery.'}</p><div class="plan-chips">${plans.map(pl => `<span class="plan-chip">${pl.label}: ৳${pl.price}</span>`).join('')}</div></div><div><div class="product-price">From ৳ ${minPrice}</div><button class="btn btn-primary" ${!inStock ? 'disabled' : ''} onclick="window.openBuyModal('${p.id}')"><i class="fa-solid fa-cart-shopping"></i> ${inStock ? 'Buy Now' : 'Stock Out'}</button></div></div>`;
+                return `<div class="product-card"><div><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:10px;"><span class="product-badge" style="margin-bottom:0;">${cat}</span><span class="platform-badge"><i class="fa-solid ${plat === 'PC' ? 'fa-desktop' : 'fa-mobile-screen-button'}"></i> ${plat}</span><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></div><h3 class="product-title">${p.name}</h3><p class="product-desc">${p.desc || 'Instant automated delivery.'}</p><div class="plan-chips">${plans.map(pl => `<span class="plan-chip">${pl.label}: ৳${pl.price}</span>`).join('')}</div></div><div><div class="product-price">From ৳ ${minPrice}</div><button class="btn btn-primary" ${!inStock ? 'disabled' : ''} onclick="window.openBuyModal('${p.id}', 'user')"><i class="fa-solid fa-cart-shopping"></i> ${inStock ? 'Buy Now' : 'Stock Out'}</button></div></div>`;
             }).join('') : `<div class="card-panel"><p style="color:var(--text-muted);">No matching <b>${activePanelCategory}</b> panels found.</p></div>`;
         };
 
-        window.openBuyModal = (productId) => {
+        window.renderResellerShop = () => {
+            const container = document.getElementById('reseller-products-container');
+            if (!container) return;
+            const qText = (document.getElementById('reseller-search-input')?.value || '').trim().toLowerCase();
+            const filtered = cachedProducts.filter(p => normalizeCategory(p.category) === activeResellerCategory && (!qText || String(p.name || '').toLowerCase().includes(qText) || String(p.desc || '').toLowerCase().includes(qText)));
+            container.innerHTML = filtered.length ? filtered.map(p => {
+                const plans = parsePlans(p), minMain = Math.min(...plans.map(x => x.price)), minReseller = getResellerPrice(minMain), cat = normalizeCategory(p.category), plat = inferPlatform(p), inStock = getStockStatus(p) === 'IN_STOCK';
+                return `<div class="product-card"><div><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:10px;"><span class="product-badge" style="margin-bottom:0;">${cat}</span><span class="platform-badge"><i class="fa-solid ${plat === 'PC' ? 'fa-desktop' : 'fa-mobile-screen-button'}"></i> ${plat}</span><span class="discount-badge">30% OFF</span><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></div><h3 class="product-title">${p.name}</h3><p class="product-desc">${p.desc || 'Instant automated delivery.'}</p><div class="plan-chips">${plans.map(pl => `<span class="plan-chip">${pl.label}: ৳${getResellerPrice(pl.price)} <span class="strike-price">৳${pl.price}</span></span>`).join('')}</div></div><div><div class="product-price">From ৳ ${minReseller} <span class="strike-price">৳${minMain}</span></div><button class="btn btn-success" ${!inStock ? 'disabled' : ''} onclick="window.openBuyModal('${p.id}', 'reseller')"><i class="fa-solid fa-tag"></i> ${inStock ? 'Buy at 30% Off' : 'Stock Out'}</button></div></div>`;
+            }).join('') : `<div class="card-panel"><p style="color:var(--text-muted);">No matching <b>${activeResellerCategory}</b> panels in Reseller Shop.</p></div>`;
+        };
+
+        window.openBuyModal = (productId, mode = 'user') => {
             const product = cachedProducts.find(p => p.id === productId); if (!product) return;
-            pendingBuyProduct = product; selectedPlanIndex = 0;
+            pendingBuyProduct = product; pendingBuyMode = (mode === 'reseller' && (isResellerUser() || currentUser?.role === 'admin')) ? 'reseller' : 'user';
+            selectedPlanIndex = 0;
             const inStock = getStockStatus(product) === 'IN_STOCK';
-            document.getElementById('buy-modal-product-name').textContent = `${product.name} • ${normalizeCategory(product.category)} (${inStock ? 'In Stock' : 'Stock Out'})`;
+            document.getElementById('buy-modal-product-name').textContent = `${product.name} • ${normalizeCategory(product.category)} (${pendingBuyMode === 'reseller' ? 'Reseller 30% Off' : 'Main Price'} • ${inStock ? 'In Stock' : 'Stock Out'})`;
             renderBuyDurationList(); document.getElementById('buy-plan-modal').style.display = 'flex';
         };
 
         function renderBuyDurationList() {
             if (!pendingBuyProduct) return; const plans = parsePlans(pendingBuyProduct);
-            document.getElementById('buy-duration-list').innerHTML = plans.map((pl, idx) => `<div class="duration-option ${idx === selectedPlanIndex ? 'active' : ''}" onclick="window.selectBuyPlan(${idx})"><span style="font-weight: 600;"><i class="fa-regular fa-calendar-check" style="color: var(--secondary);"></i> ${pl.label}</span><span style="font-weight: 700; color: var(--warning);">৳ ${pl.price}</span></div>`).join('');
+            document.getElementById('buy-duration-list').innerHTML = plans.map((pl, idx) => {
+                const effPrice = getEffectivePlanPrice(pl.price, pendingBuyMode);
+                const priceHtml = pendingBuyMode === 'reseller'
+                    ? `<span style="font-weight: 700; color: var(--success);">৳ ${effPrice} <span class="strike-price">৳${pl.price}</span></span>`
+                    : `<span style="font-weight: 700; color: var(--warning);">৳ ${effPrice}</span>`;
+                return `<div class="duration-option ${idx === selectedPlanIndex ? 'active' : ''}" onclick="window.selectBuyPlan(${idx})"><span style="font-weight: 600;"><i class="fa-regular fa-calendar-check" style="color: var(--secondary);"></i> ${pl.label}</span>${priceHtml}</div>`;
+            }).join('');
         }
 
         window.selectBuyPlan = (idx) => { selectedPlanIndex = idx; renderBuyDurationList(); };
@@ -1219,6 +1251,7 @@ KEY-333"></textarea></div>
             if (!pendingBuyProduct || !currentUser || isPurchasing) return;
             const plan = parsePlans(pendingBuyProduct)[selectedPlanIndex] || parsePlans(pendingBuyProduct)[0], prodRef = doc(db, "products", pendingBuyProduct.id), userRef = doc(db, "users", currentUser.email), orderRef = doc(collection(db, "orders"));
             const orderId = 'SAS-' + Date.now().toString(36).toUpperCase(), dateStr = new Date().toLocaleDateString(), cat = normalizeCategory(pendingBuyProduct.category);
+            const chargePrice = getEffectivePlanPrice(plan.price, pendingBuyMode);
             isPurchasing = true; const btn = document.getElementById('confirm-buy-btn'); btn.disabled = true;
             try {
                 let assignedKey = '';
@@ -1227,16 +1260,16 @@ KEY-333"></textarea></div>
                     if (!uSnap.exists() || !pSnap.exists()) throw new Error('Account or panel not found');
                     const pData = pSnap.data();
                     if (getStockStatus(pData) !== 'IN_STOCK') throw new Error('Stock Out! Admin has disabled this panel.');
-                    const bal = Number(uSnap.data().balance || 0); if (bal < plan.price) throw new Error(`Insufficient Balance! Need ৳${plan.price}.`);
+                    const bal = Number(uSnap.data().balance || 0); if (bal < chargePrice) throw new Error(`Insufficient Balance! Need ৳${chargePrice}.`);
                     const pool = getKeyPool(pData);
                     assignedKey = pool[0] || String(pData.lastKey || pData.secret || 'DELIVERED-BY-ADMIN');
                     const remaining = pool.length > 1 ? pool.slice(1) : pool;
-                    tx.update(userRef, { balance: bal - plan.price });
+                    tx.update(userRef, { balance: bal - chargePrice });
                     tx.update(prodRef, { keyPool: remaining, secret: assignedKey, lastKey: assignedKey });
-                    tx.set(orderRef, { orderId, email: currentUser.email, productName: `${pendingBuyProduct.name} (${cat})`, duration: plan.label, price: plan.price, secret: assignedKey, date: dateStr, createdAt: Date.now() });
+                    tx.set(orderRef, { orderId, email: currentUser.email, productName: `${pendingBuyProduct.name} (${cat})${pendingBuyMode === 'reseller' ? ' [Reseller 30% Off]' : ''}`, duration: plan.label, price: chargePrice, secret: assignedKey, date: dateStr, createdAt: Date.now() });
                 });
-                const boughtName = `${pendingBuyProduct.name} (${cat})`; window.closeBuyModal();
-                showPurchasePopup(`${boughtName} • ${orderId}`); openReceiptModal({ orderId, productName: boughtName, duration: plan.label, price: plan.price, date: dateStr, secret: assignedKey });
+                const boughtName = `${pendingBuyProduct.name} (${cat})${pendingBuyMode === 'reseller' ? ' [Reseller 30% Off]' : ''}`; window.closeBuyModal();
+                showPurchasePopup(`${boughtName} • ${orderId}`); openReceiptModal({ orderId, productName: boughtName, duration: plan.label, price: chargePrice, date: dateStr, secret: assignedKey });
             } catch (err) { showToast(err.message || 'Purchase failed!', true); }
             finally { isPurchasing = false; btn.disabled = false; }
         });
