@@ -409,10 +409,17 @@
                     </select>
                 </div>
                 <div class="input-group"><label>Panel Category</label><select id="edit-prod-cat" required></select></div>
+                <div class="input-group">
+                    <label>Stock Status (Manual Admin Control)</label>
+                    <select id="edit-prod-stock-status" required>
+                        <option value="IN_STOCK">In Stock</option>
+                        <option value="STOCK_OUT">Stock Out</option>
+                    </select>
+                </div>
                 <div class="input-group"><label>Base Price (BDT)</label><input type="number" id="edit-prod-price" min="1" required></div>
                 <div class="input-group"><label>Durations (e.g. 10 Days:500, 30 Days:1500)</label><input type="text" id="edit-prod-plans" required></div>
                 <div class="input-group"><label>Description</label><input type="text" id="edit-prod-desc" required></div>
-                <div class="input-group"><label>Bulk Key Pool (1 Key per line)</label><textarea id="edit-prod-keys" rows="4" placeholder="KEY-111
+                <div class="input-group"><label>Key Pool / Login Info (1 per line)</label><textarea id="edit-prod-keys" rows="4" placeholder="KEY-111
 KEY-222
 KEY-333"></textarea></div>
                 <div style="display: flex; gap: 10px;">
@@ -562,10 +569,11 @@ KEY-333"></textarea></div>
                         <input type="text" id="res-prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <select id="res-prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="PHONE">PHONE</option><option value="PC">PC</option></select>
                         <select id="res-prod-cat" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></select>
+                        <select id="res-prod-stock-status" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="IN_STOCK">In Stock</option><option value="STOCK_OUT">Stock Out</option></select>
                         <input type="number" id="res-prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="text" id="res-prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="text" id="res-prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <textarea id="res-prod-keys" rows="2" placeholder="Bulk Keys (1 per line)" required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></textarea>
+                        <textarea id="res-prod-keys" rows="2" placeholder="Keys / Login Info (1 per line)" required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></textarea>
                         <button type="submit" class="btn btn-primary">Add Panel</button>
                     </form>
                 </div>
@@ -625,16 +633,17 @@ KEY-333"></textarea></div>
                 </div>
 
                 <div class="card-panel">
-                    <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Add New Panel + Bulk Key Pool</h3>
+                    <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Add New Panel (Manual Stock Control)</h3>
                     <form id="add-product-form" class="form-grid">
                         <input type="text" id="prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <select id="prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="PHONE">PHONE</option><option value="PC">PC</option></select>
                         <select id="prod-cat" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></select>
+                        <select id="prod-stock-status" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="IN_STOCK">In Stock</option><option value="STOCK_OUT">Stock Out</option></select>
                         <input type="number" id="prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="text" id="prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="text" id="prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <textarea id="prod-keys" rows="3" placeholder="Bulk Key Pool (1 Key per line, e.g. SAS-KEY-001)" required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></textarea>
-                        <button type="submit" class="btn btn-primary">Add Panel & Keys</button>
+                        <textarea id="prod-keys" rows="3" placeholder="Keys / Login Info (1 per line, e.g. SAS-KEY-001)" required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></textarea>
+                        <button type="submit" class="btn btn-primary">Add Panel</button>
                     </form>
                 </div>
 
@@ -762,6 +771,12 @@ KEY-333"></textarea></div>
             const p = String(product.platform || '').trim().toUpperCase();
             if (p === 'PC' || p === 'PHONE') return p;
             return normalizeCategory(product.category) === 'PC' ? 'PC' : 'PHONE';
+        }
+
+        function getStockStatus(product) {
+            const st = String(product.stockStatus || '').trim().toUpperCase();
+            if (st === 'STOCK_OUT' || st === 'OUT_OF_STOCK') return 'STOCK_OUT';
+            return 'IN_STOCK';
         }
 
         function getKeyPool(product) {
@@ -1152,8 +1167,8 @@ KEY-333"></textarea></div>
         document.getElementById('reseller-add-product-form').addEventListener('submit', async (e) => {
             e.preventDefault(); if (!currentUser || currentUser.role !== 'reseller') return showToast('Reseller access required!', true);
             const keyPool = parseKeyLines(document.getElementById('res-prod-keys').value); if (!keyPool.length) return showToast('At least 1 key required!', true);
-            await addDoc(collection(db, "products"), { name: document.getElementById('res-prod-name').value.trim(), platform: document.getElementById('res-prod-platform').value, category: normalizeCategory(document.getElementById('res-prod-cat').value), price: parseInt(document.getElementById('res-prod-price').value, 10), plansText: document.getElementById('res-prod-plans').value.trim(), desc: document.getElementById('res-prod-desc').value.trim(), keyPool, secret: keyPool[0], createdBy: currentUser.email });
-            e.target.reset(); showToast('Panel & key pool added!');
+            await addDoc(collection(db, "products"), { name: document.getElementById('res-prod-name').value.trim(), platform: document.getElementById('res-prod-platform').value, category: normalizeCategory(document.getElementById('res-prod-cat').value), stockStatus: document.getElementById('res-prod-stock-status').value, price: parseInt(document.getElementById('res-prod-price').value, 10), plansText: document.getElementById('res-prod-plans').value.trim(), desc: document.getElementById('res-prod-desc').value.trim(), keyPool, secret: keyPool[0], createdBy: currentUser.email });
+            e.target.reset(); showToast('Panel added!');
         });
 
         document.getElementById('add-category-form').addEventListener('submit', async (e) => { e.preventDefault(); const catName = normalizeCategory(document.getElementById('new-cat-name').value); if (!catName) return; await setDoc(doc(db, "categories", catName.toLowerCase().replace(/[^a-z0-9]+/g, '-')), { name: catName, order: cachedCategories.length }, { merge: true }); activePanelCategory = catName; e.target.reset(); showToast(`"${catName}" category added!`); });
@@ -1163,7 +1178,7 @@ KEY-333"></textarea></div>
             const container = document.getElementById('products-container'), qText = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
             const filtered = cachedProducts.filter(p => normalizeCategory(p.category) === activePanelCategory && (!qText || String(p.name || '').toLowerCase().includes(qText) || String(p.desc || '').toLowerCase().includes(qText)));
             container.innerHTML = filtered.length ? filtered.map(p => {
-                const plans = parsePlans(p), minPrice = Math.min(...plans.map(x => x.price)), cat = normalizeCategory(p.category), plat = inferPlatform(p), inStock = getKeyPool(p).length > 0;
+                const plans = parsePlans(p), minPrice = Math.min(...plans.map(x => x.price)), cat = normalizeCategory(p.category), plat = inferPlatform(p), inStock = getStockStatus(p) === 'IN_STOCK';
                 return `<div class="product-card"><div><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:10px;"><span class="product-badge" style="margin-bottom:0;">${cat}</span><span class="platform-badge"><i class="fa-solid ${plat === 'PC' ? 'fa-desktop' : 'fa-mobile-screen-button'}"></i> ${plat}</span><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></div><h3 class="product-title">${p.name}</h3><p class="product-desc">${p.desc || 'Instant automated delivery.'}</p><div class="plan-chips">${plans.map(pl => `<span class="plan-chip">${pl.label}: ৳${pl.price}</span>`).join('')}</div></div><div><div class="product-price">From ৳ ${minPrice}</div><button class="btn btn-primary" ${!inStock ? 'disabled' : ''} onclick="window.openBuyModal('${p.id}')"><i class="fa-solid fa-cart-shopping"></i> ${inStock ? 'Buy Now' : 'Stock Out'}</button></div></div>`;
             }).join('') : `<div class="card-panel"><p style="color:var(--text-muted);">No matching <b>${activePanelCategory}</b> panels found.</p></div>`;
         };
@@ -1171,7 +1186,7 @@ KEY-333"></textarea></div>
         window.openBuyModal = (productId) => {
             const product = cachedProducts.find(p => p.id === productId); if (!product) return;
             pendingBuyProduct = product; selectedPlanIndex = 0;
-            const inStock = getKeyPool(product).length > 0;
+            const inStock = getStockStatus(product) === 'IN_STOCK';
             document.getElementById('buy-modal-product-name').textContent = `${product.name} • ${normalizeCategory(product.category)} (${inStock ? 'In Stock' : 'Stock Out'})`;
             renderBuyDurationList(); document.getElementById('buy-plan-modal').style.display = 'flex';
         };
@@ -1210,10 +1225,14 @@ KEY-333"></textarea></div>
                 await runTransaction(db, async (tx) => {
                     const [uSnap, pSnap] = await Promise.all([tx.get(userRef), tx.get(prodRef)]);
                     if (!uSnap.exists() || !pSnap.exists()) throw new Error('Account or panel not found');
+                    const pData = pSnap.data();
+                    if (getStockStatus(pData) !== 'IN_STOCK') throw new Error('Stock Out! Admin has disabled this panel.');
                     const bal = Number(uSnap.data().balance || 0); if (bal < plan.price) throw new Error(`Insufficient Balance! Need ৳${plan.price}.`);
-                    const pool = getKeyPool(pSnap.data()); if (!pool.length) throw new Error('Stock Out! No keys left.');
-                    assignedKey = pool[0]; const remaining = pool.slice(1);
-                    tx.update(userRef, { balance: bal - plan.price }); tx.update(prodRef, { keyPool: remaining, secret: remaining[0] || 'OUT_OF_STOCK' });
+                    const pool = getKeyPool(pData);
+                    assignedKey = pool[0] || String(pData.lastKey || pData.secret || 'DELIVERED-BY-ADMIN');
+                    const remaining = pool.length > 1 ? pool.slice(1) : pool;
+                    tx.update(userRef, { balance: bal - plan.price });
+                    tx.update(prodRef, { keyPool: remaining, secret: assignedKey, lastKey: assignedKey });
                     tx.set(orderRef, { orderId, email: currentUser.email, productName: `${pendingBuyProduct.name} (${cat})`, duration: plan.label, price: plan.price, secret: assignedKey, date: dateStr, createdAt: Date.now() });
                 });
                 const boughtName = `${pendingBuyProduct.name} (${cat})`; window.closeBuyModal();
@@ -1256,15 +1275,21 @@ KEY-333"></textarea></div>
 
         document.getElementById('add-product-form').addEventListener('submit', async (e) => {
             e.preventDefault(); const keyPool = parseKeyLines(document.getElementById('prod-keys').value); if (!keyPool.length) return showToast('At least 1 key required!', true);
-            await addDoc(collection(db, "products"), { name: document.getElementById('prod-name').value.trim(), platform: document.getElementById('prod-platform').value, category: normalizeCategory(document.getElementById('prod-cat').value), price: parseInt(document.getElementById('prod-price').value, 10), plansText: document.getElementById('prod-plans').value.trim(), desc: document.getElementById('prod-desc').value.trim(), keyPool, secret: keyPool[0] });
-            e.target.reset(); showToast('Panel added with keys!');
+            await addDoc(collection(db, "products"), { name: document.getElementById('prod-name').value.trim(), platform: document.getElementById('prod-platform').value, category: normalizeCategory(document.getElementById('prod-cat').value), stockStatus: document.getElementById('prod-stock-status').value, price: parseInt(document.getElementById('prod-price').value, 10), plansText: document.getElementById('prod-plans').value.trim(), desc: document.getElementById('prod-desc').value.trim(), keyPool, secret: keyPool[0], lastKey: keyPool[0] });
+            e.target.reset(); showToast('Panel added!');
         });
+
+        window.toggleStockStatus = async (id, currentStatus) => {
+            const nextStatus = currentStatus === 'IN_STOCK' ? 'STOCK_OUT' : 'IN_STOCK';
+            await updateDoc(doc(db, "products", id), { stockStatus: nextStatus });
+            showToast(nextStatus === 'IN_STOCK' ? 'Marked as In Stock!' : 'Marked as Stock Out!', nextStatus !== 'IN_STOCK');
+        };
 
         function renderAdminProducts() {
             const list = cachedProducts.filter(p => adminPlatformFilter === 'ALL' || inferPlatform(p) === adminPlatformFilter);
             document.getElementById('admin-products-table').innerHTML = list.length ? list.map(p => {
-                const plat = inferPlatform(p), inStock = getKeyPool(p).length > 0;
-                return `<tr><td><b>${p.name}</b></td><td><span class="platform-badge">${plat}</span></td><td><span class="plan-chip">${normalizeCategory(p.category)}</span></td><td><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></td><td style="color:var(--warning); font-size:12px;">${plansToText(p)}</td><td style="display:flex; gap:6px;"><button class="btn btn-warning btn-sm" onclick="window.openEditModal('${p.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="window.deleteProduct('${p.id}')">Delete</button></td></tr>`;
+                const plat = inferPlatform(p), status = getStockStatus(p), inStock = status === 'IN_STOCK';
+                return `<tr><td><b>${p.name}</b></td><td><span class="platform-badge">${plat}</span></td><td><span class="plan-chip">${normalizeCategory(p.category)}</span></td><td><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></td><td style="color:var(--warning); font-size:12px;">${plansToText(p)}</td><td style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn ${inStock ? 'btn-danger' : 'btn-success'} btn-sm" onclick="window.toggleStockStatus('${p.id}', '${status}')">${inStock ? 'Set Stock Out' : 'Set In Stock'}</button><button class="btn btn-warning btn-sm" onclick="window.openEditModal('${p.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="window.deleteProduct('${p.id}')">Delete</button></td></tr>`;
             }).join('') : `<tr><td colspan="6" style="text-align:center; color:#64748b;">No panels found.</td></tr>`;
         }
 
@@ -1272,7 +1297,8 @@ KEY-333"></textarea></div>
             const p = cachedProducts.find(item => item.id === id); if (!p) return;
             const cat = normalizeCategory(p.category); syncCategorySelects(cat);
             document.getElementById('edit-prod-id').value = p.id; document.getElementById('edit-prod-name').value = p.name; document.getElementById('edit-prod-platform').value = inferPlatform(p);
-            document.getElementById('edit-prod-cat').value = cat; document.getElementById('edit-prod-price').value = p.price; document.getElementById('edit-prod-plans').value = plansToText(p);
+            document.getElementById('edit-prod-cat').value = cat; document.getElementById('edit-prod-stock-status').value = getStockStatus(p);
+            document.getElementById('edit-prod-price').value = p.price; document.getElementById('edit-prod-plans').value = plansToText(p);
             document.getElementById('edit-prod-desc').value = p.desc || ''; document.getElementById('edit-prod-keys').value = getKeyPool(p).join('\n');
             document.getElementById('edit-product-modal').style.display = 'flex';
         };
@@ -1280,8 +1306,8 @@ KEY-333"></textarea></div>
 
         document.getElementById('edit-product-form').addEventListener('submit', async (e) => {
             e.preventDefault(); const id = document.getElementById('edit-prod-id').value, keyPool = parseKeyLines(document.getElementById('edit-prod-keys').value);
-            await updateDoc(doc(db, "products", id), { name: document.getElementById('edit-prod-name').value.trim(), platform: document.getElementById('edit-prod-platform').value, category: normalizeCategory(document.getElementById('edit-prod-cat').value), price: parseInt(document.getElementById('edit-prod-price').value, 10), plansText: document.getElementById('edit-prod-plans').value.trim(), desc: document.getElementById('edit-prod-desc').value.trim(), keyPool, secret: keyPool[0] || 'OUT_OF_STOCK' });
-            window.closeEditModal(); showToast('Panel & key pool updated!');
+            await updateDoc(doc(db, "products", id), { name: document.getElementById('edit-prod-name').value.trim(), platform: document.getElementById('edit-prod-platform').value, category: normalizeCategory(document.getElementById('edit-prod-cat').value), stockStatus: document.getElementById('edit-prod-stock-status').value, price: parseInt(document.getElementById('edit-prod-price').value, 10), plansText: document.getElementById('edit-prod-plans').value.trim(), desc: document.getElementById('edit-prod-desc').value.trim(), keyPool, secret: keyPool[0] || 'DELIVERED-BY-ADMIN' });
+            window.closeEditModal(); showToast('Panel & stock status updated!');
         });
 
         window.deleteProduct = async (id) => { await deleteDoc(doc(db, "products", id)); showToast('Panel deleted!', true); };
