@@ -94,9 +94,9 @@
 
         .section { display: none; }
         .section.active { display: block; }
-        .panel-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-        .panel-tab-btn { flex: 1 1 130px; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
-        .panel-tab-btn.active { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #051310; border-color: transparent; }
+        .panel-tabs, .platform-filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .panel-tab-btn, .platform-tab { flex: 1 1 130px; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+        .panel-tab-btn.active, .platform-tab.active { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #051310; border-color: transparent; }
         .search-box { position: relative; margin-bottom: 16px; }
         .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
         .search-box input { width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); font-size: 13px; outline: none; }
@@ -120,13 +120,13 @@
 
         .card-panel { background: var(--card-bg); border-radius: 18px; padding: 22px; border: 1px solid var(--card-border); margin-bottom: 20px; overflow-x: auto; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 12px; min-width: 640px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; min-width: 680px; }
         th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; }
         th { color: var(--text-muted); background: rgba(5,9,18,0.65); }
         .notice-item { background: var(--surface-solid); border-left: 4px solid var(--warning); border-radius: 12px; padding: 13px 15px; margin-bottom: 10px; }
 
         .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4,7,14,0.86); justify-content: center; align-items: center; padding: 20px; z-index: 2000; }
-        .modal-box { background: var(--card-bg); border: 1px solid var(--primary); border-radius: 20px; padding: 24px; width: 100%; max-width: 480px; }
+        .modal-box { background: var(--card-bg); border: 1px solid var(--primary); border-radius: 20px; padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
         .duration-option { display: flex; justify-content: space-between; align-items: center; padding: 11px 13px; border-radius: 12px; margin-bottom: 9px; cursor: pointer; background: var(--surface-solid); border: 1px solid rgba(148,163,184,0.25); }
         .duration-option.active { border-color: var(--secondary); background: rgba(0,229,223,0.16); }
         .receipt-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed rgba(148,163,184,0.25); font-size: 13px; }
@@ -188,11 +188,11 @@
     <!-- Edit Product Modal -->
     <div id="edit-product-modal" class="modal-backdrop">
         <div class="modal-box">
-            <h3 style="margin-bottom:12px;">Edit Panel</h3>
+            <h3 style="margin-bottom:12px;"><i class="fa-solid fa-pen-to-square" style="color:var(--warning);"></i> Edit Panel</h3>
             <form id="edit-product-form">
                 <input type="hidden" id="edit-prod-id">
                 <div class="input-group"><label>Panel Name</label><input type="text" id="edit-prod-name" required></div>
-                <div class="input-group"><label>Platform</label><select id="edit-prod-platform"><option value="PHONE">PHONE</option><option value="PC">PC</option></select></div>
+                <div class="input-group"><label>Platform (PC / PHONE)</label><select id="edit-prod-platform"><option value="PHONE">PHONE</option><option value="PC">PC</option></select></div>
                 <div class="input-group"><label>Category</label><select id="edit-prod-cat"></select></div>
                 <div class="input-group"><label>Stock Status</label><select id="edit-prod-stock-status"><option value="IN_STOCK">In Stock</option><option value="STOCK_OUT">Stock Out</option></select></div>
                 <div class="input-group"><label>Base Price (BDT)</label><input type="number" id="edit-prod-price" min="1" required></div>
@@ -357,7 +357,12 @@
                 </div>
 
                 <div class="card-panel">
-                    <h3>Manage Panels</h3>
+                    <h3>Manage Panels (PC / PHONE Separate Filter & Edit)</h3>
+                    <div class="platform-filter-tabs" role="tablist">
+                        <button type="button" class="platform-tab active" id="filter-tab-ALL" onclick="window.setAdminPlatformFilter('ALL')">All Panels</button>
+                        <button type="button" class="platform-tab" id="filter-tab-PHONE" onclick="window.setAdminPlatformFilter('PHONE')"><i class="fa-solid fa-mobile-screen-button"></i> Phone Panels</button>
+                        <button type="button" class="platform-tab" id="filter-tab-PC" onclick="window.setAdminPlatformFilter('PC')"><i class="fa-solid fa-desktop"></i> PC Panels</button>
+                    </div>
                     <table><thead><tr><th>Name</th><th>Platform</th><th>Category</th><th>Status</th><th>Durations & Price</th><th>Actions</th></tr></thead><tbody id="admin-products-table"></tbody></table>
                 </div>
 
@@ -456,7 +461,7 @@
 
         let currentUser = null, cachedCategories = [...DEFAULT_CATEGORIES], cachedProducts = [], cachedFiles = [], cachedNotices = [], cachedOrders = [];
         let unsubscribers = [], pendingBuyProduct = null, pendingBuyMode = 'user', selectedPlanIndex = 0;
-        let activePanelCategory = 'ROOT', activeResellerCategory = 'ROOT', activeReceipt = null, isPurchasing = false;
+        let activePanelCategory = 'ROOT', activeResellerCategory = 'ROOT', adminPlatformFilter = 'ALL', activeReceipt = null, isPurchasing = false;
         let sfxCtx = null, introTimer = null;
 
         const normCat = c => {
@@ -464,6 +469,11 @@
             if (s === 'NONROOT' || s === 'NON-ROOT') return 'NON ROOT';
             if (s === 'IPHONE') return 'IOS';
             return s || 'NON ROOT';
+        };
+        const inferPlatform = p => {
+            const plat = String(p.platform || '').trim().toUpperCase();
+            if (plat === 'PC' || plat === 'PHONE') return plat;
+            return normCat(p.category) === 'PC' ? 'PC' : 'PHONE';
         };
         const isReseller = () => currentUser && currentUser.role === 'reseller';
         const isAdminUser = () => currentUser && currentUser.role === 'admin';
@@ -561,14 +571,22 @@
             document.getElementById('switch-text').innerHTML = isRegMode ? `Have an account? <span onclick="window.toggleAuthMode()">Login</span>` : `Don't have an account? <span onclick="window.toggleAuthMode()">Sign Up Now</span>`;
         };
 
-        function syncCats() {
+        function syncCats(selectedEditCat = null) {
             const opts = cachedCategories.map(c => `<option value="${c}">${c}</option>`).join('');
             document.getElementById('prod-cat').innerHTML = opts;
-            document.getElementById('edit-prod-cat').innerHTML = opts;
+            const editCatEl = document.getElementById('edit-prod-cat');
+            editCatEl.innerHTML = opts;
+            if (selectedEditCat && cachedCategories.includes(selectedEditCat)) editCatEl.value = selectedEditCat;
             document.getElementById('panel-tabs-container').innerHTML = cachedCategories.map(c => `<button class="panel-tab-btn ${c === activePanelCategory ? 'active' : ''}" onclick="window.selectCat('${c}','shop')">${c}</button>`).join('');
             document.getElementById('reseller-tabs-container').innerHTML = cachedCategories.map(c => `<button class="panel-tab-btn ${c === activeResellerCategory ? 'active' : ''}" onclick="window.selectCat('${c}','reseller')">${c}</button>`).join('');
         }
         window.selectCat = (c, target) => { if (target === 'shop') activePanelCategory = c; else activeResellerCategory = c; syncCats(); window.renderProducts(); window.renderResellerShop(); };
+
+        window.setAdminPlatformFilter = platform => {
+            adminPlatformFilter = platform;
+            ['ALL', 'PHONE', 'PC'].forEach(p => document.getElementById(`filter-tab-${p}`)?.classList.toggle('active', p === platform));
+            renderAdminProducts();
+        };
 
         onSnapshot(collection(db, "categories"), snap => {
             const extra = snap.docs.map(d => normCat(d.data().name || d.id));
@@ -741,7 +759,7 @@
                 const inStock = getStock(p) === 'IN_STOCK';
                 return `<div class="product-card"><div>
                     <span class="product-badge">${normCat(p.category)}</span>
-                    <span class="platform-badge">${p.platform || 'PHONE'}</span>
+                    <span class="platform-badge">${inferPlatform(p)}</span>
                     ${applyDiscount ? '<span class="discount-badge">30% OFF</span>' : ''}
                     <span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span>
                     <h3 class="product-title">${p.name}</h3>
@@ -835,11 +853,60 @@
         });
 
         function renderAdminProducts() {
-            document.getElementById('admin-products-table').innerHTML = cachedProducts.map(p => {
-                const inStock = getStock(p) === 'IN_STOCK';
-                return `<tr><td><b>${p.name}</b></td><td>${p.platform || 'PHONE'}</td><td>${normCat(p.category)}</td><td><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></td><td>${p.plansText || '৳' + p.price}</td><td><button class="btn btn-warning btn-sm" onclick="window.toggleStock('${p.id}','${getStock(p)}')">Toggle Stock</button> <button class="btn btn-danger btn-sm" onclick="window.delProd('${p.id}')">Delete</button></td></tr>`;
-            }).join('');
+            const list = cachedProducts.filter(p => adminPlatformFilter === 'ALL' || inferPlatform(p) === adminPlatformFilter);
+            document.getElementById('admin-products-table').innerHTML = list.length ? list.map(p => {
+                const plat = inferPlatform(p), st = getStock(p), inStock = st === 'IN_STOCK';
+                return `<tr>
+                    <td><b>${p.name}</b></td>
+                    <td><span class="platform-badge">${plat}</span></td>
+                    <td><span class="plan-chip">${normCat(p.category)}</span></td>
+                    <td><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></td>
+                    <td style="color:var(--warning);">${p.plansText || '৳' + p.price}</td>
+                    <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button class="btn btn-warning btn-sm" onclick="window.openEditModal('${p.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="btn ${inStock ? 'btn-danger' : 'btn-success'} btn-sm" onclick="window.toggleStock('${p.id}','${st}')">${inStock ? 'Stock Out' : 'In Stock'}</button>
+                        <button class="btn btn-danger btn-sm" onclick="window.delProd('${p.id}')">Delete</button>
+                    </td>
+                </tr>`;
+            }).join('') : '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No panels found.</td></tr>';
         }
+
+        window.openEditModal = id => {
+            const p = cachedProducts.find(x => x.id === id);
+            if (!p) return;
+            const cat = normCat(p.category);
+            syncCats(cat);
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('edit-prod-name').value = p.name || '';
+            document.getElementById('edit-prod-platform').value = inferPlatform(p);
+            document.getElementById('edit-prod-cat').value = cat;
+            document.getElementById('edit-prod-stock-status').value = getStock(p);
+            document.getElementById('edit-prod-price').value = p.price || 500;
+            document.getElementById('edit-prod-plans').value = p.plansText || '';
+            document.getElementById('edit-prod-desc').value = p.desc || '';
+            document.getElementById('edit-prod-keys').value = getKeys(p).join('\n');
+            document.getElementById('edit-product-modal').style.display = 'flex';
+        };
+        window.closeEditModal = () => { document.getElementById('edit-product-modal').style.display = 'none'; };
+
+        document.getElementById('edit-product-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const id = document.getElementById('edit-prod-id').value;
+            const keys = document.getElementById('edit-prod-keys').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            await updateDoc(doc(db, "products", id), {
+                name: document.getElementById('edit-prod-name').value.trim(),
+                platform: document.getElementById('edit-prod-platform').value,
+                category: normCat(document.getElementById('edit-prod-cat').value),
+                stockStatus: document.getElementById('edit-prod-stock-status').value,
+                price: parseInt(document.getElementById('edit-prod-price').value, 10),
+                plansText: document.getElementById('edit-prod-plans').value.trim(),
+                desc: document.getElementById('edit-prod-desc').value.trim(),
+                keyPool: keys, secret: keys[0] || 'DELIVERED-BY-ADMIN'
+            });
+            window.closeEditModal();
+            showToast('Panel updated!');
+        });
+
         window.toggleStock = async (id, st) => { await updateDoc(doc(db, "products", id), { stockStatus: st === 'IN_STOCK' ? 'STOCK_OUT' : 'IN_STOCK' }); showToast('Stock updated!'); };
         window.delProd = async id => { await deleteDoc(doc(db, "products", id)); showToast('Deleted!', true); };
 
