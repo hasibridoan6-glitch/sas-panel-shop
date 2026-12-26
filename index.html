@@ -415,7 +415,7 @@
     <div id="auth-screen">
         <div class="auth-box">
             <div class="brand-logo"><i class="fa-solid fa-bolt"></i> SAS PANEL SHOP</div>
-            <p class="auth-subtitle" id="auth-subtitle">Sign up or login with your Gmail to continue</p>
+            <p class="auth-subtitle" id="auth-subtitle">Sign up or login with Firebase Auth Gmail</p>
 
             <form id="login-form">
                 <div class="input-group"><label>Gmail Address</label><input type="email" id="login-email" placeholder="example@gmail.com" required></div>
@@ -426,7 +426,7 @@
             <form id="register-form" style="display: none;">
                 <div class="input-group"><label>Full Name</label><input type="text" id="reg-name" placeholder="Enter your name" required></div>
                 <div class="input-group"><label>Gmail Address</label><input type="email" id="reg-email" placeholder="example@gmail.com" required></div>
-                <div class="input-group"><label>Password</label><input type="password" id="reg-password" placeholder="Create a password" required></div>
+                <div class="input-group"><label>Password (min 6 chars)</label><input type="password" id="reg-password" minlength="6" placeholder="Create a password" required></div>
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Sign Up with Gmail</button>
             </form>
 
@@ -660,10 +660,9 @@
                     <form id="add-reseller-form" class="form-grid">
                         <input type="text" id="res-name" placeholder="Reseller Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="email" id="res-email" placeholder="Reseller Gmail" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <input type="text" id="res-password" placeholder="Reseller Password" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="number" id="res-days" placeholder="Duration (Days, e.g. 30)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="number" id="res-balance" placeholder="Initial Balance (BDT)" min="0" value="0" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Create Reseller</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register Reseller Role</button>
                     </form>
                     <table>
                         <thead><tr><th>Name</th><th>Gmail</th><th>Status</th><th>Expires At</th><th>Locked Device</th><th>Actions</th></tr></thead>
@@ -798,7 +797,6 @@
                 lastTime = now;
                 ctx.clearRect(0, 0, width, height);
 
-                // Gentle horizontal neon scan beam
                 scanY = (scanY + 1.1) % (height + 160);
                 const grad = ctx.createLinearGradient(0, scanY - 80, 0, scanY + 80);
                 grad.addColorStop(0, 'rgba(0, 229, 223, 0)');
@@ -807,7 +805,6 @@
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, scanY - 80, width, 160);
 
-                // Smooth connected dots
                 const maxDist = 185;
                 const maxDistSq = maxDist * maxDist;
                 ctx.lineWidth = 1.25;
@@ -857,12 +854,13 @@
         })();
     </script>
 
-    <!-- ==================== FIREBASE FIRESTORE & AUTH SDK ==================== -->
+    <!-- ==================== FIREBASE AUTH + FIRESTORE SDK ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
         import {
-            getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut
+            getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+            signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut
         } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
         import {
             getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
@@ -909,6 +907,7 @@
         let introTimer = null;
         let popupTimer = null;
         let expiryInterval = null;
+        let isLoggingIn = false;
 
         function getDeviceId() {
             let id = localStorage.getItem(DEVICE_STORAGE_KEY);
@@ -1252,10 +1251,6 @@
         }
 
         async function seedDefaults() {
-            const adminRef = doc(db, "users", "admin@saspanel.com");
-            if (!(await getDoc(adminRef)).exists()) {
-                await setDoc(adminRef, { name: "Admin", email: "admin@saspanel.com", password: "admin123", role: "admin", balance: 5000 });
-            }
             const settingsRef = doc(db, "settings", "global");
             if (!(await getDoc(settingsRef)).exists()) {
                 await setDoc(settingsRef, {
@@ -1349,28 +1344,47 @@
             return { ok: true, data: userData };
         }
 
-        async function syncGoogleUserAndLogin(user) {
-            if (!user || !user.email) return showToast('Google account email পাওয়া যায়নি!', true);
-            const email = user.email.trim().toLowerCase();
-            const userRef = doc(db, "users", email);
-            const snap = await getDoc(userRef);
+        async function syncAuthUserAndLogin(user) {
+            if (!user || !user.email || isLoggingIn) return;
+            isLoggingIn = true;
+            try {
+                const email = user.email.trim().toLowerCase();
+                const userRef = doc(db, "users", email);
+                const snap = await getDoc(userRef);
 
-            if (!snap.exists()) {
-                const newUser = {
-                    name: user.displayName || email.split("@")[0], email,
-                    role: email === "admin@saspanel.com" ? "admin" : "user",
-                    balance: 0, provider: "google", uid: user.uid
+                if (!snap.exists()) {
+                    const newUser = {
+                        name: user.displayName || email.split("@")[0],
+                        email,
+                        role: email === "admin@saspanel.com" ? "admin" : "user",
+                        balance: 0,
+                        provider: user.providerData?.[0]?.providerId || "password",
+                        uid: user.uid
+                    };
+                    await setDoc(userRef, newUser, { merge: true });
+                    currentUser = newUser;
+                    playLoginIntro(email);
+                    return;
+                }
+
+                const check = await validateAndLockReseller(snap.data(), email);
+                if (!check.ok) {
+                    try { await signOut(auth); } catch (_) {}
+                    showToast(check.reason, true);
+                    return;
+                }
+
+                currentUser = {
+                    ...check.data,
+                    name: check.data.name || user.displayName || email.split("@")[0],
+                    email,
+                    uid: user.uid
                 };
-                await setDoc(userRef, newUser, { merge: true });
-                currentUser = newUser;
+                await setDoc(userRef, { name: currentUser.name, uid: user.uid }, { merge: true });
                 playLoginIntro(email);
-                return;
+            } finally {
+                isLoggingIn = false;
             }
-            const check = await validateAndLockReseller(snap.data(), email);
-            if (!check.ok) { try { await signOut(auth); } catch (_) {} return showToast(check.reason, true); }
-            currentUser = { ...check.data, name: check.data.name || user.displayName || email.split("@")[0], email, provider: "google", uid: user.uid };
-            await setDoc(userRef, { name: currentUser.name, provider: "google", uid: user.uid }, { merge: true });
-            playLoginIntro(email);
         }
 
         document.getElementById('google-login-btn').addEventListener('click', async () => {
@@ -1378,7 +1392,7 @@
             btn.disabled = true; unlockAudioContext();
             try {
                 const result = await signInWithPopup(auth, googleProvider);
-                await syncGoogleUserAndLogin(result.user);
+                await syncAuthUserAndLogin(result.user);
             } catch (err) {
                 if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
                     try { await signInWithRedirect(auth, googleProvider); return; }
@@ -1389,14 +1403,14 @@
             } finally { btn.disabled = false; }
         });
 
-        getRedirectResult(auth).then(async (r) => { if (r?.user) await syncGoogleUserAndLogin(r.user); }).catch(() => {});
+        getRedirectResult(auth).then(async (r) => { if (r?.user) await syncAuthUserAndLogin(r.user); }).catch(() => {});
 
         let isLoginMode = true;
         window.toggleAuthMode = () => {
             isLoginMode = !isLoginMode;
             document.getElementById('login-form').style.display = isLoginMode ? 'block' : 'none';
             document.getElementById('register-form').style.display = isLoginMode ? 'none' : 'block';
-            document.getElementById('auth-subtitle').textContent = isLoginMode ? 'Sign up or login with your Gmail to continue' : 'Create your free SAS Panel Shop account';
+            document.getElementById('auth-subtitle').textContent = isLoginMode ? 'Sign up or login with Firebase Auth Gmail' : 'Create your free SAS Panel Shop account';
             document.getElementById('switch-text').innerHTML = isLoginMode
                 ? `Don't have an account? <span onclick="window.toggleAuthMode()">Sign Up Now</span>`
                 : `Already have an account? <span onclick="window.toggleAuthMode()">Login Here</span>`;
@@ -1437,23 +1451,28 @@
             const name = document.getElementById('reg-name').value.trim();
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const password = document.getElementById('reg-password').value;
-            const userRef = doc(db, "users", email);
-            if ((await getDoc(userRef)).exists()) return showToast('This Gmail is already registered!', true);
-            await setDoc(userRef, { name, email, password, role: 'user', balance: 0 });
-            showToast('Account created! Now login with your Gmail.');
-            e.target.reset(); document.getElementById('login-email').value = email; window.toggleAuthMode();
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await setDoc(doc(db, "users", email), { name, email, role: 'user', balance: 0, uid: cred.user.uid }, { merge: true });
+                showToast('Account created! Now login with your Gmail.');
+                e.target.reset();
+                document.getElementById('login-email').value = email;
+                window.toggleAuthMode();
+            } catch (err) {
+                showToast(err.message || 'Registration failed!', true);
+            }
         });
 
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault(); unlockAudioContext();
             const email = document.getElementById('login-email').value.trim().toLowerCase();
             const password = document.getElementById('login-password').value;
-            const snap = await getDoc(doc(db, "users", email));
-            if (!snap.exists() || snap.data().password !== password) return showToast('Wrong Gmail or Password!', true);
-            const check = await validateAndLockReseller(snap.data(), email);
-            if (!check.ok) return showToast(check.reason, true);
-            currentUser = check.data;
-            playLoginIntro(email);
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                await syncAuthUserAndLogin(cred.user);
+            } catch (err) {
+                showToast(err.message || 'Wrong Gmail or Password!', true);
+            }
         });
 
         async function forceAutoLogout(reasonMsg) { showToast(reasonMsg, true); await window.logout(true); }
@@ -1600,14 +1619,13 @@
             e.preventDefault();
             const name = document.getElementById('res-name').value.trim();
             const email = document.getElementById('res-email').value.trim().toLowerCase();
-            const password = document.getElementById('res-password').value;
             const days = Math.max(1, parseInt(document.getElementById('res-days').value, 10) || 30);
             const balance = Math.max(0, parseInt(document.getElementById('res-balance').value, 10) || 0);
             await setDoc(doc(db, "users", email), {
-                name, email, password, role: 'reseller', status: 'active', balance,
+                name, email, role: 'reseller', status: 'active', balance,
                 durationDays: days, expiresAt: Date.now() + days * 86400000, lockedDeviceId: '', createdAt: Date.now()
             }, { merge: true });
-            e.target.reset(); showToast(`Reseller ${email} created for ${days} days!`);
+            e.target.reset(); showToast(`Reseller role set for ${email} (${days} days). Create their Auth user in Firebase Console if new.`);
         });
 
         window.extendResellerDays = async (email, addDays) => {
