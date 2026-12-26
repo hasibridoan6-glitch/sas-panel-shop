@@ -72,6 +72,9 @@
         .btn-danger { background: linear-gradient(135deg, #ff4d6d, #d63031); color: #fff; }
         .btn-warning { background: linear-gradient(135deg, #ffd166, #f4a261); color: #0b0f19; }
         .btn-download { background: linear-gradient(135deg, #00e5df, #0099ff); color: #051310; }
+        .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; }
+        .btn-telegram { background: linear-gradient(135deg, #2AABEE, #229ED9); color: #fff; }
+        .btn-discord { background: linear-gradient(135deg, #5865F2, #4752C4); color: #fff; }
         .btn-sm { padding: 6px 11px; font-size: 12px; width: auto; border-radius: 9px; }
         .google-divider { display: flex; align-items: center; gap: 10px; margin: 12px 0; color: var(--text-muted); font-size: 12px; }
         .google-divider::before, .google-divider::after { content: ""; flex: 1; height: 1px; background: rgba(148,163,184,0.22); }
@@ -103,6 +106,9 @@
 
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
         .stat-card { background: var(--card-bg); padding: 20px; border-radius: 18px; border: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; }
+        .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+        .support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 12px; }
+        .support-card { background: var(--surface-solid); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
         .product-card, .file-card { background: var(--card-bg); border-radius: 18px; padding: 20px; border: 1px solid var(--card-border); display: flex; flex-direction: column; justify-content: space-between; }
         .product-badge, .platform-badge, .discount-badge, .stock-badge, .plan-chip, .status-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
@@ -256,6 +262,7 @@
                 <li><a onclick="window.showSection('files')" id="nav-files"><i class="fa-solid fa-file-arrow-down"></i> Files</a></li>
                 <li><a onclick="window.showSection('add-money')" id="nav-add-money"><i class="fa-solid fa-wallet"></i> Add Money</a></li>
                 <li><a onclick="window.showSection('orders')" id="nav-orders"><i class="fa-solid fa-box-open"></i> My Orders</a></li>
+                <li><a onclick="window.showSection('support')" id="nav-support" style="color:var(--success);"><i class="fa-solid fa-headset"></i> Fast Support</a></li>
                 <li id="reseller-menu-item" style="display:none;"><a onclick="window.showSection('reseller')" id="nav-reseller" style="color:var(--secondary);"><i class="fa-solid fa-store"></i> Reseller Shop</a></li>
                 <li id="admin-menu-item" style="display:none;"><a onclick="window.showSection('admin')" id="nav-admin" style="color:var(--accent);"><i class="fa-solid fa-shield-halved"></i> Main Admin</a></li>
                 <li class="nav-logout"><a onclick="window.logout()" style="color:var(--danger);"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
@@ -282,6 +289,19 @@
                     <div class="stat-card"><div><p style="font-size:12px; color:var(--text-muted);">Balance</p><h3>৳ <span id="stat-balance">0</span></h3></div><i class="fa-solid fa-wallet" style="font-size:26px; color:var(--success);"></i></div>
                     <div class="stat-card"><div><p style="font-size:12px; color:var(--text-muted);">Orders</p><h3 id="stat-orders">0</h3></div><i class="fa-solid fa-cart-shopping" style="font-size:26px; color:var(--primary);"></i></div>
                     <div class="stat-card"><div><p style="font-size:12px; color:var(--text-muted);">Panels</p><h3 id="stat-products">0</h3></div><i class="fa-solid fa-server" style="font-size:26px; color:var(--secondary);"></i></div>
+                </div>
+                <div class="card-panel">
+                    <h3>Quick Actions & Dashboard Setup</h3>
+                    <div class="quick-actions-grid">
+                        <button type="button" class="btn btn-primary" onclick="window.showSection('shop')"><i class="fa-solid fa-layer-group"></i> Browse Panels</button>
+                        <button type="button" class="btn btn-success" onclick="window.showSection('add-money')"><i class="fa-solid fa-wallet"></i> Add Money</button>
+                        <button type="button" class="btn btn-warning" onclick="window.showSection('orders')"><i class="fa-solid fa-box-open"></i> My Orders</button>
+                        <button type="button" class="btn btn-download" onclick="window.showSection('support')"><i class="fa-solid fa-headset"></i> Fast Support</button>
+                    </div>
+                </div>
+                <div class="card-panel">
+                    <h3>Fast Support Channels</h3>
+                    <div class="quick-actions-grid" id="dash-support-buttons"></div>
                 </div>
                 <div class="card-panel"><h3>Notice Board</h3><div id="dash-notices-list" style="margin-top:10px;"></div></div>
             </section>
@@ -315,6 +335,27 @@
                 <div class="card-panel"><h3>My Orders</h3><table><thead><tr><th>Order ID</th><th>Panel</th><th>Price</th><th>Key</th><th>Receipt</th></tr></thead><tbody id="user-orders-table"></tbody></table></div>
             </section>
 
+            <section id="section-support" class="section">
+                <div class="card-panel">
+                    <h3>Fast Support Center</h3>
+                    <p style="color:var(--text-muted); font-size:12.5px; margin-top:4px;">Instant help for keys, deposits, reseller access, and PC/Phone panel setup.</p>
+                    <div class="support-grid">
+                        <div class="support-card">
+                            <div><i class="fa-brands fa-whatsapp" style="font-size:28px; color:#25d366;"></i><h4 style="margin-top:8px;">WhatsApp Fast Support</h4><p style="font-size:12px; color:var(--text-muted);">Direct chat for urgent order & payment support.</p></div>
+                            <a id="support-whatsapp-link" href="https://wa.me/8801700000000" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+                        </div>
+                        <div class="support-card">
+                            <div><i class="fa-brands fa-telegram" style="font-size:28px; color:#2AABEE;"></i><h4 style="margin-top:8px;">Telegram Fast Support</h4><p style="font-size:12px; color:var(--text-muted);">Join official channel or DM admin for instant keys.</p></div>
+                            <a id="support-telegram-link" href="https://t.me/saspanelshop" target="_blank" rel="noopener" class="btn btn-telegram"><i class="fa-brands fa-telegram"></i> Open Telegram</a>
+                        </div>
+                        <div class="support-card">
+                            <div><i class="fa-brands fa-discord" style="font-size:28px; color:#5865F2;"></i><h4 style="margin-top:8px;">Discord Server & Tickets</h4><p style="font-size:12px; color:var(--text-muted);">Open a ticket for PC/Phone updates and reseller role.</p></div>
+                            <a id="support-discord-link" href="https://discord.gg/saspanel" target="_blank" rel="noopener" class="btn btn-discord"><i class="fa-brands fa-discord"></i> Join Discord</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section id="section-reseller" class="section">
                 <div class="card-panel">
                     <h3>Reseller Shop (Auto 30% Off Main Panel Price)</h3>
@@ -327,6 +368,19 @@
             </section>
 
             <section id="section-admin" class="section">
+                <div class="card-panel">
+                    <h3>Dashboard & Fast Support Setup (WhatsApp / Telegram / Discord)</h3>
+                    <form id="support-settings-form" class="form-grid">
+                        <input type="text" id="cfg-bkash" placeholder="bKash Number">
+                        <input type="text" id="cfg-nagad" placeholder="Nagad Number">
+                        <input type="text" id="cfg-rocket" placeholder="Rocket Number">
+                        <input type="url" id="cfg-whatsapp" placeholder="WhatsApp Link (https://wa.me/...)">
+                        <input type="url" id="cfg-telegram" placeholder="Telegram Link (https://t.me/...)">
+                        <input type="url" id="cfg-discord" placeholder="Discord Link (https://discord.gg/...)">
+                        <button type="submit" class="btn btn-success">Save Dashboard & Support Setup</button>
+                    </form>
+                </div>
+
                 <div class="card-panel">
                     <h3>Create / Update Reseller (Gmail + Password OR License Key)</h3>
                     <form id="add-reseller-form" class="form-grid">
@@ -463,6 +517,12 @@
         let unsubscribers = [], pendingBuyProduct = null, pendingBuyMode = 'user', selectedPlanIndex = 0;
         let activePanelCategory = 'ROOT', activeResellerCategory = 'ROOT', adminPlatformFilter = 'ALL', activeReceipt = null, isPurchasing = false;
         let sfxCtx = null, introTimer = null;
+        let supportConfig = {
+            bkash: '-', nagad: '-', rocket: '-',
+            whatsapp: 'https://wa.me/8801700000000',
+            telegram: 'https://t.me/saspanelshop',
+            discord: 'https://discord.gg/saspanel'
+        };
 
         const normCat = c => {
             const s = String(c || 'NON ROOT').trim().toUpperCase();
@@ -481,6 +541,28 @@
         const getStock = p => String(p.stockStatus || 'IN_STOCK').toUpperCase() === 'STOCK_OUT' ? 'STOCK_OUT' : 'IN_STOCK';
         const getKeys = p => Array.isArray(p.keyPool) && p.keyPool.length ? p.keyPool : (p.secret ? [p.secret] : ['DELIVERED-BY-ADMIN']);
         const genLicenseKey = () => 'SAS-RES-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+        function applySupportConfig(s) {
+            supportConfig = { ...supportConfig, ...s };
+            document.getElementById('display-bkash').textContent = supportConfig.bkash || '-';
+            document.getElementById('display-nagad').textContent = supportConfig.nagad || '-';
+            document.getElementById('display-rocket').textContent = supportConfig.rocket || '-';
+            document.getElementById('support-whatsapp-link').href = supportConfig.whatsapp || 'https://wa.me/8801700000000';
+            document.getElementById('support-telegram-link').href = supportConfig.telegram || 'https://t.me/saspanelshop';
+            document.getElementById('support-discord-link').href = supportConfig.discord || 'https://discord.gg/saspanel';
+            document.getElementById('dash-support-buttons').innerHTML = `
+                <a href="${supportConfig.whatsapp}" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="${supportConfig.telegram}" target="_blank" rel="noopener" class="btn btn-telegram"><i class="fa-brands fa-telegram"></i> Telegram</a>
+                <a href="${supportConfig.discord}" target="_blank" rel="noopener" class="btn btn-discord"><i class="fa-brands fa-discord"></i> Discord</a>
+            `;
+            document.getElementById('cfg-bkash').value = supportConfig.bkash === '-' ? '' : supportConfig.bkash;
+            document.getElementById('cfg-nagad').value = supportConfig.nagad === '-' ? '' : supportConfig.nagad;
+            document.getElementById('cfg-rocket').value = supportConfig.rocket === '-' ? '' : supportConfig.rocket;
+            document.getElementById('cfg-whatsapp').value = supportConfig.whatsapp || '';
+            document.getElementById('cfg-telegram').value = supportConfig.telegram || '';
+            document.getElementById('cfg-discord').value = supportConfig.discord || '';
+        }
+        applySupportConfig(supportConfig);
 
         async function unlockAudio() {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -601,10 +683,22 @@
 
         onSnapshot(doc(db, "settings", "global"), snap => {
             if (!snap.exists()) return;
-            const s = snap.data();
-            document.getElementById('display-bkash').textContent = s.bkash || '-';
-            document.getElementById('display-nagad').textContent = s.nagad || '-';
-            document.getElementById('display-rocket').textContent = s.rocket || '-';
+            applySupportConfig(snap.data());
+        });
+
+        document.getElementById('support-settings-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const payload = {
+                bkash: document.getElementById('cfg-bkash').value.trim() || '-',
+                nagad: document.getElementById('cfg-nagad').value.trim() || '-',
+                rocket: document.getElementById('cfg-rocket').value.trim() || '-',
+                whatsapp: document.getElementById('cfg-whatsapp').value.trim() || 'https://wa.me/8801700000000',
+                telegram: document.getElementById('cfg-telegram').value.trim() || 'https://t.me/saspanelshop',
+                discord: document.getElementById('cfg-discord').value.trim() || 'https://discord.gg/saspanel'
+            };
+            await setDoc(doc(db, "settings", "global"), payload, { merge: true });
+            applySupportConfig(payload);
+            showToast('Dashboard & Support setup saved!');
         });
 
         onSnapshot(collection(db, "products"), snap => {
