@@ -24,21 +24,10 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body {
-            background: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+        body { background: var(--bg-dark); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
 
-        /* Smooth Constellation Dot Background Canvas */
         #live-bg-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
+            position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;
             background:
                 radial-gradient(circle at 12% 14%, rgba(124, 108, 255, 0.14), transparent 38%),
                 radial-gradient(circle at 88% 18%, rgba(0, 229, 223, 0.11), transparent 36%),
@@ -50,7 +39,6 @@
         ::-webkit-scrollbar-track { background: var(--bg-dark); }
         ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--primary), var(--secondary)); border-radius: 99px; }
 
-        /* 4s Login Intro Splash */
         #intro-splash {
             display: none; position: fixed; inset: 0; z-index: 5000;
             background: radial-gradient(circle at center, rgba(124, 108, 255, 0.30), rgba(7, 10, 18, 0.98) 72%);
@@ -93,7 +81,6 @@
         @keyframes subFade { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
         @keyframes linePulse { 0% { width: 95px; opacity: 0.5; } 100% { width: 250px; opacity: 1; } }
 
-        /* Auth Screen */
         #auth-screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
         .auth-box {
             background: var(--card-bg); backdrop-filter: blur(20px);
@@ -149,7 +136,6 @@
         .auth-switch { margin-top: 20px; font-size: 13px; color: var(--text-muted); }
         .auth-switch span { color: var(--secondary); cursor: pointer; font-weight: 600; }
 
-        /* Dashboard Layout */
         #app-screen { display: none; min-height: 100vh; }
         .sidebar {
             width: 255px; background: var(--card-bg); backdrop-filter: blur(20px);
@@ -191,17 +177,9 @@
         .section.active { display: block; animation: smoothSection 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
         @keyframes smoothSection { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Search Bar */
-        .shop-toolbar {
-            display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-            margin-bottom: 18px;
-        }
-        .search-box {
-            flex: 1 1 260px; position: relative;
-        }
-        .search-box i {
-            position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted);
-        }
+        .shop-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+        .search-box { flex: 1 1 260px; position: relative; }
+        .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
         .search-box input {
             width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px;
             background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main);
@@ -209,7 +187,6 @@
         }
         .search-box input:focus { border-color: var(--secondary); }
 
-        /* Dynamic Tabs */
         .panel-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
         .panel-tab-btn {
             flex: 1 1 140px; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--card-border);
@@ -272,9 +249,7 @@
             padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
             margin-bottom: 12px; width: fit-content; border: 1px solid rgba(0, 229, 223, 0.34);
         }
-        .stock-badge {
-            display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-        }
+        .stock-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
         .stock-ok { background: rgba(0, 208, 156, 0.18); color: var(--success); border: 1px solid rgba(0, 208, 156, 0.35); }
         .stock-out { background: rgba(255, 77, 109, 0.18); color: var(--danger); border: 1px solid rgba(255, 77, 109, 0.35); }
         .platform-badge {
@@ -364,10 +339,8 @@
 <body>
 
     <canvas id="live-bg-canvas" aria-hidden="true"></canvas>
-
     <div id="toast"></div>
 
-    <!-- Purchase Success Popup -->
     <div id="purchase-popup" role="status" aria-live="polite">
         <i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 24px;"></i>
         <div>
@@ -376,7 +349,6 @@
         </div>
     </div>
 
-    <!-- 4s Login Intro Splash -->
     <div id="intro-splash" aria-hidden="true">
         <div class="intro-ring"></div>
         <div class="intro-badge">SAS PANEL SHOP</div>
@@ -385,7 +357,6 @@
         <div class="intro-line"></div>
     </div>
 
-    <!-- Floating Support Buttons -->
     <div class="support-dock">
         <a id="support-wa-link" href="https://wa.me/8801700000000" target="_blank" class="support-btn wa-btn">
             <i class="fa-brands fa-whatsapp" style="font-size: 17px;"></i> WhatsApp Support
@@ -395,7 +366,6 @@
         </a>
     </div>
 
-    <!-- Buy Now Duration Modal -->
     <div id="buy-plan-modal" class="modal-backdrop">
         <div class="modal-box">
             <h3 style="margin-bottom: 6px;"><i class="fa-solid fa-clock-rotate-left" style="color: var(--secondary);"></i> Select Duration & Price</h3>
@@ -408,7 +378,6 @@
         </div>
     </div>
 
-    <!-- Order Receipt Modal -->
     <div id="receipt-modal" class="modal-backdrop">
         <div class="modal-box">
             <h3 style="margin-bottom: 10px;"><i class="fa-solid fa-receipt" style="color: var(--success);"></i> Order Receipt</h3>
@@ -426,7 +395,6 @@
         </div>
     </div>
 
-    <!-- Edit Product Modal -->
     <div id="edit-product-modal" class="modal-backdrop">
         <div class="modal-box">
             <h3 style="margin-bottom: 15px;"><i class="fa-solid fa-pen-to-square" style="color: var(--warning);"></i> Edit Panel</h3>
@@ -440,10 +408,7 @@
                         <option value="PC">PC</option>
                     </select>
                 </div>
-                <div class="input-group">
-                    <label>Panel Category</label>
-                    <select id="edit-prod-cat" required></select>
-                </div>
+                <div class="input-group"><label>Panel Category</label><select id="edit-prod-cat" required></select></div>
                 <div class="input-group"><label>Base Price (BDT)</label><input type="number" id="edit-prod-price" min="1" required></div>
                 <div class="input-group"><label>Durations (e.g. 10 Days:500, 30 Days:1500)</label><input type="text" id="edit-prod-plans" required></div>
                 <div class="input-group"><label>Description</label><input type="text" id="edit-prod-desc" required></div>
@@ -458,7 +423,6 @@ KEY-333"></textarea></div>
         </div>
     </div>
 
-    <!-- ==================== AUTH SCREEN ==================== -->
     <div id="auth-screen">
         <div class="auth-box">
             <div class="brand-logo"><i class="fa-solid fa-bolt"></i> SAS PANEL SHOP</div>
@@ -488,7 +452,6 @@ KEY-333"></textarea></div>
         </div>
     </div>
 
-    <!-- ==================== MAIN APP DASHBOARD ==================== -->
     <div id="app-screen">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
@@ -501,21 +464,9 @@ KEY-333"></textarea></div>
                 <li><a onclick="window.showSection('files')" id="nav-files"><i class="fa-solid fa-file-arrow-down"></i> Files (EXE / APK)</a></li>
                 <li><a onclick="window.showSection('add-money')" id="nav-add-money"><i class="fa-solid fa-wallet"></i> Add Money</a></li>
                 <li><a onclick="window.showSection('orders')" id="nav-orders"><i class="fa-solid fa-box-open"></i> My Orders</a></li>
-                <li id="reseller-menu-item" style="display: none;">
-                    <a onclick="window.showSection('reseller')" id="nav-reseller" style="color: var(--secondary);">
-                        <i class="fa-solid fa-user-tie"></i> Reseller Panel
-                    </a>
-                </li>
-                <li id="admin-menu-item" style="display: none;">
-                    <a onclick="window.showSection('admin')" id="nav-admin" style="color: var(--accent);">
-                        <i class="fa-solid fa-shield-halved"></i> Main Admin
-                    </a>
-                </li>
-                <li class="nav-logout">
-                    <a onclick="window.logout()" style="color: var(--danger); font-weight: 600;">
-                        <i class="fa-solid fa-right-from-bracket"></i> Logout
-                    </a>
-                </li>
+                <li id="reseller-menu-item" style="display: none;"><a onclick="window.showSection('reseller')" id="nav-reseller" style="color: var(--secondary);"><i class="fa-solid fa-user-tie"></i> Reseller Panel</a></li>
+                <li id="admin-menu-item" style="display: none;"><a onclick="window.showSection('admin')" id="nav-admin" style="color: var(--accent);"><i class="fa-solid fa-shield-halved"></i> Main Admin</a></li>
+                <li class="nav-logout"><a onclick="window.logout()" style="color: var(--danger); font-weight: 600;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
             </ul>
         </aside>
 
@@ -529,49 +480,31 @@ KEY-333"></textarea></div>
                     <div class="balance-badge"><i class="fa-solid fa-coins"></i> ৳ <span id="user-balance">0</span></div>
                     <span id="reseller-expiry-badge" class="status-badge status-pending" style="display: none;"></span>
                     <span id="display-username" style="font-weight: 600; font-size: 14px;">User</span>
-                    <button type="button" class="btn btn-danger btn-sm" onclick="window.logout()">
-                        <i class="fa-solid fa-right-from-bracket"></i> Logout
-                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="window.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
                 </div>
             </div>
 
-            <!-- 1. DASHBOARD -->
             <section id="section-dashboard" class="section active">
                 <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-info"><p>Available Balance</p><h3>৳ <span id="stat-balance">0</span></h3></div>
-                        <i class="fa-solid fa-wallet stat-icon" style="color: var(--success);"></i>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-info"><p>Total Orders</p><h3 id="stat-orders">0</h3></div>
-                        <i class="fa-solid fa-cart-shopping stat-icon" style="color: var(--primary);"></i>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-info"><p>Available Panels</p><h3 id="stat-products">0</h3></div>
-                        <i class="fa-solid fa-server stat-icon" style="color: var(--secondary);"></i>
-                    </div>
+                    <div class="stat-card"><div class="stat-info"><p>Available Balance</p><h3>৳ <span id="stat-balance">0</span></h3></div><i class="fa-solid fa-wallet stat-icon" style="color: var(--success);"></i></div>
+                    <div class="stat-card"><div class="stat-info"><p>Total Orders</p><h3 id="stat-orders">0</h3></div><i class="fa-solid fa-cart-shopping stat-icon" style="color: var(--primary);"></i></div>
+                    <div class="stat-card"><div class="stat-info"><p>Available Panels</p><h3 id="stat-products">0</h3></div><i class="fa-solid fa-server stat-icon" style="color: var(--secondary);"></i></div>
                 </div>
-
                 <div class="card-panel" id="dashboard-notice-card">
                     <h3><i class="fa-solid fa-bullhorn" style="color: var(--warning);"></i> Notice Board (Multiple Notices)</h3>
                     <div class="notice-stack" id="dash-notices-list"></div>
                 </div>
-
                 <div class="card-panel" id="dashboard-link-card" style="display: none;">
                     <h3><i class="fa-solid fa-link" style="color: var(--secondary);"></i> Important Link</h3>
                     <p id="dash-link-label" style="color: var(--text-muted); font-size: 13px; margin: 8px 0 12px 0;"></p>
-                    <a id="dash-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-download btn-sm">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link
-                    </a>
+                    <a id="dash-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-download btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link</a>
                 </div>
-
                 <div class="card-panel" id="dashboard-video-card" style="display: none;">
                     <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-circle-play" style="color: var(--accent);"></i> Tutorial / Promo Video</h3>
                     <div id="dash-video-player" style="border-radius: 14px; overflow: hidden; border: 1px solid var(--card-border); background: #050811;"></div>
                 </div>
             </section>
 
-            <!-- 2. PANEL -->
             <section id="section-shop" class="section">
                 <div class="panel-tabs" id="panel-tabs-container" role="tablist" aria-label="Panel Categories"></div>
                 <div class="shop-toolbar">
@@ -583,86 +516,51 @@ KEY-333"></textarea></div>
                 <div class="products-grid" id="products-container"></div>
             </section>
 
-            <!-- 2B. FILES -->
             <section id="section-files" class="section">
                 <div class="card-panel" style="margin-bottom: 18px;">
                     <h3><i class="fa-solid fa-file-arrow-down" style="color: var(--secondary);"></i> Panel Files (MediaFire EXE / APK)</h3>
-                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 6px;">
-                        নিচের যেকোনো প্যানেলের Download বাটনে ক্লিক করলে MediaFire লিংকে নিয়ে যাবে এবং ফাইল ডাউনলোড শুরু হবে।
-                    </p>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 6px;">নিচের যেকোনো প্যানেলের Download বাটনে ক্লিক করলে MediaFire লিংকে নিয়ে যাবে এবং ফাইল ডাউনলোড শুরু হবে।</p>
                 </div>
                 <div class="products-grid" id="files-container"></div>
             </section>
 
-            <!-- 3. ADD MONEY -->
             <section id="section-add-money" class="section">
                 <div class="card-panel" style="max-width: 560px;">
                     <h3 style="margin-bottom: 15px;"><i class="fa-solid fa-money-bill-transfer" style="color: var(--success);"></i> Add Money (bKash / Nagad / Rocket)</h3>
                     <div class="payment-box">
                         <p style="font-size: 13px; margin-bottom: 8px;">নিচের নাম্বারগুলোতে <b>Send Money</b> করে Transaction ID দিন:</p>
-                        <div class="payment-row">
-                            <span>bKash: <span id="display-bkash">Loading...</span></span>
-                            <button type="button" class="btn-copy" onclick="window.copyPaymentNumber('bkash')"><i class="fa-regular fa-copy"></i> Copy</button>
-                        </div>
-                        <div class="payment-row">
-                            <span>Nagad: <span id="display-nagad">Loading...</span></span>
-                            <button type="button" class="btn-copy" onclick="window.copyPaymentNumber('nagad')"><i class="fa-regular fa-copy"></i> Copy</button>
-                        </div>
-                        <div class="payment-row">
-                            <span>Rocket: <span id="display-rocket">Loading...</span></span>
-                            <button type="button" class="btn-copy" onclick="window.copyPaymentNumber('rocket')"><i class="fa-regular fa-copy"></i> Copy</button>
-                        </div>
+                        <div class="payment-row"><span>bKash: <span id="display-bkash">Loading...</span></span><button type="button" class="btn-copy" onclick="window.copyPaymentNumber('bkash')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <div class="payment-row"><span>Nagad: <span id="display-nagad">Loading...</span></span><button type="button" class="btn-copy" onclick="window.copyPaymentNumber('nagad')"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                        <div class="payment-row"><span>Rocket: <span id="display-rocket">Loading...</span></span><button type="button" class="btn-copy" onclick="window.copyPaymentNumber('rocket')"><i class="fa-regular fa-copy"></i> Copy</button></div>
                     </div>
                     <form id="add-money-form">
-                        <div class="input-group">
-                            <label>Payment Method</label>
-                            <select id="pay-method" required>
-                                <option value="bKash">bKash</option>
-                                <option value="Nagad">Nagad</option>
-                                <option value="Rocket">Rocket</option>
-                            </select>
-                        </div>
+                        <div class="input-group"><label>Payment Method</label><select id="pay-method" required><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option></select></div>
                         <div class="input-group"><label>Amount (BDT)</label><input type="number" id="pay-amount" min="10" placeholder="e.g. 500" required></div>
                         <div class="input-group"><label>Sender Number</label><input type="text" id="pay-sender" placeholder="01XXXXXXXXX" required></div>
                         <div class="input-group"><label>Transaction ID (TrxID)</label><input type="text" id="pay-trx" placeholder="Enter TrxID" required></div>
                         <button type="submit" class="btn btn-success"><i class="fa-solid fa-paper-plane"></i> Submit Request</button>
                     </form>
                 </div>
-
                 <div class="card-panel">
                     <h3>My Add Money History</h3>
-                    <table>
-                        <thead><tr><th>Date</th><th>Method</th><th>Amount</th><th>TrxID</th><th>Status</th></tr></thead>
-                        <tbody id="user-deposit-history"></tbody>
-                    </table>
+                    <table><thead><tr><th>Date</th><th>Method</th><th>Amount</th><th>TrxID</th><th>Status</th></tr></thead><tbody id="user-deposit-history"></tbody></table>
                 </div>
             </section>
 
-            <!-- 4. MY ORDERS -->
             <section id="section-orders" class="section">
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-box-open" style="color: var(--secondary);"></i> My Purchased Panels</h3>
-                    <table>
-                        <thead><tr><th>Order ID</th><th>Panel & Plan</th><th>Price</th><th>Key / Login Info</th><th>Receipt</th></tr></thead>
-                        <tbody id="user-orders-table"></tbody>
-                    </table>
+                    <table><thead><tr><th>Order ID</th><th>Panel & Plan</th><th>Price</th><th>Key / Login Info</th><th>Receipt</th></tr></thead><tbody id="user-orders-table"></tbody></table>
                 </div>
             </section>
 
-            <!-- 5. RESELLER PANEL -->
             <section id="section-reseller" class="section">
-                <div class="card-panel">
-                    <h3><i class="fa-solid fa-user-tie" style="color: var(--secondary);"></i> Reseller Access & Device Lock</h3>
-                    <p id="reseller-status-info" style="color: var(--text-muted); font-size: 13px; margin-top: 8px; line-height: 1.7;"></p>
-                </div>
+                <div class="card-panel"><h3><i class="fa-solid fa-user-tie" style="color: var(--secondary);"></i> Reseller Access & Device Lock</h3><p id="reseller-status-info" style="color: var(--text-muted); font-size: 13px; margin-top: 8px; line-height: 1.7;"></p></div>
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Quick Add Panel (Reseller)</h3>
                     <form id="reseller-add-product-form" class="form-grid">
                         <input type="text" id="res-prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <select id="res-prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                            <option value="PHONE">PHONE</option>
-                            <option value="PC">PC</option>
-                        </select>
+                        <select id="res-prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="PHONE">PHONE</option><option value="PC">PC</option></select>
                         <select id="res-prod-cat" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></select>
                         <input type="number" id="res-prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="text" id="res-prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
@@ -673,7 +571,6 @@ KEY-333"></textarea></div>
                 </div>
             </section>
 
-            <!-- 6. MAIN ADMIN PANEL -->
             <section id="section-admin" class="section">
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-sliders" style="color: var(--secondary);"></i> Global Settings (Link, Video & Defaults)</h3>
@@ -686,9 +583,7 @@ KEY-333"></textarea></div>
                         <div class="input-group" style="margin-bottom:0;"><label>Dashboard Link Title (Optional)</label><input type="text" id="set-link-title" placeholder="e.g. Join Discord Giveaway"></div>
                         <div class="input-group" style="margin-bottom:0;"><label>Dashboard Link URL (Optional)</label><input type="url" id="set-link-url" placeholder="https://..."></div>
                         <div class="input-group" style="margin-bottom:0;"><label>Video Link (YouTube or .mp4)</label><input type="text" id="set-video" placeholder="https://youtu.be/... or https://.../video.mp4"></div>
-                        <div style="display:flex; align-items:flex-end;">
-                            <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Save Global Settings</button>
-                        </div>
+                        <div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Save Global Settings</button></div>
                     </form>
                 </div>
 
@@ -696,16 +591,11 @@ KEY-333"></textarea></div>
                     <h3><i class="fa-solid fa-bullhorn" style="color: var(--warning);"></i> Add Dashboard Notice</h3>
                     <form id="add-notice-form" class="form-grid">
                         <input type="text" id="notice-title" placeholder="Notice Title" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-muted);">
-                            <input type="checkbox" id="notice-pinned"> Pin to Top
-                        </label>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-muted);"><input type="checkbox" id="notice-pinned"> Pin to Top</label>
                         <textarea id="notice-body" rows="2" placeholder="Notice / Rules text..." required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></textarea>
                         <button type="submit" class="btn btn-warning"><i class="fa-solid fa-plus"></i> Add New Notice</button>
                     </form>
-                    <table>
-                        <thead><tr><th>Title</th><th>Notice</th><th>Pinned</th><th>Actions</th></tr></thead>
-                        <tbody id="admin-notices-table"></tbody>
-                    </table>
+                    <table><thead><tr><th>Title</th><th>Notice</th><th>Pinned</th><th>Actions</th></tr></thead><tbody id="admin-notices-table"></tbody></table>
                 </div>
 
                 <div class="card-panel">
@@ -717,10 +607,7 @@ KEY-333"></textarea></div>
                         <input type="number" id="res-balance" placeholder="Initial Balance (BDT)" min="0" value="0" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register Reseller Role</button>
                     </form>
-                    <table>
-                        <thead><tr><th>Name</th><th>Gmail</th><th>Status</th><th>Expires At</th><th>Locked Device</th><th>Actions</th></tr></thead>
-                        <tbody id="admin-resellers-table"></tbody>
-                    </table>
+                    <table><thead><tr><th>Name</th><th>Gmail</th><th>Status</th><th>Expires At</th><th>Locked Device</th><th>Actions</th></tr></thead><tbody id="admin-resellers-table"></tbody></table>
                 </div>
 
                 <div class="card-panel">
@@ -734,20 +621,14 @@ KEY-333"></textarea></div>
 
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-clock" style="color: var(--warning);"></i> Add Money Requests</h3>
-                    <table>
-                        <thead><tr><th>User Gmail</th><th>Method</th><th>Amount</th><th>Sender</th><th>TrxID</th><th>Status</th><th>Action</th></tr></thead>
-                        <tbody id="admin-deposits-table"></tbody>
-                    </table>
+                    <table><thead><tr><th>User Gmail</th><th>Method</th><th>Amount</th><th>Sender</th><th>TrxID</th><th>Status</th><th>Action</th></tr></thead><tbody id="admin-deposits-table"></tbody></table>
                 </div>
 
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Add New Panel + Bulk Key Pool</h3>
                     <form id="add-product-form" class="form-grid">
                         <input type="text" id="prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <select id="prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                            <option value="PHONE">PHONE</option>
-                            <option value="PC">PC</option>
-                        </select>
+                        <select id="prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="PHONE">PHONE</option><option value="PC">PC</option></select>
                         <select id="prod-cat" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></select>
                         <input type="number" id="prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <input type="text" id="prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
@@ -761,17 +642,11 @@ KEY-333"></textarea></div>
                     <h3><i class="fa-solid fa-file-circle-plus" style="color: var(--secondary);"></i> Add MediaFire File (EXE / APK)</h3>
                     <form id="add-file-form" class="form-grid">
                         <input type="text" id="file-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                        <select id="file-type" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
-                            <option value="EXE">PC EXE</option>
-                            <option value="APK">Android APK</option>
-                        </select>
+                        <select id="file-type" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"><option value="EXE">PC EXE</option><option value="APK">Android APK</option></select>
                         <input type="url" id="file-url" placeholder="https://www.mediafire.com/file/..." required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <button type="submit" class="btn btn-success">Add File Link</button>
                     </form>
-                    <table>
-                        <thead><tr><th>Panel Name</th><th>Type</th><th>MediaFire Link</th><th>Action</th></tr></thead>
-                        <tbody id="admin-files-table"></tbody>
-                    </table>
+                    <table><thead><tr><th>Panel Name</th><th>Type</th><th>MediaFire Link</th><th>Action</th></tr></thead><tbody id="admin-files-table"></tbody></table>
                 </div>
 
                 <div class="card-panel">
@@ -781,81 +656,55 @@ KEY-333"></textarea></div>
                         <button type="button" class="platform-tab" id="filter-tab-PHONE" onclick="window.setAdminPlatformFilter('PHONE')">Phone Panels</button>
                         <button type="button" class="platform-tab" id="filter-tab-PC" onclick="window.setAdminPlatformFilter('PC')">PC Panels</button>
                     </div>
-                    <table>
-                        <thead><tr><th>Name</th><th>Platform</th><th>Category</th><th>Stock</th><th>Durations & Price</th><th>Actions</th></tr></thead>
-                        <tbody id="admin-products-table"></tbody>
-                    </table>
+                    <table><thead><tr><th>Name</th><th>Platform</th><th>Category</th><th>Status</th><th>Durations & Price</th><th>Actions</th></tr></thead><tbody id="admin-products-table"></tbody></table>
                 </div>
 
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-users" style="color: var(--secondary);"></i> Registered Users</h3>
-                    <table>
-                        <thead><tr><th>Name</th><th>Gmail</th><th>Role</th><th>Saved Balance</th></tr></thead>
-                        <tbody id="admin-users-table"></tbody>
-                    </table>
+                    <table><thead><tr><th>Name</th><th>Gmail</th><th>Role</th><th>Saved Balance</th></tr></thead><tbody id="admin-users-table"></tbody></table>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- ==================== SMOOTH CONSTELLATION DOT BACKGROUND ==================== -->
     <script>
         (function initSmoothConstellationBackground() {
             const canvas = document.getElementById('live-bg-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d', { alpha: true });
             if (!ctx) return;
-
             const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let width = 0, height = 0, scanY = 0, lastTime = 0, resizeTimer = null;
             const nodes = [];
-
             function resize() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
+                width = window.innerWidth; height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
-
             function seedNodes() {
                 nodes.length = 0;
                 const count = Math.min(82, Math.max(36, Math.floor((width * height) / 17000)));
                 for (let i = 0; i < count; i++) {
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = 0.42 + Math.random() * 0.42;
-                    nodes.push({
-                        x: Math.random() * width, y: Math.random() * height,
-                        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-                        r: 2.6 + Math.random() * 2.6, cyan: i % 2 === 0
-                    });
+                    const angle = Math.random() * Math.PI * 2, speed = 0.42 + Math.random() * 0.42;
+                    nodes.push({ x: Math.random() * width, y: Math.random() * height, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: 2.6 + Math.random() * 2.6, cyan: i % 2 === 0 });
                 }
             }
-
             function render(now) {
                 if (now - lastTime < 16) { if (!reducedMotion) requestAnimationFrame(render); return; }
-                lastTime = now;
-                ctx.clearRect(0, 0, width, height);
-
+                lastTime = now; ctx.clearRect(0, 0, width, height);
                 scanY = (scanY + 1.1) % (height + 160);
                 const grad = ctx.createLinearGradient(0, scanY - 80, 0, scanY + 80);
-                grad.addColorStop(0, 'rgba(0, 229, 223, 0)');
-                grad.addColorStop(0.5, 'rgba(0, 229, 223, 0.06)');
-                grad.addColorStop(1, 'rgba(0, 229, 223, 0)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, scanY - 80, width, 160);
-
+                grad.addColorStop(0, 'rgba(0, 229, 223, 0)'); grad.addColorStop(0.5, 'rgba(0, 229, 223, 0.06)'); grad.addColorStop(1, 'rgba(0, 229, 223, 0)');
+                ctx.fillStyle = grad; ctx.fillRect(0, scanY - 80, width, 160);
                 const maxDist = 185, maxDistSq = maxDist * maxDist;
                 ctx.lineWidth = 1.25;
                 for (let i = 0; i < nodes.length; i++) {
-                    const a = nodes[i];
-                    a.x += a.vx; a.y += a.vy;
+                    const a = nodes[i]; a.x += a.vx; a.y += a.vy;
                     if (a.x < 0) { a.x = 0; a.vx *= -1; } else if (a.x > width) { a.x = width; a.vx *= -1; }
                     if (a.y < 0) { a.y = 0; a.vy *= -1; } else if (a.y > height) { a.y = height; a.vy *= -1; }
                     for (let j = i + 1; j < nodes.length; j++) {
-                        const b = nodes[j];
-                        const dx = a.x - b.x, dy = a.y - b.y, distSq = dx * dx + dy * dy;
+                        const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, distSq = dx * dx + dy * dy;
                         if (distSq < maxDistSq) {
                             const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.38;
                             ctx.strokeStyle = a.cyan ? `rgba(0, 229, 223, ${alpha.toFixed(3)})` : `rgba(124, 108, 255, ${alpha.toFixed(3)})`;
@@ -863,29 +712,20 @@ KEY-333"></textarea></div>
                         }
                     }
                     ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-                    ctx.fillStyle = a.cyan ? 'rgba(0, 229, 223, 0.88)' : 'rgba(124, 108, 255, 0.86)';
-                    ctx.fill();
+                    ctx.fillStyle = a.cyan ? 'rgba(0, 229, 223, 0.88)' : 'rgba(124, 108, 255, 0.86)'; ctx.fill();
                 }
                 if (!reducedMotion) requestAnimationFrame(render);
             }
-
             resize(); seedNodes(); requestAnimationFrame(render);
             window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { resize(); seedNodes(); }, 100); }, { passive: true });
         })();
     </script>
 
-    <!-- ==================== FIREBASE AUTH + FIRESTORE SDK ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-        import {
-            getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-            signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-        import {
-            getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
-            onSnapshot, query, where, runTransaction
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+        import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCHVlDH9Vs0SuUXEF8SzSzka6b1keUf9tI",
@@ -907,29 +747,14 @@ KEY-333"></textarea></div>
         const DEFAULT_CATEGORIES = ['NON ROOT', 'ROOT', 'IOS', 'PC'];
         const DEVICE_STORAGE_KEY = 'sas_panel_device_id_v1';
 
-        let currentUser = null;
-        let cachedCategories = [...DEFAULT_CATEGORIES];
-        let cachedProducts = [];
-        let cachedFiles = [];
-        let cachedNotices = [];
-        let cachedOrders = [];
+        let currentUser = null, cachedCategories = [...DEFAULT_CATEGORIES], cachedProducts = [], cachedFiles = [], cachedNotices = [], cachedOrders = [];
         let cachedSettings = { bkash: "01700-000000", nagad: "01800-000000", rocket: "01900-000000", linkTitle: "", linkUrl: "", videoUrl: "" };
-        let unsubscribers = [];
-        let sfxCtx = null;
-        let pendingBuyProduct = null;
-        let selectedPlanIndex = 0;
-        let activePanelCategory = 'ROOT';
-        let adminPlatformFilter = 'ALL';
-        let activeReceipt = null;
-        let introTimer = null, popupTimer = null, expiryInterval = null;
-        let isLoggingIn = false, isPurchasing = false;
+        let unsubscribers = [], sfxCtx = null, pendingBuyProduct = null, selectedPlanIndex = 0, activePanelCategory = 'ROOT', adminPlatformFilter = 'ALL', activeReceipt = null;
+        let introTimer = null, popupTimer = null, expiryInterval = null, isLoggingIn = false, isPurchasing = false;
 
         function getDeviceId() {
             let id = localStorage.getItem(DEVICE_STORAGE_KEY);
-            if (!id) {
-                id = 'dev_' + (crypto?.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10)));
-                localStorage.setItem(DEVICE_STORAGE_KEY, id);
-            }
+            if (!id) { id = 'dev_' + (crypto?.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10))); localStorage.setItem(DEVICE_STORAGE_KEY, id); }
             return id;
         }
 
@@ -940,16 +765,12 @@ KEY-333"></textarea></div>
         }
 
         function getKeyPool(product) {
-            if (Array.isArray(product.keyPool)) {
-                return product.keyPool.map(k => String(k).trim()).filter(Boolean);
-            }
-            if (product.secret) return [String(product.secret).trim()];
+            if (Array.isArray(product.keyPool)) return product.keyPool.map(k => String(k).trim()).filter(Boolean);
+            if (product.secret && product.secret !== 'OUT_OF_STOCK') return [String(product.secret).trim()];
             return [];
         }
 
-        function parseKeyLines(raw) {
-            return String(raw || '').split(/\r?\n/).map(k => k.trim()).filter(Boolean);
-        }
+        function parseKeyLines(raw) { return String(raw || '').split(/\r?\n/).map(k => k.trim()).filter(Boolean); }
 
         function toYouTubeEmbedUrl(url) {
             if (!url) return "";
@@ -957,55 +778,30 @@ KEY-333"></textarea></div>
             if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
             const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
             if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
-            if (url.includes("youtube.com/embed/")) return url;
-            return "";
+            return url.includes("youtube.com/embed/") ? url : "";
         }
 
         function renderDashboardNotices() {
             const listEl = document.getElementById("dash-notices-list");
             if (!listEl) return;
             const sorted = [...cachedNotices].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || (b.createdAt || 0) - (a.createdAt || 0));
-            listEl.innerHTML = sorted.length ? sorted.map(n => `
-                <div class="notice-item ${n.pinned ? 'pinned' : ''}">
-                    <div class="notice-meta">
-                        <strong style="color:${n.pinned ? 'var(--secondary)' : 'var(--warning)'}; font-size:13px;">${n.pinned ? '<i class="fa-solid fa-thumbtack"></i> ' : ''}${n.title || 'Notice'}</strong>
-                        <span>${n.date || ''}</span>
-                    </div>
-                    <div style="color:var(--text-main); font-size:13.5px; line-height:1.65; white-space:pre-line;">${n.body || ''}</div>
-                </div>
-            `).join('') : `<div class="notice-item"><div style="color:var(--text-muted); font-size:13.5px;">১. পেমেন্ট করার পর সঠিক TrxID দিন।<br>২. প্যানেল কি/লগইন শেয়ার করা যাবে না।</div></div>`;
+            listEl.innerHTML = sorted.length ? sorted.map(n => `<div class="notice-item ${n.pinned ? 'pinned' : ''}"><div class="notice-meta"><strong style="color:${n.pinned ? 'var(--secondary)' : 'var(--warning)'}; font-size:13px;">${n.pinned ? '<i class="fa-solid fa-thumbtack"></i> ' : ''}${n.title || 'Notice'}</strong><span>${n.date || ''}</span></div><div style="color:var(--text-main); font-size:13.5px; line-height:1.65; white-space:pre-line;">${n.body || ''}</div></div>`).join('') : `<div class="notice-item"><div style="color:var(--text-muted); font-size:13.5px;">১. পেমেন্ট করার পর সঠিক TrxID দিন।<br>২. প্যানেল কি/লগইন শেয়ার করা যাবে না।</div></div>`;
         }
 
         function renderAdminNotices() {
             const tbody = document.getElementById("admin-notices-table");
             if (!tbody) return;
             const sorted = [...cachedNotices].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || (b.createdAt || 0) - (a.createdAt || 0));
-            tbody.innerHTML = sorted.length ? sorted.map(n => `
-                <tr>
-                    <td><b>${n.title || 'Notice'}</b></td>
-                    <td style="max-width:300px; white-space:pre-line; color:var(--text-muted);">${n.body || ''}</td>
-                    <td>${n.pinned ? '<span class="status-badge status-approved">PINNED</span>' : '<span class="status-badge status-pending">NORMAL</span>'}</td>
-                    <td style="display:flex; gap:6px;">
-                        <button class="btn btn-warning btn-sm" onclick="window.togglePinNotice('${n.id}', ${Boolean(n.pinned)})">${n.pinned ? 'Unpin' : 'Pin'}</button>
-                        <button class="btn btn-danger btn-sm" onclick="window.deleteNotice('${n.id}')">Delete</button>
-                    </td>
-                </tr>
-            `).join('') : `<tr><td colspan="4" style="text-align:center; color:#64748b;">No notices added yet.</td></tr>`;
+            tbody.innerHTML = sorted.length ? sorted.map(n => `<tr><td><b>${n.title || 'Notice'}</b></td><td style="max-width:300px; white-space:pre-line; color:var(--text-muted);">${n.body || ''}</td><td>${n.pinned ? '<span class="status-badge status-approved">PINNED</span>' : '<span class="status-badge status-pending">NORMAL</span>'}</td><td style="display:flex; gap:6px;"><button class="btn btn-warning btn-sm" onclick="window.togglePinNotice('${n.id}', ${Boolean(n.pinned)})">${n.pinned ? 'Unpin' : 'Pin'}</button><button class="btn btn-danger btn-sm" onclick="window.deleteNotice('${n.id}')">Delete</button></td></tr>`).join('') : `<tr><td colspan="4" style="text-align:center; color:#64748b;">No notices added yet.</td></tr>`;
         }
 
         function renderDashboardMedia(settingsData = {}) {
-            const linkCard = document.getElementById("dashboard-link-card");
-            const linkLabel = document.getElementById("dash-link-label");
-            const linkBtn = document.getElementById("dash-link-btn");
-            const rawLink = (settingsData.linkUrl || "").trim();
+            const linkCard = document.getElementById("dashboard-link-card"), linkLabel = document.getElementById("dash-link-label"), linkBtn = document.getElementById("dash-link-btn"), rawLink = (settingsData.linkUrl || "").trim();
             if (linkCard && linkLabel && linkBtn) {
                 if (/^https?:\/\//i.test(rawLink)) { linkLabel.textContent = (settingsData.linkTitle || "").trim() || rawLink; linkBtn.href = rawLink; linkCard.style.display = "block"; }
                 else { linkCard.style.display = "none"; }
             }
-            const videoCard = document.getElementById("dashboard-video-card");
-            const playerEl = document.getElementById("dash-video-player");
-            const rawVideo = (settingsData.videoUrl || "").trim();
-            const ytEmbed = toYouTubeEmbedUrl(rawVideo);
+            const videoCard = document.getElementById("dashboard-video-card"), playerEl = document.getElementById("dash-video-player"), rawVideo = (settingsData.videoUrl || "").trim(), ytEmbed = toYouTubeEmbedUrl(rawVideo);
             if (videoCard && playerEl) {
                 if (ytEmbed) { playerEl.innerHTML = `<iframe src="${ytEmbed}" style="width:100%; aspect-ratio:16/9; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`; videoCard.style.display = "block"; }
                 else if (/\.mp4(\?|$)/i.test(rawVideo) && /^https?:\/\//i.test(rawVideo)) { playerEl.innerHTML = `<video src="${rawVideo}" controls playsinline preload="metadata" style="width:100%; max-height:360px; display:block;"></video>`; videoCard.style.display = "block"; }
@@ -1022,9 +818,7 @@ KEY-333"></textarea></div>
         }
 
         function createNoiseBuffer(ctx, durationSec) {
-            const length = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
-            const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-            const data = buffer.getChannelData(0);
+            const length = Math.max(1, Math.floor(ctx.sampleRate * durationSec)), buffer = ctx.createBuffer(1, length, ctx.sampleRate), data = buffer.getChannelData(0);
             for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (length * 0.55));
             return buffer;
         }
@@ -1033,7 +827,7 @@ KEY-333"></textarea></div>
             try {
                 const ctx = await unlockAudioContext(); if (!ctx) return;
                 const now = ctx.currentTime + 0.03;
-                const starter = ctx.createOscillator(); const starterGain = ctx.createGain();
+                const starter = ctx.createOscillator(), starterGain = ctx.createGain();
                 starter.type = 'triangle'; starter.frequency.setValueAtTime(95, now); starter.frequency.exponentialRampToValueAtTime(210, now + 0.35);
                 starterGain.gain.setValueAtTime(0.001, now); starterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.08); starterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
                 starter.connect(starterGain).connect(ctx.destination); starter.start(now); starter.stop(now + 0.45);
@@ -1057,7 +851,7 @@ KEY-333"></textarea></div>
                 if (!ctx) return;
                 const now = ctx.currentTime;
                 [587.33, 880, 1174.66].forEach((freq, i) => {
-                    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                    const osc = ctx.createOscillator(), gain = ctx.createGain();
                     osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now + i * 0.08);
                     gain.gain.setValueAtTime(0.001, now + i * 0.08); gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.08 + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
                     osc.connect(gain).connect(ctx.destination); osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.3);
@@ -1069,7 +863,7 @@ KEY-333"></textarea></div>
             unlockAudioContext().then((ctx) => {
                 if (!ctx) return;
                 const now = ctx.currentTime;
-                const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
                 osc.type = 'sine'; osc.frequency.setValueAtTime(740, now);
                 gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.14, now + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
                 osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.08);
@@ -1077,25 +871,18 @@ KEY-333"></textarea></div>
         }
 
         document.addEventListener('pointerdown', () => { unlockAudioContext(); }, { passive: true });
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('button, .nav-links a, .support-btn, .auth-switch span, .duration-option, .platform-tab')) playPremiumClickSound();
-        }, true);
+        document.addEventListener('click', (e) => { if (e.target.closest('button, .nav-links a, .support-btn, .auth-switch span, .duration-option, .platform-tab')) playPremiumClickSound(); }, true);
 
         function showToast(msg, isError = false) {
             const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.style.background = isError ? '#ff4d6d' : '#00d09c';
-            toast.style.color = isError ? '#ffffff' : '#051310';
-            toast.style.display = 'block';
+            toast.textContent = msg; toast.style.background = isError ? '#ff4d6d' : '#00d09c'; toast.style.color = isError ? '#ffffff' : '#051310'; toast.style.display = 'block';
             setTimeout(() => toast.style.display = 'none', 3400);
         }
 
         function showPurchasePopup(msg) {
             clearTimeout(popupTimer);
             const pop = document.getElementById('purchase-popup');
-            document.getElementById('purchase-popup-text').textContent = msg;
-            pop.classList.add('show');
-            playPurchaseSuccessSound();
+            document.getElementById('purchase-popup-text').textContent = msg; pop.classList.add('show'); playPurchaseSuccessSound();
             popupTimer = setTimeout(() => pop.classList.remove('show'), 4200);
         }
 
@@ -1117,10 +904,7 @@ KEY-333"></textarea></div>
 
         function syncCategorySelects(selectedEditValue = null) {
             const optionsHtml = cachedCategories.map(c => `<option value="${c}">${c}</option>`).join('');
-            ['prod-cat', 'res-prod-cat'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) { const prev = el.value; el.innerHTML = optionsHtml; if (cachedCategories.includes(prev)) el.value = prev; }
-            });
+            ['prod-cat', 'res-prod-cat'].forEach(id => { const el = document.getElementById(id); if (el) { const prev = el.value; el.innerHTML = optionsHtml; if (cachedCategories.includes(prev)) el.value = prev; } });
             const editSelect = document.getElementById('edit-prod-cat');
             if (editSelect) { editSelect.innerHTML = optionsHtml; if (selectedEditValue && cachedCategories.includes(selectedEditValue)) editSelect.value = selectedEditValue; }
         }
@@ -1128,38 +912,25 @@ KEY-333"></textarea></div>
         function renderPanelTabs() {
             const container = document.getElementById('panel-tabs-container');
             if (!cachedCategories.includes(activePanelCategory)) activePanelCategory = cachedCategories[0] || 'ROOT';
-            container.innerHTML = cachedCategories.map(cat => `
-                <button type="button" class="panel-tab-btn ${cat === activePanelCategory ? 'active' : ''}" onclick="window.selectPanelCategory('${cat.replace(/'/g, "\\'")}')">
-                    <i class="fa-solid ${getCategoryIcon(cat)}"></i> ${cat}
-                </button>
-            `).join('');
-            if (document.getElementById('section-shop')?.classList.contains('active')) {
-                document.getElementById('page-title').textContent = `PANEL • ${activePanelCategory}`;
-            }
+            container.innerHTML = cachedCategories.map(cat => `<button type="button" class="panel-tab-btn ${cat === activePanelCategory ? 'active' : ''}" onclick="window.selectPanelCategory('${cat.replace(/'/g, "\\'")}')"><i class="fa-solid ${getCategoryIcon(cat)}"></i> ${cat}</button>`).join('');
+            if (document.getElementById('section-shop')?.classList.contains('active')) document.getElementById('page-title').textContent = `PANEL • ${activePanelCategory}`;
         }
 
         function renderAdminCategories() {
             const el = document.getElementById('admin-categories-list');
             if (!el) return;
-            el.innerHTML = cachedCategories.map(cat => {
-                const isDefault = DEFAULT_CATEGORIES.includes(cat);
-                return `<span class="cat-manage-chip">${cat}${!isDefault ? `<button type="button" title="Delete" onclick="window.deleteCategory('${cat.replace(/'/g, "\\'")}')"><i class="fa-solid fa-xmark"></i></button>` : ''}</span>`;
-            }).join('');
+            el.innerHTML = cachedCategories.map(cat => `<span class="cat-manage-chip">${cat}${!DEFAULT_CATEGORIES.includes(cat) ? `<button type="button" title="Delete" onclick="window.deleteCategory('${cat.replace(/'/g, "\\'")}')"><i class="fa-solid fa-xmark"></i></button>` : ''}</span>`).join('');
         }
 
         function playLoginIntro(email) {
             clearTimeout(introTimer);
-            const splash = document.getElementById('intro-splash');
-            splash.classList.add('show');
-            playPremiumCarSound();
+            const splash = document.getElementById('intro-splash'); splash.classList.add('show'); playPremiumCarSound();
             introTimer = setTimeout(() => { splash.classList.remove('show'); setTimeout(() => { finishLogin(email); }, 360); }, 4000);
         }
 
         window.copyPaymentNumber = async (method) => {
-            const num = (cachedSettings[method] || '').trim();
-            if (!num) return showToast('Number not available!', true);
-            try { await navigator.clipboard.writeText(num); showToast(`${method.toUpperCase()} number copied: ${num}`); }
-            catch (_) { showToast(`Copy manually: ${num}`, true); }
+            const num = (cachedSettings[method] || '').trim(); if (!num) return showToast('Number not available!', true);
+            try { await navigator.clipboard.writeText(num); showToast(`${method.toUpperCase()} number copied: ${num}`); } catch (_) { showToast(`Copy manually: ${num}`, true); }
         };
 
         function parsePlans(product) {
@@ -1168,10 +939,9 @@ KEY-333"></textarea></div>
             const raw = String(product.plansText || '').trim();
             if (raw) {
                 const parsed = raw.split(',').map(part => {
-                    const clean = part.trim();
-                    if (!clean) return null;
+                    const clean = part.trim(); if (!clean) return null;
                     const pairMatch = clean.match(/^(.+?)\s*[:=\-]\s*(\d+)\s*$/);
-                    if (pairMatch) { const label = pairMatch[1].trim(); const price = parseInt(pairMatch[2], 10); return label && !Number.isNaN(price) && price > 0 ? { label, price } : null; }
+                    if (pairMatch) { const label = pairMatch[1].trim(), price = parseInt(pairMatch[2], 10); return label && !Number.isNaN(price) && price > 0 ? { label, price } : null; }
                     const dayOnlyMatch = clean.match(/^(\d+)\s*(?:day|days|d)?$/i);
                     if (dayOnlyMatch) { const d = parseInt(dayOnlyMatch[1], 10); if (d > 0) return { label: `${d} ${d === 1 ? 'Day' : 'Days'}`, price: base }; }
                     return { label: clean, price: base };
@@ -1185,12 +955,9 @@ KEY-333"></textarea></div>
 
         async function seedDefaults() {
             const settingsRef = doc(db, "settings", "global");
-            if (!(await getDoc(settingsRef)).exists()) {
-                await setDoc(settingsRef, { bkash: "01700-000000", nagad: "01800-000000", rocket: "01900-000000", whatsapp: "https://wa.me/8801700000000", discord: "https://discord.gg/saspanel", linkTitle: "", linkUrl: "", videoUrl: "" });
-            }
+            if (!(await getDoc(settingsRef)).exists()) await setDoc(settingsRef, { bkash: "01700-000000", nagad: "01800-000000", rocket: "01900-000000", whatsapp: "https://wa.me/8801700000000", discord: "https://discord.gg/saspanel", linkTitle: "", linkUrl: "", videoUrl: "" });
             for (const cat of DEFAULT_CATEGORIES) {
-                const slug = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                const catRef = doc(db, "categories", slug);
+                const slug = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-'), catRef = doc(db, "categories", slug);
                 if (!(await getDoc(catRef)).exists()) await setDoc(catRef, { name: cat, order: DEFAULT_CATEGORIES.indexOf(cat) });
             }
         }
@@ -1198,28 +965,21 @@ KEY-333"></textarea></div>
 
         onSnapshot(collection(db, "categories"), (snap) => {
             const fromDb = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 999) - (b.order ?? 999)).map(d => normalizeCategory(d.name || d.id));
-            const merged = [...DEFAULT_CATEGORIES];
-            fromDb.forEach(c => { if (!merged.includes(c)) merged.push(c); });
-            cachedCategories = merged;
-            renderPanelTabs(); syncCategorySelects(); window.renderProducts();
+            const merged = [...DEFAULT_CATEGORIES]; fromDb.forEach(c => { if (!merged.includes(c)) merged.push(c); });
+            cachedCategories = merged; renderPanelTabs(); syncCategorySelects(); window.renderProducts();
             if (currentUser && currentUser.role === 'admin') renderAdminCategories();
         });
 
         onSnapshot(collection(db, "notices"), (snap) => {
             cachedNotices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderDashboardNotices();
-            if (currentUser && currentUser.role === 'admin') renderAdminNotices();
+            renderDashboardNotices(); if (currentUser && currentUser.role === 'admin') renderAdminNotices();
         });
 
         onSnapshot(doc(db, "settings", "global"), (snap) => {
-            if (!snap.exists()) return;
-            const s = snap.data();
+            if (!snap.exists()) return; const s = snap.data();
             cachedSettings = { bkash: s.bkash || "01700-000000", nagad: s.nagad || "01800-000000", rocket: s.rocket || "01900-000000", linkTitle: s.linkTitle || "", linkUrl: s.linkUrl || "", videoUrl: s.videoUrl || "" };
-            document.getElementById('display-bkash').textContent = cachedSettings.bkash;
-            document.getElementById('display-nagad').textContent = cachedSettings.nagad;
-            document.getElementById('display-rocket').textContent = cachedSettings.rocket;
-            document.getElementById('support-wa-link').href = s.whatsapp || "https://wa.me/8801700000000";
-            document.getElementById('support-dc-link').href = s.discord || "https://discord.gg/saspanel";
+            document.getElementById('display-bkash').textContent = cachedSettings.bkash; document.getElementById('display-nagad').textContent = cachedSettings.nagad; document.getElementById('display-rocket').textContent = cachedSettings.rocket;
+            document.getElementById('support-wa-link').href = s.whatsapp || "https://wa.me/8801700000000"; document.getElementById('support-dc-link').href = s.discord || "https://discord.gg/saspanel";
             renderDashboardMedia(cachedSettings);
             if (currentUser && currentUser.role === 'admin') {
                 document.getElementById('set-bkash').value = cachedSettings.bkash; document.getElementById('set-nagad').value = cachedSettings.nagad; document.getElementById('set-rocket').value = cachedSettings.rocket;
@@ -1231,49 +991,36 @@ KEY-333"></textarea></div>
         onSnapshot(collection(db, "products"), (snap) => {
             cachedProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             document.getElementById('stat-products').textContent = cachedProducts.length;
-            window.renderProducts();
-            if (currentUser && currentUser.role === 'admin') renderAdminProducts();
+            window.renderProducts(); if (currentUser && currentUser.role === 'admin') renderAdminProducts();
         });
 
         onSnapshot(collection(db, "files"), (snap) => {
             cachedFiles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderFiles();
-            if (currentUser && currentUser.role === 'admin') renderAdminFiles();
+            renderFiles(); if (currentUser && currentUser.role === 'admin') renderAdminFiles();
         });
 
         async function validateAndLockReseller(userData, email) {
             if (userData.role !== 'reseller') return { ok: true, data: userData };
             const now = Date.now(), expiresAt = Number(userData.expiresAt || 0);
-            if (userData.status === 'expired' || (expiresAt > 0 && now >= expiresAt)) {
-                await updateDoc(doc(db, "users", email), { status: 'expired' }).catch(() => {});
-                return { ok: false, reason: 'Reseller duration expired! Login disabled.' };
-            }
+            if (userData.status === 'expired' || (expiresAt > 0 && now >= expiresAt)) { await updateDoc(doc(db, "users", email), { status: 'expired' }).catch(() => {}); return { ok: false, reason: 'Reseller duration expired! Login disabled.' }; }
             const thisDeviceId = getDeviceId(), lockedDeviceId = userData.lockedDeviceId || '';
-            if (!lockedDeviceId) {
-                await setDoc(doc(db, "users", email), { lockedDeviceId: thisDeviceId, lockedAt: now, status: 'active' }, { merge: true });
-                return { ok: true, data: { ...userData, lockedDeviceId: thisDeviceId, lockedAt: now, status: 'active' } };
-            }
+            if (!lockedDeviceId) { await setDoc(doc(db, "users", email), { lockedDeviceId: thisDeviceId, lockedAt: now, status: 'active' }, { merge: true }); return { ok: true, data: { ...userData, lockedDeviceId: thisDeviceId, lockedAt: now, status: 'active' } }; }
             if (lockedDeviceId !== thisDeviceId) return { ok: false, reason: 'Login limit reached! Already locked to another device.' };
             return { ok: true, data: userData };
         }
 
         async function syncAuthUserAndLogin(user) {
-            if (!user || !user.email || isLoggingIn) return;
-            isLoggingIn = true;
+            if (!user || !user.email || isLoggingIn) return; isLoggingIn = true;
             try {
-                const email = user.email.trim().toLowerCase();
-                const userRef = doc(db, "users", email);
-                const snap = await getDoc(userRef);
+                const email = user.email.trim().toLowerCase(), userRef = doc(db, "users", email), snap = await getDoc(userRef);
                 if (!snap.exists()) {
                     const newUser = { name: user.displayName || email.split("@")[0], email, role: email === "admin@saspanel.com" ? "admin" : "user", balance: 0, provider: user.providerData?.[0]?.providerId || "password", uid: user.uid };
-                    await setDoc(userRef, newUser, { merge: true });
-                    currentUser = newUser; playLoginIntro(email); return;
+                    await setDoc(userRef, newUser, { merge: true }); currentUser = newUser; playLoginIntro(email); return;
                 }
                 const check = await validateAndLockReseller(snap.data(), email);
                 if (!check.ok) { try { await signOut(auth); } catch (_) {} showToast(check.reason, true); return; }
                 currentUser = { ...check.data, name: check.data.name || user.displayName || email.split("@")[0], email, uid: user.uid };
-                await setDoc(userRef, { name: currentUser.name, uid: user.uid }, { merge: true });
-                playLoginIntro(email);
+                await setDoc(userRef, { name: currentUser.name, uid: user.uid }, { merge: true }); playLoginIntro(email);
             } finally { isLoggingIn = false; }
         }
 
@@ -1281,9 +1028,8 @@ KEY-333"></textarea></div>
             const btn = document.getElementById('google-login-btn'); btn.disabled = true; unlockAudioContext();
             try { const result = await signInWithPopup(auth, googleProvider); await syncAuthUserAndLogin(result.user); }
             catch (err) {
-                if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
-                    try { await signInWithRedirect(auth, googleProvider); return; } catch (redirErr) { showToast(redirErr.message || 'Google Sign-In failed!', true); }
-                } else if (err.code !== 'auth/popup-closed-by-user') { showToast(err.message || 'Google Sign-In failed!', true); }
+                if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') { try { await signInWithRedirect(auth, googleProvider); return; } catch (redirErr) { showToast(redirErr.message || 'Google Sign-In failed!', true); } }
+                else if (err.code !== 'auth/popup-closed-by-user') { showToast(err.message || 'Google Sign-In failed!', true); }
             } finally { btn.disabled = false; }
         });
 
@@ -1292,20 +1038,16 @@ KEY-333"></textarea></div>
         let isLoginMode = true;
         window.toggleAuthMode = () => {
             isLoginMode = !isLoginMode;
-            document.getElementById('login-form').style.display = isLoginMode ? 'block' : 'none';
-            document.getElementById('register-form').style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('login-form').style.display = isLoginMode ? 'block' : 'none'; document.getElementById('register-form').style.display = isLoginMode ? 'none' : 'block';
             document.getElementById('auth-subtitle').textContent = isLoginMode ? 'Sign up or login with Firebase Auth Gmail' : 'Create your free SAS Panel Shop account';
             document.getElementById('switch-text').innerHTML = isLoginMode ? `Don't have an account? <span onclick="window.toggleAuthMode()">Sign Up Now</span>` : `Already have an account? <span onclick="window.toggleAuthMode()">Login Here</span>`;
         };
 
         window.showSection = (sectionId) => {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-            document.getElementById(`section-${sectionId}`).classList.add('active');
-            document.getElementById(`nav-${sectionId}`)?.classList.add('active');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.getElementById(`section-${sectionId}`).classList.add('active'); document.getElementById(`nav-${sectionId}`)?.classList.add('active');
             const titles = { dashboard: 'Dashboard', shop: `PANEL • ${activePanelCategory}`, files: 'Files (EXE / APK)', 'add-money': 'Add Money', orders: 'My Orders', reseller: 'Reseller Panel', admin: 'Main Admin Panel' };
-            document.getElementById('page-title').textContent = titles[sectionId];
-            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('page-title').textContent = titles[sectionId]; document.getElementById('sidebar').classList.remove('open');
         };
 
         window.selectPanelCategory = (category) => { activePanelCategory = normalizeCategory(category); renderPanelTabs(); document.getElementById('page-title').textContent = `PANEL • ${activePanelCategory}`; window.renderProducts(); };
@@ -1315,11 +1057,8 @@ KEY-333"></textarea></div>
         document.getElementById('register-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('reg-name').value.trim(), email = document.getElementById('reg-email').value.trim().toLowerCase(), password = document.getElementById('reg-password').value;
-            try {
-                const cred = await createUserWithEmailAndPassword(auth, email, password);
-                await setDoc(doc(db, "users", email), { name, email, role: 'user', balance: 0, uid: cred.user.uid }, { merge: true });
-                showToast('Account created! Now login with your Gmail.'); e.target.reset(); document.getElementById('login-email').value = email; window.toggleAuthMode();
-            } catch (err) { showToast(err.message || 'Registration failed!', true); }
+            try { const cred = await createUserWithEmailAndPassword(auth, email, password); await setDoc(doc(db, "users", email), { name, email, role: 'user', balance: 0, uid: cred.user.uid }, { merge: true }); showToast('Account created! Now login with your Gmail.'); e.target.reset(); document.getElementById('login-email').value = email; window.toggleAuthMode(); }
+            catch (err) { showToast(err.message || 'Registration failed!', true); }
         });
 
         document.getElementById('login-form').addEventListener('submit', async (e) => {
@@ -1332,12 +1071,9 @@ KEY-333"></textarea></div>
         async function forceAutoLogout(reasonMsg) { showToast(reasonMsg, true); await window.logout(true); }
 
         window.logout = async (silentToast = false) => {
-            clearTimeout(introTimer); clearInterval(expiryInterval); expiryInterval = null;
-            document.getElementById('intro-splash').classList.remove('show');
-            unsubscribers.forEach(unsub => unsub()); unsubscribers = [];
-            currentUser = null; cachedOrders = [];
-            document.getElementById('reseller-expiry-badge').style.display = 'none';
-            try { await signOut(auth); } catch (_) {}
+            clearTimeout(introTimer); clearInterval(expiryInterval); expiryInterval = null; document.getElementById('intro-splash').classList.remove('show');
+            unsubscribers.forEach(unsub => unsub()); unsubscribers = []; currentUser = null; cachedOrders = [];
+            document.getElementById('reseller-expiry-badge').style.display = 'none'; try { await signOut(auth); } catch (_) {}
             document.getElementById('login-form').reset(); document.getElementById('sidebar').classList.remove('open');
             document.getElementById('app-screen').style.display = 'none'; document.getElementById('auth-screen').style.display = 'flex';
             if (!silentToast) showToast('Logged out successfully!');
@@ -1346,8 +1082,7 @@ KEY-333"></textarea></div>
         function finishLogin(email) {
             document.getElementById('auth-screen').style.display = 'none'; document.getElementById('app-screen').style.display = 'block';
             const isAdmin = currentUser.role === 'admin', isReseller = currentUser.role === 'reseller';
-            document.getElementById('admin-menu-item').style.display = isAdmin ? 'block' : 'none';
-            document.getElementById('reseller-menu-item').style.display = isReseller ? 'block' : 'none';
+            document.getElementById('admin-menu-item').style.display = isAdmin ? 'block' : 'none'; document.getElementById('reseller-menu-item').style.display = isReseller ? 'block' : 'none';
             document.getElementById('role-label').textContent = isAdmin ? 'Main Administrator' : (isReseller ? 'Reseller Panel' : 'Customer Panel');
             renderPanelTabs(); syncCategorySelects(); window.showSection('shop');
 
@@ -1356,29 +1091,21 @@ KEY-333"></textarea></div>
                 expiryInterval = setInterval(async () => {
                     if (!currentUser || currentUser.role !== 'reseller') return;
                     const exp = Number(currentUser.expiresAt || 0);
-                    if (currentUser.status === 'expired' || (exp > 0 && Date.now() >= exp)) {
-                        await updateDoc(doc(db, "users", email), { status: 'expired' }).catch(() => {});
-                        await forceAutoLogout('Reseller duration expired! Auto logged out.');
-                    }
+                    if (currentUser.status === 'expired' || (exp > 0 && Date.now() >= exp)) { await updateDoc(doc(db, "users", email), { status: 'expired' }).catch(() => {}); await forceAutoLogout('Reseller duration expired! Auto logged out.'); }
                 }, 5000);
             }
 
             unsubscribers.push(onSnapshot(doc(db, "users", email), async (snap) => {
-                if (!snap.exists()) return;
-                const latest = snap.data();
+                if (!snap.exists()) return; const latest = snap.data();
                 if (latest.role === 'reseller') {
                     const exp = Number(latest.expiresAt || 0);
                     if (latest.status === 'expired' || (exp > 0 && Date.now() >= exp)) { await forceAutoLogout('Reseller duration expired! Auto logged out.'); return; }
                     if (latest.lockedDeviceId && latest.lockedDeviceId !== getDeviceId()) { await forceAutoLogout('Login limit reached! Logged out from this device.'); return; }
-                    const badge = document.getElementById('reseller-expiry-badge');
-                    const remDays = Math.max(0, Math.ceil((exp - Date.now()) / (1000 * 60 * 60 * 24)));
+                    const badge = document.getElementById('reseller-expiry-badge'), remDays = Math.max(0, Math.ceil((exp - Date.now()) / (1000 * 60 * 60 * 24)));
                     badge.textContent = `Reseller: ${remDays}d left`; badge.style.display = 'inline-block';
                     document.getElementById('reseller-status-info').textContent = `Expires: ${exp ? new Date(exp).toLocaleString() : 'N/A'} | Locked Device ID: ${latest.lockedDeviceId || 'Will lock on first login'}`;
                 }
-                currentUser = latest;
-                document.getElementById('display-username').textContent = currentUser.name;
-                document.getElementById('user-balance').textContent = currentUser.balance;
-                document.getElementById('stat-balance').textContent = currentUser.balance;
+                currentUser = latest; document.getElementById('display-username').textContent = currentUser.name; document.getElementById('user-balance').textContent = currentUser.balance; document.getElementById('stat-balance').textContent = currentUser.balance;
             }));
 
             unsubscribers.push(onSnapshot(query(collection(db, "deposits"), where("email", "==", email)), (snap) => {
@@ -1389,27 +1116,14 @@ KEY-333"></textarea></div>
             unsubscribers.push(onSnapshot(query(collection(db, "orders"), where("email", "==", email)), (snap) => {
                 cachedOrders = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 document.getElementById('stat-orders').textContent = cachedOrders.length;
-                document.getElementById('user-orders-table').innerHTML = cachedOrders.length ? cachedOrders.map(o => `
-                    <tr>
-                        <td style="font-family:monospace; color:var(--text-muted);">${o.orderId || o.id.slice(0, 8)}</td>
-                        <td><b>${o.productName}</b> ${o.duration ? `<span class="plan-chip">${o.duration}</span>` : ''}</td>
-                        <td>৳ ${o.price}</td>
-                        <td style="color: var(--secondary); font-family: monospace;">${o.secret}</td>
-                        <td><button class="btn btn-primary btn-sm" onclick="window.openReceiptById('${o.id}')"><i class="fa-solid fa-receipt"></i> Receipt</button></td>
-                    </tr>
-                `).join('') : `<tr><td colspan="5" style="text-align:center; color:#64748b;">No orders yet.</td></tr>`;
+                document.getElementById('user-orders-table').innerHTML = cachedOrders.length ? cachedOrders.map(o => `<tr><td style="font-family:monospace; color:var(--text-muted);">${o.orderId || o.id.slice(0, 8)}</td><td><b>${o.productName}</b> ${o.duration ? `<span class="plan-chip">${o.duration}</span>` : ''}</td><td>৳ ${o.price}</td><td style="color: var(--secondary); font-family: monospace;">${o.secret}</td><td><button class="btn btn-primary btn-sm" onclick="window.openReceiptById('${o.id}')"><i class="fa-solid fa-receipt"></i> Receipt</button></td></tr>`).join('') : `<tr><td colspan="5" style="text-align:center; color:#64748b;">No orders yet.</td></tr>`;
             }));
 
             if (isAdmin) {
                 unsubscribers.push(onSnapshot(collection(db, "deposits"), (snap) => {
                     const allDeps = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    document.getElementById('admin-deposits-table').innerHTML = allDeps.length ? allDeps.map(d => `
-                        <tr><td>${d.email}</td><td>${d.method}</td><td>৳ ${d.amount}</td><td>${d.sender}</td><td>${d.trx}</td>
-                        <td><span class="status-badge status-${d.status.toLowerCase()}">${d.status}</span></td>
-                        <td>${d.status === 'Pending' ? `<button class="btn btn-success btn-sm" onclick="window.handleDepositAction('${d.id}', '${d.email}', ${d.amount}, 'Approved')">Approve</button> <button class="btn btn-danger btn-sm" onclick="window.handleDepositAction('${d.id}', '${d.email}', ${d.amount}, 'Rejected')">Reject</button>` : '-'}</td></tr>
-                    `).join('') : `<tr><td colspan="7" style="text-align:center; color:#64748b;">No deposit requests.</td></tr>`;
+                    document.getElementById('admin-deposits-table').innerHTML = allDeps.length ? allDeps.map(d => `<tr><td>${d.email}</td><td>${d.method}</td><td>৳ ${d.amount}</td><td>${d.sender}</td><td>${d.trx}</td><td><span class="status-badge status-${d.status.toLowerCase()}">${d.status}</span></td><td>${d.status === 'Pending' ? `<button class="btn btn-success btn-sm" onclick="window.handleDepositAction('${d.id}', '${d.email}', ${d.amount}, 'Approved')">Approve</button> <button class="btn btn-danger btn-sm" onclick="window.handleDepositAction('${d.id}', '${d.email}', ${d.amount}, 'Rejected')">Reject</button>` : '-'}</td></tr>`).join('') : `<tr><td colspan="7" style="text-align:center; color:#64748b;">No deposit requests.</td></tr>`;
                 }));
-
                 unsubscribers.push(onSnapshot(collection(db, "users"), (snap) => {
                     const allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                     document.getElementById('admin-users-table').innerHTML = allUsers.map(u => `<tr><td>${u.name}</td><td>${u.email}</td><td><span class="status-badge ${u.role === 'admin' ? 'status-approved' : 'status-pending'}">${(u.role || 'user').toUpperCase()}</span></td><td>৳ ${u.balance || 0}</td></tr>`).join('');
@@ -1423,99 +1137,48 @@ KEY-333"></textarea></div>
             }
         }
 
-        document.getElementById('add-notice-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await addDoc(collection(db, "notices"), { title: document.getElementById('notice-title').value.trim(), body: document.getElementById('notice-body').value.trim(), pinned: document.getElementById('notice-pinned').checked, date: new Date().toLocaleDateString(), createdAt: Date.now() });
-            e.target.reset(); showToast('নতুন Notice যোগ হয়েছে!');
-        });
-
+        document.getElementById('add-notice-form').addEventListener('submit', async (e) => { e.preventDefault(); await addDoc(collection(db, "notices"), { title: document.getElementById('notice-title').value.trim(), body: document.getElementById('notice-body').value.trim(), pinned: document.getElementById('notice-pinned').checked, date: new Date().toLocaleDateString(), createdAt: Date.now() }); e.target.reset(); showToast('নতুন Notice যোগ হয়েছে!'); });
         window.togglePinNotice = async (id, currentPinned) => { await updateDoc(doc(db, "notices", id), { pinned: !currentPinned }); showToast(!currentPinned ? 'Pinned!' : 'Unpinned!'); };
         window.deleteNotice = async (id) => { await deleteDoc(doc(db, "notices", id)); showToast('Notice deleted!', true); };
 
         document.getElementById('add-reseller-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('res-name').value.trim(), email = document.getElementById('res-email').value.trim().toLowerCase();
-            const days = Math.max(1, parseInt(document.getElementById('res-days').value, 10) || 30), balance = Math.max(0, parseInt(document.getElementById('res-balance').value, 10) || 0);
+            e.preventDefault(); const name = document.getElementById('res-name').value.trim(), email = document.getElementById('res-email').value.trim().toLowerCase(), days = Math.max(1, parseInt(document.getElementById('res-days').value, 10) || 30), balance = Math.max(0, parseInt(document.getElementById('res-balance').value, 10) || 0);
             await setDoc(doc(db, "users", email), { name, email, role: 'reseller', status: 'active', balance, durationDays: days, expiresAt: Date.now() + days * 86400000, lockedDeviceId: '', createdAt: Date.now() }, { merge: true });
             e.target.reset(); showToast(`Reseller role set for ${email} (${days} days).`);
         });
-
-        window.extendResellerDays = async (email, addDays) => { const ref = doc(db, "users", email); const snap = await getDoc(ref); if (!snap.exists()) return; await updateDoc(ref, { expiresAt: Math.max(Date.now(), Number(snap.data().expiresAt || 0)) + addDays * 86400000, status: 'active' }); showToast(`Extended ${email} by +${addDays} days!`); };
+        window.extendResellerDays = async (email, addDays) => { const ref = doc(db, "users", email), snap = await getDoc(ref); if (!snap.exists()) return; await updateDoc(ref, { expiresAt: Math.max(Date.now(), Number(snap.data().expiresAt || 0)) + addDays * 86400000, status: 'active' }); showToast(`Extended ${email} by +${addDays} days!`); };
         window.revokeReseller = async (email) => { await updateDoc(doc(db, "users", email), { status: 'expired', expiresAt: Date.now() - 1000 }); showToast(`Revoked ${email}!`, true); };
 
         document.getElementById('reseller-add-product-form').addEventListener('submit', async (e) => {
             e.preventDefault(); if (!currentUser || currentUser.role !== 'reseller') return showToast('Reseller access required!', true);
-            const keyPool = parseKeyLines(document.getElementById('res-prod-keys').value);
-            if (!keyPool.length) return showToast('At least 1 key required!', true);
-            await addDoc(collection(db, "products"), {
-                name: document.getElementById('res-prod-name').value.trim(), platform: document.getElementById('res-prod-platform').value,
-                category: normalizeCategory(document.getElementById('res-prod-cat').value), price: parseInt(document.getElementById('res-prod-price').value, 10),
-                plansText: document.getElementById('res-prod-plans').value.trim(), desc: document.getElementById('res-prod-desc').value.trim(),
-                keyPool, secret: keyPool[0], createdBy: currentUser.email
-            });
+            const keyPool = parseKeyLines(document.getElementById('res-prod-keys').value); if (!keyPool.length) return showToast('At least 1 key required!', true);
+            await addDoc(collection(db, "products"), { name: document.getElementById('res-prod-name').value.trim(), platform: document.getElementById('res-prod-platform').value, category: normalizeCategory(document.getElementById('res-prod-cat').value), price: parseInt(document.getElementById('res-prod-price').value, 10), plansText: document.getElementById('res-prod-plans').value.trim(), desc: document.getElementById('res-prod-desc').value.trim(), keyPool, secret: keyPool[0], createdBy: currentUser.email });
             e.target.reset(); showToast('Panel & key pool added!');
         });
 
-        document.getElementById('add-category-form').addEventListener('submit', async (e) => {
-            e.preventDefault(); const catName = normalizeCategory(document.getElementById('new-cat-name').value); if (!catName) return;
-            await setDoc(doc(db, "categories", catName.toLowerCase().replace(/[^a-z0-9]+/g, '-')), { name: catName, order: cachedCategories.length }, { merge: true });
-            activePanelCategory = catName; e.target.reset(); showToast(`"${catName}" category added!`);
-        });
-
-        window.deleteCategory = async (catName) => {
-            const norm = normalizeCategory(catName); if (DEFAULT_CATEGORIES.includes(norm)) return showToast('Default category delete করা যাবে না!', true);
-            await deleteDoc(doc(db, "categories", norm.toLowerCase().replace(/[^a-z0-9]+/g, '-')));
-            if (activePanelCategory === norm) activePanelCategory = 'ROOT'; showToast(`"${norm}" deleted!`, true);
-        };
+        document.getElementById('add-category-form').addEventListener('submit', async (e) => { e.preventDefault(); const catName = normalizeCategory(document.getElementById('new-cat-name').value); if (!catName) return; await setDoc(doc(db, "categories", catName.toLowerCase().replace(/[^a-z0-9]+/g, '-')), { name: catName, order: cachedCategories.length }, { merge: true }); activePanelCategory = catName; e.target.reset(); showToast(`"${catName}" category added!`); });
+        window.deleteCategory = async (catName) => { const norm = normalizeCategory(catName); if (DEFAULT_CATEGORIES.includes(norm)) return showToast('Default category delete করা যাবে না!', true); await deleteDoc(doc(db, "categories", norm.toLowerCase().replace(/[^a-z0-9]+/g, '-'))); if (activePanelCategory === norm) activePanelCategory = 'ROOT'; showToast(`"${norm}" deleted!`, true); };
 
         window.renderProducts = () => {
-            const container = document.getElementById('products-container');
-            const qText = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
-            const filtered = cachedProducts.filter(p => {
-                if (normalizeCategory(p.category) !== activePanelCategory) return false;
-                if (!qText) return true;
-                return String(p.name || '').toLowerCase().includes(qText) || String(p.desc || '').toLowerCase().includes(qText);
-            });
+            const container = document.getElementById('products-container'), qText = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
+            const filtered = cachedProducts.filter(p => normalizeCategory(p.category) === activePanelCategory && (!qText || String(p.name || '').toLowerCase().includes(qText) || String(p.desc || '').toLowerCase().includes(qText)));
             container.innerHTML = filtered.length ? filtered.map(p => {
-                const plans = parsePlans(p), minPrice = Math.min(...plans.map(x => x.price));
-                const cat = normalizeCategory(p.category), plat = inferPlatform(p), stock = getKeyPool(p).length;
-                return `
-                    <div class="product-card">
-                        <div>
-                            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
-                                <span class="product-badge" style="margin-bottom:0;">${cat}</span>
-                                <span class="platform-badge"><i class="fa-solid ${plat === 'PC' ? 'fa-desktop' : 'fa-mobile-screen-button'}"></i> ${plat}</span>
-                                <span class="stock-badge ${stock > 0 ? 'stock-ok' : 'stock-out'}">${stock > 0 ? `Stock: ${stock}` : 'Out of Stock'}</span>
-                            </div>
-                            <h3 class="product-title">${p.name}</h3>
-                            <p class="product-desc">${p.desc || 'Instant automated delivery.'}</p>
-                            <div class="plan-chips">${plans.map(pl => `<span class="plan-chip">${pl.label}: ৳${pl.price}</span>`).join('')}</div>
-                        </div>
-                        <div>
-                            <div class="product-price">From ৳ ${minPrice}</div>
-                            <button class="btn btn-primary" ${stock === 0 ? 'disabled' : ''} onclick="window.openBuyModal('${p.id}')"><i class="fa-solid fa-cart-shopping"></i> ${stock > 0 ? 'Buy Now' : 'Sold Out'}</button>
-                        </div>
-                    </div>
-                `;
+                const plans = parsePlans(p), minPrice = Math.min(...plans.map(x => x.price)), cat = normalizeCategory(p.category), plat = inferPlatform(p), inStock = getKeyPool(p).length > 0;
+                return `<div class="product-card"><div><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:10px;"><span class="product-badge" style="margin-bottom:0;">${cat}</span><span class="platform-badge"><i class="fa-solid ${plat === 'PC' ? 'fa-desktop' : 'fa-mobile-screen-button'}"></i> ${plat}</span><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></div><h3 class="product-title">${p.name}</h3><p class="product-desc">${p.desc || 'Instant automated delivery.'}</p><div class="plan-chips">${plans.map(pl => `<span class="plan-chip">${pl.label}: ৳${pl.price}</span>`).join('')}</div></div><div><div class="product-price">From ৳ ${minPrice}</div><button class="btn btn-primary" ${!inStock ? 'disabled' : ''} onclick="window.openBuyModal('${p.id}')"><i class="fa-solid fa-cart-shopping"></i> ${inStock ? 'Buy Now' : 'Stock Out'}</button></div></div>`;
             }).join('') : `<div class="card-panel"><p style="color:var(--text-muted);">No matching <b>${activePanelCategory}</b> panels found.</p></div>`;
         };
 
         window.openBuyModal = (productId) => {
             const product = cachedProducts.find(p => p.id === productId); if (!product) return;
             pendingBuyProduct = product; selectedPlanIndex = 0;
-            document.getElementById('buy-modal-product-name').textContent = `${product.name} • ${normalizeCategory(product.category)} (${getKeyPool(product).length} keys in stock)`;
+            const inStock = getKeyPool(product).length > 0;
+            document.getElementById('buy-modal-product-name').textContent = `${product.name} • ${normalizeCategory(product.category)} (${inStock ? 'In Stock' : 'Stock Out'})`;
             renderBuyDurationList(); document.getElementById('buy-plan-modal').style.display = 'flex';
         };
 
         function renderBuyDurationList() {
-            if (!pendingBuyProduct) return;
-            const plans = parsePlans(pendingBuyProduct);
-            document.getElementById('buy-duration-list').innerHTML = plans.map((pl, idx) => `
-                <div class="duration-option ${idx === selectedPlanIndex ? 'active' : ''}" onclick="window.selectBuyPlan(${idx})">
-                    <span style="font-weight: 600;"><i class="fa-regular fa-calendar-check" style="color: var(--secondary);"></i> ${pl.label}</span>
-                    <span style="font-weight: 700; color: var(--warning);">৳ ${pl.price}</span>
-                </div>
-            `).join('');
+            if (!pendingBuyProduct) return; const plans = parsePlans(pendingBuyProduct);
+            document.getElementById('buy-duration-list').innerHTML = plans.map((pl, idx) => `<div class="duration-option ${idx === selectedPlanIndex ? 'active' : ''}" onclick="window.selectBuyPlan(${idx})"><span style="font-weight: 600;"><i class="fa-regular fa-calendar-check" style="color: var(--secondary);"></i> ${pl.label}</span><span style="font-weight: 700; color: var(--warning);">৳ ${pl.price}</span></div>`).join('');
         }
 
         window.selectBuyPlan = (idx) => { selectedPlanIndex = idx; renderBuyDurationList(); };
@@ -1523,77 +1186,45 @@ KEY-333"></textarea></div>
 
         function openReceiptModal(receipt) {
             activeReceipt = receipt;
-            document.getElementById('rec-id').textContent = receipt.orderId;
-            document.getElementById('rec-panel').textContent = receipt.productName;
-            document.getElementById('rec-plan').textContent = receipt.duration || 'Standard';
-            document.getElementById('rec-price').textContent = `৳ ${receipt.price}`;
-            document.getElementById('rec-date').textContent = receipt.date;
-            document.getElementById('rec-key').textContent = receipt.secret;
+            document.getElementById('rec-id').textContent = receipt.orderId; document.getElementById('rec-panel').textContent = receipt.productName; document.getElementById('rec-plan').textContent = receipt.duration || 'Standard';
+            document.getElementById('rec-price').textContent = `৳ ${receipt.price}`; document.getElementById('rec-date').textContent = receipt.date; document.getElementById('rec-key').textContent = receipt.secret;
             document.getElementById('receipt-modal').style.display = 'flex';
         }
 
-        window.openReceiptById = (docId) => {
-            const o = cachedOrders.find(x => x.id === docId); if (!o) return;
-            openReceiptModal({ orderId: o.orderId || o.id.slice(0, 8), productName: o.productName, duration: o.duration, price: o.price, date: o.date, secret: o.secret });
-        };
-
+        window.openReceiptById = (docId) => { const o = cachedOrders.find(x => x.id === docId); if (!o) return; openReceiptModal({ orderId: o.orderId || o.id.slice(0, 8), productName: o.productName, duration: o.duration, price: o.price, date: o.date, secret: o.secret }); };
         window.closeReceiptModal = () => { document.getElementById('receipt-modal').style.display = 'none'; };
         window.copyReceiptKey = async () => { if (!activeReceipt) return; try { await navigator.clipboard.writeText(activeReceipt.secret); showToast('Key copied!'); } catch (_) {} };
         window.downloadReceiptTxt = () => {
             if (!activeReceipt) return;
-            const content = `SAS PANEL SHOP RECEIPT\nOrder ID: ${activeReceipt.orderId}\nPanel: ${activeReceipt.productName}\nDuration: ${activeReceipt.duration}\nPrice: BDT ${activeReceipt.price}\nDate: ${activeReceipt.date}\nKey/Info: ${activeReceipt.secret}\n`;
-            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url; a.download = `${activeReceipt.orderId}.txt`; a.click();
-            URL.revokeObjectURL(url);
+            const blob = new Blob([`SAS PANEL SHOP RECEIPT\nOrder ID: ${activeReceipt.orderId}\nPanel: ${activeReceipt.productName}\nDuration: ${activeReceipt.duration}\nPrice: BDT ${activeReceipt.price}\nDate: ${activeReceipt.date}\nKey/Info: ${activeReceipt.secret}\n`], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `${activeReceipt.orderId}.txt`; a.click(); URL.revokeObjectURL(url);
         };
 
         document.getElementById('confirm-buy-btn').addEventListener('click', async () => {
             if (!pendingBuyProduct || !currentUser || isPurchasing) return;
-            const plan = parsePlans(pendingBuyProduct)[selectedPlanIndex] || parsePlans(pendingBuyProduct)[0];
-            const prodRef = doc(db, "products", pendingBuyProduct.id);
-            const userRef = doc(db, "users", currentUser.email);
-            const orderRef = doc(collection(db, "orders"));
-            const orderId = 'SAS-' + Date.now().toString(36).toUpperCase();
-            const dateStr = new Date().toLocaleDateString();
-            const cat = normalizeCategory(pendingBuyProduct.category);
-
-            isPurchasing = true;
-            const btn = document.getElementById('confirm-buy-btn');
-            btn.disabled = true;
+            const plan = parsePlans(pendingBuyProduct)[selectedPlanIndex] || parsePlans(pendingBuyProduct)[0], prodRef = doc(db, "products", pendingBuyProduct.id), userRef = doc(db, "users", currentUser.email), orderRef = doc(collection(db, "orders"));
+            const orderId = 'SAS-' + Date.now().toString(36).toUpperCase(), dateStr = new Date().toLocaleDateString(), cat = normalizeCategory(pendingBuyProduct.category);
+            isPurchasing = true; const btn = document.getElementById('confirm-buy-btn'); btn.disabled = true;
             try {
                 let assignedKey = '';
                 await runTransaction(db, async (tx) => {
                     const [uSnap, pSnap] = await Promise.all([tx.get(userRef), tx.get(prodRef)]);
                     if (!uSnap.exists() || !pSnap.exists()) throw new Error('Account or panel not found');
-                    const bal = Number(uSnap.data().balance || 0);
-                    if (bal < plan.price) throw new Error(`Insufficient Balance! Need ৳${plan.price}.`);
-                    const pool = getKeyPool(pSnap.data());
-                    if (!pool.length) throw new Error('Out of stock! No keys left.');
-                    assignedKey = pool[0];
-                    const remaining = pool.slice(1);
-                    tx.update(userRef, { balance: bal - plan.price });
-                    tx.update(prodRef, { keyPool: remaining, secret: remaining[0] || 'OUT_OF_STOCK' });
+                    const bal = Number(uSnap.data().balance || 0); if (bal < plan.price) throw new Error(`Insufficient Balance! Need ৳${plan.price}.`);
+                    const pool = getKeyPool(pSnap.data()); if (!pool.length) throw new Error('Stock Out! No keys left.');
+                    assignedKey = pool[0]; const remaining = pool.slice(1);
+                    tx.update(userRef, { balance: bal - plan.price }); tx.update(prodRef, { keyPool: remaining, secret: remaining[0] || 'OUT_OF_STOCK' });
                     tx.set(orderRef, { orderId, email: currentUser.email, productName: `${pendingBuyProduct.name} (${cat})`, duration: plan.label, price: plan.price, secret: assignedKey, date: dateStr, createdAt: Date.now() });
                 });
-                const boughtName = `${pendingBuyProduct.name} (${cat})`;
-                window.closeBuyModal();
-                showPurchasePopup(`${boughtName} • ${orderId}`);
-                openReceiptModal({ orderId, productName: boughtName, duration: plan.label, price: plan.price, date: dateStr, secret: assignedKey });
-            } catch (err) {
-                showToast(err.message || 'Purchase failed!', true);
-            } finally {
-                isPurchasing = false;
-                btn.disabled = false;
-            }
+                const boughtName = `${pendingBuyProduct.name} (${cat})`; window.closeBuyModal();
+                showPurchasePopup(`${boughtName} • ${orderId}`); openReceiptModal({ orderId, productName: boughtName, duration: plan.label, price: plan.price, date: dateStr, secret: assignedKey });
+            } catch (err) { showToast(err.message || 'Purchase failed!', true); }
+            finally { isPurchasing = false; btn.disabled = false; }
         });
 
         function renderFiles() {
             const container = document.getElementById('files-container');
-            container.innerHTML = cachedFiles.length ? cachedFiles.map(f => {
-                const safeUrl = /^https?:\/\//i.test(f.url || '') ? f.url : '#';
-                return `<div class="file-card"><div><span class="product-badge">${f.fileType || 'EXE'} • MediaFire</span><h3 class="product-title">${f.name}</h3><div class="file-link-box">${safeUrl}</div></div><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-download"><i class="fa-solid fa-download"></i> Download ${f.fileType || 'File'}</a></div>`;
-            }).join('') : `<div class="card-panel"><p style="color:var(--text-muted);">No MediaFire files uploaded yet.</p></div>`;
+            container.innerHTML = cachedFiles.length ? cachedFiles.map(f => { const safeUrl = /^https?:\/\//i.test(f.url || '') ? f.url : '#'; return `<div class="file-card"><div><span class="product-badge">${f.fileType || 'EXE'} • MediaFire</span><h3 class="product-title">${f.name}</h3><div class="file-link-box">${safeUrl}</div></div><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-download"><i class="fa-solid fa-download"></i> Download ${f.fileType || 'File'}</a></div>`; }).join('') : `<div class="card-panel"><p style="color:var(--text-muted);">No MediaFire files uploaded yet.</p></div>`;
         }
 
         document.getElementById('add-money-form').addEventListener('submit', async (e) => {
@@ -1608,11 +1239,7 @@ KEY-333"></textarea></div>
             e.target.reset(); showToast('Request submitted! Waiting for Admin approval.');
         });
 
-        document.getElementById('settings-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await setDoc(doc(db, "settings", "global"), { bkash: document.getElementById('set-bkash').value.trim(), nagad: document.getElementById('set-nagad').value.trim(), rocket: document.getElementById('set-rocket').value.trim(), whatsapp: document.getElementById('set-wa').value.trim(), discord: document.getElementById('set-dc').value.trim(), linkTitle: document.getElementById('set-link-title').value.trim(), linkUrl: document.getElementById('set-link-url').value.trim(), videoUrl: document.getElementById('set-video').value.trim() }, { merge: true });
-            showToast('Global settings updated!');
-        });
+        document.getElementById('settings-form').addEventListener('submit', async (e) => { e.preventDefault(); await setDoc(doc(db, "settings", "global"), { bkash: document.getElementById('set-bkash').value.trim(), nagad: document.getElementById('set-nagad').value.trim(), rocket: document.getElementById('set-rocket').value.trim(), whatsapp: document.getElementById('set-wa').value.trim(), discord: document.getElementById('set-dc').value.trim(), linkTitle: document.getElementById('set-link-title').value.trim(), linkUrl: document.getElementById('set-link-url').value.trim(), videoUrl: document.getElementById('set-video').value.trim() }, { merge: true }); showToast('Global settings updated!'); });
 
         window.handleDepositAction = async (depId, userEmail, amount, action) => {
             const depRef = doc(db, "deposits", depId), userRef = doc(db, "users", userEmail);
@@ -1620,72 +1247,47 @@ KEY-333"></textarea></div>
                 await runTransaction(db, async (tx) => {
                     const depSnap = await tx.get(depRef); if (!depSnap.exists()) throw new Error('Deposit not found');
                     if (depSnap.data().status !== 'Pending') throw new Error(`Already ${depSnap.data().status}`);
-                    let userSnap = null;
-                    if (action === 'Approved') { userSnap = await tx.get(userRef); if (!userSnap.exists()) throw new Error('User not found'); }
-                    tx.update(depRef, { status: action });
-                    if (action === 'Approved' && userSnap) tx.update(userRef, { balance: Number(userSnap.data().balance || 0) + Number(amount) });
+                    let userSnap = null; if (action === 'Approved') { userSnap = await tx.get(userRef); if (!userSnap.exists()) throw new Error('User not found'); }
+                    tx.update(depRef, { status: action }); if (action === 'Approved' && userSnap) tx.update(userRef, { balance: Number(userSnap.data().balance || 0) + Number(amount) });
                 });
                 showToast(action === 'Approved' ? `Approved ৳${amount}` : 'Rejected', action !== 'Approved');
             } catch (err) { showToast(err.message || 'Action failed!', true); }
         };
 
         document.getElementById('add-product-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const keyPool = parseKeyLines(document.getElementById('prod-keys').value);
-            if (!keyPool.length) return showToast('At least 1 key required!', true);
-            await addDoc(collection(db, "products"), {
-                name: document.getElementById('prod-name').value.trim(), platform: document.getElementById('prod-platform').value,
-                category: normalizeCategory(document.getElementById('prod-cat').value), price: parseInt(document.getElementById('prod-price').value, 10),
-                plansText: document.getElementById('prod-plans').value.trim(), desc: document.getElementById('prod-desc').value.trim(),
-                keyPool, secret: keyPool[0]
-            });
-            e.target.reset(); showToast(`Panel added with ${keyPool.length} keys!`);
+            e.preventDefault(); const keyPool = parseKeyLines(document.getElementById('prod-keys').value); if (!keyPool.length) return showToast('At least 1 key required!', true);
+            await addDoc(collection(db, "products"), { name: document.getElementById('prod-name').value.trim(), platform: document.getElementById('prod-platform').value, category: normalizeCategory(document.getElementById('prod-cat').value), price: parseInt(document.getElementById('prod-price').value, 10), plansText: document.getElementById('prod-plans').value.trim(), desc: document.getElementById('prod-desc').value.trim(), keyPool, secret: keyPool[0] });
+            e.target.reset(); showToast('Panel added with keys!');
         });
 
         function renderAdminProducts() {
             const list = cachedProducts.filter(p => adminPlatformFilter === 'ALL' || inferPlatform(p) === adminPlatformFilter);
             document.getElementById('admin-products-table').innerHTML = list.length ? list.map(p => {
-                const plat = inferPlatform(p), stock = getKeyPool(p).length;
-                return `<tr><td><b>${p.name}</b></td><td><span class="platform-badge">${plat}</span></td><td><span class="plan-chip">${normalizeCategory(p.category)}</span></td><td><span class="stock-badge ${stock > 0 ? 'stock-ok' : 'stock-out'}">${stock} keys</span></td><td style="color:var(--warning); font-size:12px;">${plansToText(p)}</td><td style="display:flex; gap:6px;"><button class="btn btn-warning btn-sm" onclick="window.openEditModal('${p.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="window.deleteProduct('${p.id}')">Delete</button></td></tr>`;
+                const plat = inferPlatform(p), inStock = getKeyPool(p).length > 0;
+                return `<tr><td><b>${p.name}</b></td><td><span class="platform-badge">${plat}</span></td><td><span class="plan-chip">${normalizeCategory(p.category)}</span></td><td><span class="stock-badge ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Stock Out'}</span></td><td style="color:var(--warning); font-size:12px;">${plansToText(p)}</td><td style="display:flex; gap:6px;"><button class="btn btn-warning btn-sm" onclick="window.openEditModal('${p.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="window.deleteProduct('${p.id}')">Delete</button></td></tr>`;
             }).join('') : `<tr><td colspan="6" style="text-align:center; color:#64748b;">No panels found.</td></tr>`;
         }
 
         window.openEditModal = (id) => {
             const p = cachedProducts.find(item => item.id === id); if (!p) return;
             const cat = normalizeCategory(p.category); syncCategorySelects(cat);
-            document.getElementById('edit-prod-id').value = p.id; document.getElementById('edit-prod-name').value = p.name;
-            document.getElementById('edit-prod-platform').value = inferPlatform(p); document.getElementById('edit-prod-cat').value = cat;
-            document.getElementById('edit-prod-price').value = p.price; document.getElementById('edit-prod-plans').value = plansToText(p);
+            document.getElementById('edit-prod-id').value = p.id; document.getElementById('edit-prod-name').value = p.name; document.getElementById('edit-prod-platform').value = inferPlatform(p);
+            document.getElementById('edit-prod-cat').value = cat; document.getElementById('edit-prod-price').value = p.price; document.getElementById('edit-prod-plans').value = plansToText(p);
             document.getElementById('edit-prod-desc').value = p.desc || ''; document.getElementById('edit-prod-keys').value = getKeyPool(p).join('\n');
             document.getElementById('edit-product-modal').style.display = 'flex';
         };
-
         window.closeEditModal = () => document.getElementById('edit-product-modal').style.display = 'none';
 
         document.getElementById('edit-product-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('edit-prod-id').value, keyPool = parseKeyLines(document.getElementById('edit-prod-keys').value);
-            await updateDoc(doc(db, "products", id), {
-                name: document.getElementById('edit-prod-name').value.trim(), platform: document.getElementById('edit-prod-platform').value,
-                category: normalizeCategory(document.getElementById('edit-prod-cat').value), price: parseInt(document.getElementById('edit-prod-price').value, 10),
-                plansText: document.getElementById('edit-prod-plans').value.trim(), desc: document.getElementById('edit-prod-desc').value.trim(),
-                keyPool, secret: keyPool[0] || 'OUT_OF_STOCK'
-            });
+            e.preventDefault(); const id = document.getElementById('edit-prod-id').value, keyPool = parseKeyLines(document.getElementById('edit-prod-keys').value);
+            await updateDoc(doc(db, "products", id), { name: document.getElementById('edit-prod-name').value.trim(), platform: document.getElementById('edit-prod-platform').value, category: normalizeCategory(document.getElementById('edit-prod-cat').value), price: parseInt(document.getElementById('edit-prod-price').value, 10), plansText: document.getElementById('edit-prod-plans').value.trim(), desc: document.getElementById('edit-prod-desc').value.trim(), keyPool, secret: keyPool[0] || 'OUT_OF_STOCK' });
             window.closeEditModal(); showToast('Panel & key pool updated!');
         });
 
         window.deleteProduct = async (id) => { await deleteDoc(doc(db, "products", id)); showToast('Panel deleted!', true); };
 
-        document.getElementById('add-file-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await addDoc(collection(db, "files"), { name: document.getElementById('file-name').value.trim(), fileType: document.getElementById('file-type').value, url: document.getElementById('file-url').value.trim(), createdAt: Date.now() });
-            e.target.reset(); showToast('File link added!');
-        });
-
-        function renderAdminFiles() {
-            document.getElementById('admin-files-table').innerHTML = cachedFiles.length ? cachedFiles.map(f => `<tr><td><b>${f.name}</b></td><td><span class="plan-chip">${f.fileType || 'EXE'}</span></td><td style="font-family:monospace; color:var(--secondary); max-width:260px; overflow:hidden; text-overflow:ellipsis;">${f.url}</td><td><button class="btn btn-danger btn-sm" onclick="window.deleteFile('${f.id}')">Delete</button></td></tr>`).join('') : `<tr><td colspan="4" style="text-align:center; color:#64748b;">No files added yet.</td></tr>`;
-        }
-
+        document.getElementById('add-file-form').addEventListener('submit', async (e) => { e.preventDefault(); await addDoc(collection(db, "files"), { name: document.getElementById('file-name').value.trim(), fileType: document.getElementById('file-type').value, url: document.getElementById('file-url').value.trim(), createdAt: Date.now() }); e.target.reset(); showToast('File link added!'); });
+        function renderAdminFiles() { document.getElementById('admin-files-table').innerHTML = cachedFiles.length ? cachedFiles.map(f => `<tr><td><b>${f.name}</b></td><td><span class="plan-chip">${f.fileType || 'EXE'}</span></td><td style="font-family:monospace; color:var(--secondary); max-width:260px; overflow:hidden; text-overflow:ellipsis;">${f.url}</td><td><button class="btn btn-danger btn-sm" onclick="window.deleteFile('${f.id}')">Delete</button></td></tr>`).join('') : `<tr><td colspan="4" style="text-align:center; color:#64748b;">No files added yet.</td></tr>`; }
         window.deleteFile = async (id) => { await deleteDoc(doc(db, "files", id)); showToast('File deleted!', true); };
     </script>
 </body>
