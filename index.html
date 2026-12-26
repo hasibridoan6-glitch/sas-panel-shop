@@ -28,45 +28,31 @@
         /* Intro Splash: MADE BY HASIB */
         #intro-splash {
             display: none; position: fixed; inset: 0; z-index: 5000;
-            background: radial-gradient(circle at center, rgba(124, 108, 255, 0.30), rgba(7, 10, 18, 0.98) 72%);
+            background: radial-gradient(circle at center, rgba(124, 108, 255, 0.32), rgba(7, 10, 18, 0.98) 72%);
             backdrop-filter: blur(16px); justify-content: center; align-items: center; flex-direction: column;
-            opacity: 0; transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
+            opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
         }
         #intro-splash.show { display: flex; opacity: 1; pointer-events: auto; }
         .intro-ring {
             position: absolute; width: min(360px, 78vw); height: min(360px, 78vw); border-radius: 50%;
-            border: 1px solid rgba(0, 229, 223, 0.25);
-            box-shadow: 0 0 60px rgba(124, 108, 255, 0.25), inset 0 0 40px rgba(255, 111, 181, 0.12);
+            border: 1px solid rgba(0, 229, 223, 0.35);
+            box-shadow: 0 0 60px rgba(124, 108, 255, 0.3), inset 0 0 40px rgba(255, 111, 181, 0.15);
             animation: ringSpin 4s linear infinite;
         }
-        .intro-badge {
-            position: relative; font-size: 12px; letter-spacing: 5px; text-transform: uppercase;
-            color: var(--secondary); margin-bottom: 10px; font-weight: 600;
-            animation: badgePulse 1.3s ease-in-out infinite alternate;
-        }
+        .intro-badge { position: relative; font-size: 12px; letter-spacing: 5px; color: var(--secondary); margin-bottom: 10px; font-weight: 700; }
         .intro-title {
             position: relative; font-size: clamp(32px, 7.2vw, 66px); font-weight: 800; letter-spacing: 3px;
             background: linear-gradient(90deg, var(--secondary), #ffffff, var(--accent), var(--primary), var(--secondary));
             background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 12px 28px rgba(124, 108, 255, 0.45));
-            animation: hasibFloat 1.25s ease-in-out infinite alternate, hasibShine 2.2s linear infinite;
+            filter: drop-shadow(0 12px 28px rgba(124, 108, 255, 0.5));
+            animation: hasibFloat 1.2s ease-in-out infinite alternate, hasibShine 2s linear infinite;
             text-align: center; padding: 0 18px;
         }
-        .intro-sub {
-            position: relative; margin-top: 10px; font-size: 12px; letter-spacing: 2px;
-            color: rgba(248, 250, 252, 0.72); animation: subFade 1.5s ease-in-out infinite alternate;
-        }
-        .intro-line {
-            position: relative; width: 190px; height: 3px; margin-top: 16px; border-radius: 999px;
-            background: linear-gradient(90deg, transparent, var(--secondary), var(--accent), transparent);
-            animation: linePulse 1.1s ease-in-out infinite alternate;
-        }
-        @keyframes ringSpin { 0% { transform: rotate(0deg) scale(0.94); } 50% { transform: rotate(180deg) scale(1.04); } 100% { transform: rotate(360deg) scale(0.94); } }
-        @keyframes hasibFloat { 0% { transform: translateY(9px) scale(0.96) skewX(-2deg); } 100% { transform: translateY(-11px) scale(1.05) skewX(2deg); } }
+        .intro-sub { position: relative; margin-top: 10px; font-size: 12px; letter-spacing: 2px; color: rgba(248, 250, 252, 0.8); }
+        .intro-line { position: relative; width: 210px; height: 3px; margin-top: 16px; border-radius: 999px; background: linear-gradient(90deg, transparent, var(--secondary), var(--accent), transparent); }
+        @keyframes ringSpin { 0% { transform: rotate(0deg) scale(0.95); } 50% { transform: rotate(180deg) scale(1.04); } 100% { transform: rotate(360deg) scale(0.95); } }
+        @keyframes hasibFloat { 0% { transform: translateY(8px) scale(0.97); } 100% { transform: translateY(-10px) scale(1.04); } }
         @keyframes hasibShine { 0% { background-position: 0% 50%; } 100% { background-position: 240% 50%; } }
-        @keyframes badgePulse { 0% { opacity: 0.65; letter-spacing: 4px; } 100% { opacity: 1; letter-spacing: 6px; } }
-        @keyframes subFade { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
-        @keyframes linePulse { 0% { width: 95px; opacity: 0.5; } 100% { width: 250px; opacity: 1; } }
 
         #auth-screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
         .auth-box { background: var(--card-bg); border: 1px solid var(--card-border); padding: 34px 28px; border-radius: 24px; width: 100%; max-width: 440px; text-align: center; box-shadow: 0 22px 54px rgba(0,0,0,0.72); }
@@ -156,7 +142,7 @@
     </style>
 </head>
 <body>
-    <canvas id="live-bg-canvas"></canvas>
+    <canvas id="live-bg-canvas" aria-hidden="true"></canvas>
     <div id="toast"></div>
 
     <!-- Intro Splash -->
@@ -225,21 +211,21 @@
     <div id="auth-screen">
         <div class="auth-box">
             <div class="brand-logo"><i class="fa-solid fa-bolt"></i> SAS PANEL SHOP</div>
-            <p class="auth-subtitle" id="auth-subtitle">Login with Gmail/Password or Reseller License Key</p>
+            <p class="auth-subtitle" id="auth-subtitle">Choose ONE login method below</p>
 
             <div class="auth-tabs">
-                <button type="button" class="auth-tab active" id="tab-auth-email" onclick="window.switchAuthTab('email')">Gmail Login</button>
-                <button type="button" class="auth-tab" id="tab-auth-key" onclick="window.switchAuthTab('key')">License Key Login</button>
+                <button type="button" class="auth-tab active" id="tab-auth-email" onclick="window.switchAuthTab('email')">Gmail + Password</button>
+                <button type="button" class="auth-tab" id="tab-auth-key" onclick="window.switchAuthTab('key')">License Key Only</button>
             </div>
 
             <form id="login-form">
                 <div class="input-group"><label>Gmail Address</label><input type="email" id="login-email" placeholder="example@gmail.com" required></div>
                 <div class="input-group"><label>Password</label><input type="password" id="login-password" placeholder="Enter your password" required></div>
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Login with Gmail</button>
             </form>
 
             <form id="key-login-form" style="display:none;">
-                <div class="input-group"><label>Reseller License Key</label><input type="text" id="login-license-key" placeholder="e.g. SAS-RES-123456" required></div>
+                <div class="input-group"><label>Reseller License Key (No Gmail/Pass needed)</label><input type="text" id="login-license-key" placeholder="e.g. SAS-RES-123456" required></div>
                 <button type="submit" class="btn btn-success"><i class="fa-solid fa-key"></i> Login with License Key</button>
             </form>
 
@@ -252,6 +238,7 @@
 
             <div class="google-divider">OR</div>
             <button type="button" id="google-login-btn" class="btn btn-google"><i class="fa-brands fa-google" style="color:#ea4335;"></i> Continue with Google</button>
+            <button type="button" class="btn btn-warning" style="margin-top:10px;" onclick="window.previewIntro()"><i class="fa-solid fa-volume-high"></i> Test V12 Intro & Sound</button>
             <div class="auth-switch"><p id="switch-text">Don't have an account? <span onclick="window.toggleAuthMode()">Sign Up Now</span></p></div>
         </div>
     </div>
@@ -285,6 +272,7 @@
                     <div class="balance-badge">৳ <span id="user-balance">0</span></div>
                     <span id="reseller-expiry-badge" class="status-badge status-pending" style="display:none;"></span>
                     <span id="display-username" style="font-weight:600; font-size:13.5px;">User</span>
+                    <button type="button" class="btn btn-warning btn-sm" onclick="window.previewIntro()"><i class="fa-solid fa-volume-high"></i> Intro</button>
                     <button type="button" class="btn btn-danger btn-sm" onclick="window.logout()">Logout</button>
                 </div>
             </div>
@@ -340,15 +328,15 @@
 
             <section id="section-admin" class="section">
                 <div class="card-panel">
-                    <h3>Create / Update Reseller (Gmail + Password + License Key)</h3>
+                    <h3>Create / Update Reseller (Gmail + Password OR License Key)</h3>
                     <form id="add-reseller-form" class="form-grid">
                         <input type="text" id="res-name" placeholder="Reseller Name" required>
                         <input type="email" id="res-email" placeholder="Reseller Gmail" required>
-                        <input type="text" id="res-password" placeholder="Password (min 6, optional if key only)">
+                        <input type="text" id="res-password" placeholder="Password (optional if key login)">
                         <input type="text" id="res-license-key" placeholder="License Key (blank = auto generate)">
                         <input type="number" id="res-days" placeholder="Days" min="1" value="30" required>
                         <input type="number" id="res-balance" placeholder="Balance (BDT)" min="0" value="0">
-                        <button type="submit" class="btn btn-primary">Save Reseller & Key</button>
+                        <button type="submit" class="btn btn-primary">Save Reseller</button>
                     </form>
                     <table><thead><tr><th>Name</th><th>Gmail</th><th>License Key</th><th>Status</th><th>Expires</th><th>Actions</th></tr></thead><tbody id="admin-resellers-table"></tbody></table>
                 </div>
@@ -400,6 +388,49 @@
         </main>
     </div>
 
+    <!-- Live Dot Constellation Background -->
+    <script>
+        (function initLiveDots() {
+            const canvas = document.getElementById('live-bg-canvas');
+            const ctx = canvas && canvas.getContext('2d');
+            if (!ctx) return;
+            let w = 0, h = 0, dots = [];
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+                w = window.innerWidth; h = window.innerHeight;
+                canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.min(80, Math.max(36, Math.floor((w * h) / 17000)));
+                dots = Array.from({ length: count }, (_, i) => {
+                    const ang = Math.random() * Math.PI * 2, spd = 0.45 + Math.random() * 0.45;
+                    return { x: Math.random() * w, y: Math.random() * h, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: 2.5 + Math.random() * 2.5, cyan: i % 2 === 0 };
+                });
+            }
+            function tick() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.lineWidth = 1.2;
+                for (let i = 0; i < dots.length; i++) {
+                    const a = dots[i]; a.x += a.vx; a.y += a.vy;
+                    if (a.x < 0 || a.x > w) a.vx *= -1;
+                    if (a.y < 0 || a.y > h) a.vy *= -1;
+                    for (let j = i + 1; j < dots.length; j++) {
+                        const b = dots[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+                        if (d2 < 180 * 180) {
+                            const alpha = (1 - Math.sqrt(d2) / 180) * 0.36;
+                            ctx.strokeStyle = a.cyan ? `rgba(0,229,223,${alpha.toFixed(3)})` : `rgba(124,108,255,${alpha.toFixed(3)})`;
+                            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                        }
+                    }
+                    ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                    ctx.fillStyle = a.cyan ? 'rgba(0,229,223,0.9)' : 'rgba(124,108,255,0.88)'; ctx.fill();
+                }
+                requestAnimationFrame(tick);
+            }
+            resize(); tick();
+            window.addEventListener('resize', resize, { passive: true });
+        })();
+    </script>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -441,7 +472,6 @@
         const getKeys = p => Array.isArray(p.keyPool) && p.keyPool.length ? p.keyPool : (p.secret ? [p.secret] : ['DELIVERED-BY-ADMIN']);
         const genLicenseKey = () => 'SAS-RES-' + Math.random().toString(36).substring(2, 8).toUpperCase();
 
-        // V12 Car Ignition + Turbo Rev Sound
         async function unlockAudio() {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return null;
@@ -456,43 +486,45 @@
             return buf;
         }
         async function playPremiumCarSound() {
-            try {
-                const ctx = await unlockAudio(); if (!ctx) return;
-                const now = ctx.currentTime + 0.03;
-                const starter = ctx.createOscillator(), starterGain = ctx.createGain();
-                starter.type = 'triangle'; starter.frequency.setValueAtTime(95, now); starter.frequency.exponentialRampToValueAtTime(210, now + 0.35);
-                starterGain.gain.setValueAtTime(0.001, now); starterGain.gain.exponentialRampToValueAtTime(0.18, now + 0.08); starterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-                starter.connect(starterGain).connect(ctx.destination); starter.start(now); starter.stop(now + 0.45);
+            const ctx = await unlockAudio(); if (!ctx) return;
+            const now = ctx.currentTime + 0.02;
+            const starter = ctx.createOscillator(), starterGain = ctx.createGain();
+            starter.type = 'triangle'; starter.frequency.setValueAtTime(95, now); starter.frequency.exponentialRampToValueAtTime(220, now + 0.35);
+            starterGain.gain.setValueAtTime(0.001, now); starterGain.gain.exponentialRampToValueAtTime(0.22, now + 0.08); starterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            starter.connect(starterGain).connect(ctx.destination); starter.start(now); starter.stop(now + 0.48);
 
-                const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.Q.setValueAtTime(2.6, now + 0.3);
-                filter.frequency.setValueAtTime(160, now + 0.3); filter.frequency.exponentialRampToValueAtTime(1450, now + 2.1); filter.frequency.exponentialRampToValueAtTime(520, now + 3.7);
-                const master = ctx.createGain(); master.gain.setValueAtTime(0.001, now + 0.3); master.gain.exponentialRampToValueAtTime(0.42, now + 1.0); master.gain.exponentialRampToValueAtTime(0.28, now + 2.8); master.gain.exponentialRampToValueAtTime(0.001, now + 3.85);
+            const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.Q.setValueAtTime(2.8, now + 0.25);
+            filter.frequency.setValueAtTime(180, now + 0.25); filter.frequency.exponentialRampToValueAtTime(1550, now + 2.0); filter.frequency.exponentialRampToValueAtTime(500, now + 3.6);
+            const master = ctx.createGain(); master.gain.setValueAtTime(0.001, now + 0.25); master.gain.exponentialRampToValueAtTime(0.45, now + 0.9); master.gain.exponentialRampToValueAtTime(0.001, now + 3.7);
 
-                const v1 = ctx.createOscillator(); v1.type = 'sawtooth'; v1.frequency.setValueAtTime(62, now + 0.32); v1.frequency.exponentialRampToValueAtTime(248, now + 2.25); v1.frequency.exponentialRampToValueAtTime(118, now + 3.8);
-                const v2 = ctx.createOscillator(); v2.type = 'sawtooth'; v2.frequency.setValueAtTime(93, now + 0.32); v2.frequency.exponentialRampToValueAtTime(372, now + 2.25); v2.frequency.exponentialRampToValueAtTime(177, now + 3.8);
-                const sub = ctx.createOscillator(); sub.type = 'sine'; sub.frequency.setValueAtTime(46, now + 0.32); sub.frequency.exponentialRampToValueAtTime(112, now + 2.25); sub.frequency.exponentialRampToValueAtTime(58, now + 3.8);
+            const v1 = ctx.createOscillator(); v1.type = 'sawtooth'; v1.frequency.setValueAtTime(65, now + 0.28); v1.frequency.exponentialRampToValueAtTime(260, now + 2.2); v1.frequency.exponentialRampToValueAtTime(120, now + 3.6);
+            const v2 = ctx.createOscillator(); v2.type = 'sawtooth'; v2.frequency.setValueAtTime(98, now + 0.28); v2.frequency.exponentialRampToValueAtTime(390, now + 2.2); v2.frequency.exponentialRampToValueAtTime(180, now + 3.6);
+            const turbo = ctx.createBufferSource(); turbo.buffer = makeNoiseBuffer(ctx, 1.4);
+            const tGain = ctx.createGain(); tGain.gain.setValueAtTime(0.16, now + 1.2); tGain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
 
-                const turbo = ctx.createBufferSource(); turbo.buffer = makeNoiseBuffer(ctx, 1.5);
-                const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.setValueAtTime(6.5, now + 1.35); bp.frequency.setValueAtTime(1400, now + 1.35); bp.frequency.exponentialRampToValueAtTime(4200, now + 2.35);
-                const tGain = ctx.createGain(); tGain.gain.setValueAtTime(0.001, now + 1.35); tGain.gain.exponentialRampToValueAtTime(0.14, now + 1.85); tGain.gain.exponentialRampToValueAtTime(0.001, now + 2.75);
-
-                v1.connect(filter); v2.connect(filter); sub.connect(filter); filter.connect(master).connect(ctx.destination);
-                turbo.connect(bp).connect(tGain).connect(ctx.destination);
-                v1.start(now + 0.32); v2.start(now + 0.32); sub.start(now + 0.32); turbo.start(now + 1.35);
-                v1.stop(now + 3.9); v2.stop(now + 3.9); sub.stop(now + 3.9); turbo.stop(now + 2.85);
-            } catch (_) {}
+            v1.connect(filter); v2.connect(filter); filter.connect(master).connect(ctx.destination);
+            turbo.connect(tGain).connect(ctx.destination);
+            v1.start(now + 0.28); v2.start(now + 0.28); turbo.start(now + 1.2);
+            v1.stop(now + 3.75); v2.stop(now + 3.75); turbo.stop(now + 2.7);
         }
 
-        function playIntroAndEnter(userDoc) {
+        async function playIntroAndEnter(userDoc) {
             clearTimeout(introTimer);
             const splash = document.getElementById('intro-splash');
             splash.classList.add('show');
-            playPremiumCarSound();
+            await playPremiumCarSound();
             introTimer = setTimeout(() => {
                 splash.classList.remove('show');
-                setTimeout(() => enterApp(userDoc), 350);
-            }, 3900);
+                setTimeout(() => enterApp(userDoc), 320);
+            }, 3600);
         }
+        window.previewIntro = async () => {
+            clearTimeout(introTimer);
+            const splash = document.getElementById('intro-splash');
+            splash.classList.add('show');
+            await playPremiumCarSound();
+            introTimer = setTimeout(() => splash.classList.remove('show'), 3600);
+        };
 
         function showToast(msg, err = false) {
             const t = document.getElementById('toast');
@@ -624,25 +656,25 @@
         }
 
         document.getElementById('login-form').addEventListener('submit', async e => {
-            e.preventDefault(); unlockAudio();
+            e.preventDefault(); await unlockAudio();
             const email = document.getElementById('login-email').value.trim().toLowerCase();
             const pass = document.getElementById('login-password').value;
             try {
                 await signInWithEmailAndPassword(auth, email, pass);
                 const snap = await getDoc(doc(db, "users", email));
-                playIntroAndEnter(snap.exists() ? snap.data() : { name: email.split('@')[0], email, role: email === 'admin@saspanel.com' ? 'admin' : 'user', balance: 0 });
+                await playIntroAndEnter(snap.exists() ? snap.data() : { name: email.split('@')[0], email, role: email === 'admin@saspanel.com' ? 'admin' : 'user', balance: 0 });
             } catch (err) { showToast(err.message || 'Login failed!', true); }
         });
 
         document.getElementById('key-login-form').addEventListener('submit', async e => {
-            e.preventDefault(); unlockAudio();
+            e.preventDefault(); await unlockAudio();
             const key = document.getElementById('login-license-key').value.trim().toUpperCase();
             try {
                 const snap = await getDocs(query(collection(db, "users"), where("licenseKey", "==", key)));
                 if (snap.empty) return showToast('Invalid License Key!', true);
                 const u = snap.docs[0].data();
                 if (u.role !== 'reseller') return showToast('Not a reseller key!', true);
-                playIntroAndEnter(u);
+                await playIntroAndEnter(u);
             } catch (err) { showToast(err.message || 'Key login error!', true); }
         });
 
@@ -659,7 +691,7 @@
         });
 
         document.getElementById('google-login-btn').addEventListener('click', async () => {
-            unlockAudio();
+            await unlockAudio();
             try {
                 const res = await signInWithPopup(auth, googleProvider);
                 const email = res.user.email.toLowerCase();
@@ -667,7 +699,7 @@
                 const snap = await getDoc(ref);
                 const u = snap.exists() ? snap.data() : { name: res.user.displayName || email.split('@')[0], email, role: 'user', balance: 0 };
                 await setDoc(ref, u, { merge: true });
-                playIntroAndEnter(u);
+                await playIntroAndEnter(u);
             } catch (err) { showToast(err.message, true); }
         });
 
