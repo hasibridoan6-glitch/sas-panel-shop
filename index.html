@@ -9,8 +9,9 @@
     <style>
         :root {
             --bg-dark: #070a12;
-            --card-bg: rgba(18, 25, 42, 0.88);
-            --card-border: rgba(124, 108, 255, 0.24);
+            --card-bg: rgba(14, 20, 35, 0.94);
+            --surface-solid: rgba(10, 15, 28, 0.96);
+            --card-border: rgba(124, 108, 255, 0.30);
             --primary: #7c6cff;
             --primary-glow: rgba(124, 108, 255, 0.45);
             --secondary: #00e5df;
@@ -24,14 +25,25 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body {
-            background:
-                radial-gradient(circle at 12% 10%, rgba(124, 108, 255, 0.16), transparent 36%),
-                radial-gradient(circle at 88% 18%, rgba(0, 229, 223, 0.12), transparent 34%),
-                radial-gradient(circle at 50% 95%, rgba(255, 111, 181, 0.10), transparent 40%),
-                var(--bg-dark);
+            background: var(--bg-dark);
             color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
+        }
+
+        /* Smooth Constellation Dot Background Canvas */
+        #live-bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 12% 14%, rgba(124, 108, 255, 0.14), transparent 38%),
+                radial-gradient(circle at 88% 18%, rgba(0, 229, 223, 0.11), transparent 36%),
+                radial-gradient(circle at 50% 96%, rgba(255, 111, 181, 0.08), transparent 42%),
+                var(--bg-dark);
         }
 
         ::-webkit-scrollbar { width: 8px; }
@@ -41,9 +53,9 @@
         /* 4s Login Intro Splash */
         #intro-splash {
             display: none; position: fixed; inset: 0; z-index: 5000;
-            background: radial-gradient(circle at center, rgba(124, 108, 255, 0.30), rgba(7, 10, 18, 0.96) 72%);
-            backdrop-filter: blur(14px); justify-content: center; align-items: center; flex-direction: column;
-            opacity: 0; transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
+            background: radial-gradient(circle at center, rgba(124, 108, 255, 0.30), rgba(7, 10, 18, 0.98) 72%);
+            backdrop-filter: blur(16px); justify-content: center; align-items: center; flex-direction: column;
+            opacity: 0; transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
         }
         #intro-splash.show { display: flex; opacity: 1; pointer-events: auto; }
         .intro-ring {
@@ -84,10 +96,10 @@
         /* Auth Screen */
         #auth-screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
         .auth-box {
-            background: var(--card-bg); backdrop-filter: blur(18px);
+            background: var(--card-bg); backdrop-filter: blur(20px);
             border: 1px solid var(--card-border); padding: 40px 30px; border-radius: 24px;
             width: 100%; max-width: 425px;
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), 0 0 32px rgba(124, 108, 255, 0.18);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 32px rgba(124, 108, 255, 0.16);
             text-align: center;
         }
         .brand-logo {
@@ -100,18 +112,18 @@
         .input-group { position: relative; margin-bottom: 16px; text-align: left; }
         .input-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
         .input-group input, .input-group select, .input-group textarea {
-            width: 100%; padding: 12px 15px; background: rgba(9, 14, 26, 0.9);
-            border: 1px solid rgba(148, 163, 184, 0.22);
+            width: 100%; padding: 12px 15px; background: var(--surface-solid);
+            border: 1px solid rgba(148, 163, 184, 0.26);
             border-radius: 12px; color: var(--text-main); font-size: 14px; outline: none;
-            transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
-            border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.2);
+            border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.22);
         }
 
         .btn {
             width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: 600;
-            cursor: pointer; transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer; transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             display: inline-flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none;
         }
         .btn:active { transform: scale(0.96); }
@@ -126,12 +138,12 @@
         .btn-warning { background: linear-gradient(135deg, #ffd166, #f4a261); color: #0b0f19; }
         .btn-download { background: linear-gradient(135deg, #00e5df, #0099ff); color: #051310; }
         .btn-copy {
-            background: rgba(0, 229, 223, 0.16); color: var(--secondary);
-            border: 1px solid rgba(0, 229, 223, 0.35); padding: 5px 10px;
+            background: rgba(0, 229, 223, 0.20); color: var(--secondary);
+            border: 1px solid rgba(0, 229, 223, 0.42); padding: 5px 10px;
             border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
             display: inline-flex; align-items: center; gap: 5px;
         }
-        .btn-copy:hover { background: rgba(0, 229, 223, 0.28); }
+        .btn-copy:hover { background: rgba(0, 229, 223, 0.32); }
         .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; border-radius: 9px; }
         .auth-switch { margin-top: 20px; font-size: 13px; color: var(--text-muted); }
         .auth-switch span { color: var(--secondary); cursor: pointer; font-weight: 600; }
@@ -139,11 +151,11 @@
         /* Dashboard Layout */
         #app-screen { display: none; min-height: 100vh; }
         .sidebar {
-            width: 255px; background: var(--card-bg); backdrop-filter: blur(18px);
+            width: 255px; background: var(--card-bg); backdrop-filter: blur(20px);
             border-right: 1px solid var(--card-border);
             position: fixed; top: 0; left: 0; height: 100vh; padding: 22px 18px 120px 18px;
             display: flex; flex-direction: column; z-index: 100;
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .sidebar-header { padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 18px; text-align: center; }
         .nav-links { list-style: none; flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding-right: 2px; }
@@ -152,50 +164,50 @@
         .nav-links a {
             display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-muted);
             text-decoration: none; border-radius: 12px; font-size: 14px; font-weight: 500;
-            transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
+            transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
         }
         .nav-links a:hover, .nav-links a.active {
-            background: linear-gradient(90deg, rgba(124, 108, 255, 0.24), rgba(0, 229, 223, 0.06));
+            background: linear-gradient(90deg, rgba(124, 108, 255, 0.30), rgba(0, 229, 223, 0.10));
             color: white; border-left: 3px solid var(--secondary); transform: translateX(3px);
         }
         .main-content { margin-left: 255px; padding: 25px 25px 125px 25px; min-height: 100vh; }
         .topbar {
             display: flex; justify-content: space-between; align-items: center;
-            background: var(--card-bg); backdrop-filter: blur(16px);
+            background: var(--card-bg); backdrop-filter: blur(20px);
             padding: 15px 25px; border-radius: 18px; margin-bottom: 25px;
             border: 1px solid var(--card-border); flex-wrap: wrap; gap: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
         }
         .user-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .balance-badge {
             background: linear-gradient(135deg, var(--success), var(--secondary)); color: #051310;
             padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
-            display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 18px rgba(0, 229, 223, 0.22);
+            display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 18px rgba(0, 229, 223, 0.24);
         }
         .menu-toggle { display: none; font-size: 22px; cursor: pointer; color: white; }
 
         .section { display: none; }
-        .section.active { display: block; animation: smoothSection 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
-        @keyframes smoothSection { from { opacity: 0; transform: translateY(12px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .section.active { display: block; animation: smoothSection 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes smoothSection { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Dynamic Tabs */
         .panel-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
         .panel-tab-btn {
             flex: 1 1 140px; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--card-border);
             background: var(--card-bg); color: var(--text-muted); font-size: 13px; font-weight: 700;
-            letter-spacing: 0.5px; cursor: pointer; transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            letter-spacing: 0.5px; cursor: pointer; transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
             display: flex; align-items: center; justify-content: center; gap: 8px;
         }
         .panel-tab-btn:hover { color: white; border-color: var(--secondary); transform: translateY(-2px); }
         .panel-tab-btn.active {
             color: #051310; background: linear-gradient(135deg, var(--secondary), var(--primary));
-            border-color: transparent; box-shadow: 0 10px 24px rgba(0, 229, 223, 0.25); transform: translateY(-2px);
+            border-color: transparent; box-shadow: 0 10px 24px rgba(0, 229, 223, 0.26); transform: translateY(-2px);
         }
 
         .platform-filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; margin-bottom: 10px; }
         .platform-tab {
             padding: 9px 18px; border-radius: 12px; border: 1px solid var(--card-border);
-            background: rgba(9, 14, 26, 0.85); color: var(--text-muted); font-size: 13px; font-weight: 700;
+            background: var(--surface-solid); color: var(--text-muted); font-size: 13px; font-weight: 700;
             cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px;
         }
         .platform-tab:hover { color: white; border-color: var(--secondary); }
@@ -204,100 +216,104 @@
         .cat-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
         .cat-manage-chip {
             display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-            font-size: 12px; font-weight: 600; background: rgba(0, 229, 223, 0.12);
-            color: var(--secondary); border: 1px solid rgba(0, 229, 223, 0.3);
+            font-size: 12px; font-weight: 600; background: rgba(0, 229, 223, 0.16);
+            color: var(--secondary); border: 1px solid rgba(0, 229, 223, 0.36);
         }
         .cat-manage-chip button { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 12px; font-weight: 700; padding: 0 2px; }
 
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 25px; }
         .stat-card {
-            background: var(--card-bg); backdrop-filter: blur(14px); padding: 22px; border-radius: 18px;
+            background: var(--card-bg); backdrop-filter: blur(18px); padding: 22px; border-radius: 18px;
             border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between;
-            transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
         }
-        .stat-card:hover { transform: translateY(-4px); border-color: rgba(0, 229, 223, 0.45); }
+        .stat-card:hover { transform: translateY(-4px); border-color: rgba(0, 229, 223, 0.52); }
         .stat-info h3 { font-size: 26px; font-weight: 700; margin-top: 5px; }
         .stat-info p { font-size: 13px; color: var(--text-muted); }
         .stat-icon { font-size: 32px; }
 
         .notice-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
         .notice-item {
-            background: rgba(9, 14, 26, 0.85); border: 1px solid rgba(124, 108, 255, 0.28);
+            background: var(--surface-solid); border: 1px solid rgba(124, 108, 255, 0.34);
             border-left: 4px solid var(--warning); border-radius: 14px; padding: 14px 16px;
         }
-        .notice-item.pinned { border-left-color: var(--secondary); background: rgba(0, 229, 223, 0.08); }
+        .notice-item.pinned { border-left-color: var(--secondary); background: rgba(12, 24, 38, 0.97); }
         .notice-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 11px; color: var(--text-muted); }
 
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
         .product-card, .file-card {
-            background: var(--card-bg); backdrop-filter: blur(14px); border-radius: 18px; padding: 22px;
-            border: 1px solid var(--card-border); transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            background: var(--card-bg); backdrop-filter: blur(18px); border-radius: 18px; padding: 22px;
+            border: 1px solid var(--card-border); transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
         }
-        .product-card:hover, .file-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 16px 34px rgba(124, 108, 255, 0.24); }
+        .product-card:hover, .file-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 18px 36px rgba(124, 108, 255, 0.24); }
         .product-badge {
-            display: inline-block; background: rgba(0, 229, 223, 0.14); color: var(--secondary);
+            display: inline-block; background: rgba(0, 229, 223, 0.18); color: var(--secondary);
             padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
-            margin-bottom: 12px; width: fit-content; border: 1px solid rgba(0, 229, 223, 0.25);
+            margin-bottom: 12px; width: fit-content; border: 1px solid rgba(0, 229, 223, 0.34);
         }
         .platform-badge {
-            display: inline-block; background: rgba(124, 108, 255, 0.18); color: #e2e8f0;
+            display: inline-block; background: rgba(124, 108, 255, 0.24); color: #f1f5f9;
             padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
-            border: 1px solid rgba(124, 108, 255, 0.38);
+            border: 1px solid rgba(124, 108, 255, 0.45);
         }
         .product-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
         .product-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.55; }
         .plan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
         .plan-chip {
             font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 8px;
-            background: rgba(124, 108, 255, 0.16); color: #e2e8f0; border: 1px solid rgba(124, 108, 255, 0.35);
+            background: rgba(124, 108, 255, 0.22); color: #f1f5f9; border: 1px solid rgba(124, 108, 255, 0.42);
         }
         .product-price { font-size: 20px; font-weight: 800; color: var(--warning); margin-bottom: 14px; }
         .file-link-box {
-            background: rgba(9, 14, 26, 0.85); border: 1px solid rgba(148, 163, 184, 0.2);
+            background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.28);
             border-radius: 10px; padding: 9px 11px; font-size: 11px; color: var(--secondary);
             word-break: break-all; margin-bottom: 14px; font-family: monospace;
         }
 
-        .payment-box { background: rgba(124, 108, 255, 0.14); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--primary); }
-        .payment-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; font-weight: 700; color: var(--warning); }
+        .payment-box { background: rgba(124, 108, 255, 0.18); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--primary); }
+        .payment-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; font-weight: 700; color: var(--warning); }
         .payment-row:last-child { border-bottom: none; }
 
-        .card-panel { background: var(--card-bg); backdrop-filter: blur(14px); border-radius: 18px; padding: 25px; border: 1px solid var(--card-border); margin-bottom: 25px; overflow-x: auto; }
+        .card-panel {
+            background: var(--card-bg); backdrop-filter: blur(18px); border-radius: 18px; padding: 25px;
+            border: 1px solid var(--card-border); margin-bottom: 25px; overflow-x: auto;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+        }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; margin-top: 15px; }
         table { width: 100%; border-collapse: collapse; margin-top: 15px; min-width: 640px; }
-        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 13px; }
-        th { color: var(--text-muted); font-weight: 600; background: rgba(0,0,0,0.25); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; }
+        th { color: var(--text-muted); font-weight: 600; background: rgba(5, 9, 18, 0.65); }
 
         .status-badge { padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-        .status-pending { background: rgba(255, 209, 102, 0.18); color: var(--warning); }
-        .status-approved { background: rgba(0, 208, 156, 0.18); color: var(--success); }
-        .status-rejected, .status-expired, .status-locked { background: rgba(255, 77, 109, 0.18); color: var(--danger); }
+        .status-pending { background: rgba(255, 209, 102, 0.22); color: var(--warning); }
+        .status-approved { background: rgba(0, 208, 156, 0.22); color: var(--success); }
+        .status-rejected, .status-expired, .status-locked { background: rgba(255, 77, 109, 0.22); color: var(--danger); }
 
         .support-dock { position: fixed; bottom: 16px; right: 20px; display: flex; flex-direction: row; gap: 10px; z-index: 950; flex-wrap: wrap; }
         .support-btn {
             color: white; padding: 10px 16px; border-radius: 999px; text-decoration: none;
             font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38); transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48); transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .support-btn:hover { transform: translateY(-3px) scale(1.02); }
         .wa-btn { background: linear-gradient(135deg, #25D366, #128C7E); }
         .dc-btn { background: linear-gradient(135deg, #5865F2, #4752C4); }
 
-        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4, 7, 14, 0.78); backdrop-filter: blur(8px); justify-content: center; align-items: center; padding: 20px; z-index: 2000; }
-        .modal-box { background: var(--card-bg); border: 1px solid var(--primary); border-radius: 20px; padding: 25px; width: 100%; max-width: 470px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65); }
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4, 7, 14, 0.86); backdrop-filter: blur(10px); justify-content: center; align-items: center; padding: 20px; z-index: 2000; }
+        .modal-box { background: var(--card-bg); border: 1px solid var(--primary); border-radius: 20px; padding: 25px; width: 100%; max-width: 470px; box-shadow: 0 24px 56px rgba(0, 0, 0, 0.78); }
         .duration-option {
             display: flex; justify-content: space-between; align-items: center;
             padding: 12px 14px; border-radius: 12px; margin-bottom: 10px; cursor: pointer;
-            background: rgba(9, 14, 26, 0.85); border: 1px solid rgba(148, 163, 184, 0.22); transition: 0.2s;
+            background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.28); transition: 0.18s;
         }
-        .duration-option.active, .duration-option:hover { border-color: var(--secondary); background: rgba(0, 229, 223, 0.12); }
+        .duration-option.active, .duration-option:hover { border-color: var(--secondary); background: rgba(0, 229, 223, 0.16); }
 
-        /* Purchase Popup Banner */
         #purchase-popup {
             position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%) translateY(24px);
-            background: linear-gradient(135deg, rgba(18, 25, 42, 0.98), rgba(10, 16, 30, 0.98));
-            border: 1px solid var(--success); box-shadow: 0 18px 45px rgba(0, 208, 156, 0.28);
+            background: var(--surface-solid);
+            border: 1px solid var(--success); box-shadow: 0 18px 45px rgba(0, 208, 156, 0.30);
             border-radius: 16px; padding: 14px 20px; display: none; align-items: center; gap: 12px;
             z-index: 9998; max-width: min(92vw, 440px);
         }
@@ -306,7 +322,7 @@
         #toast {
             position: fixed; bottom: 72px; right: 25px; background: var(--success); color: #051310;
             padding: 12px 24px; border-radius: 12px; font-size: 14px; font-weight: 700;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.45); display: none; z-index: 9999;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.55); display: none; z-index: 9999;
         }
 
         @media (max-width: 768px) {
@@ -319,6 +335,8 @@
     </style>
 </head>
 <body>
+
+    <canvas id="live-bg-canvas" aria-hidden="true"></canvas>
 
     <div id="toast"></div>
 
@@ -487,13 +505,11 @@
                     </div>
                 </div>
 
-                <!-- Separate Card 1: Multiple Notices Stack -->
                 <div class="card-panel" id="dashboard-notice-card">
                     <h3><i class="fa-solid fa-bullhorn" style="color: var(--warning);"></i> Notice Board (Multiple Notices)</h3>
                     <div class="notice-stack" id="dash-notices-list"></div>
                 </div>
 
-                <!-- Separate Card 2: Important Link -->
                 <div class="card-panel" id="dashboard-link-card" style="display: none;">
                     <h3><i class="fa-solid fa-link" style="color: var(--secondary);"></i> Important Link</h3>
                     <p id="dash-link-label" style="color: var(--text-muted); font-size: 13px; margin: 8px 0 12px 0;"></p>
@@ -502,20 +518,19 @@
                     </a>
                 </div>
 
-                <!-- Separate Card 3: Video -->
                 <div class="card-panel" id="dashboard-video-card" style="display: none;">
                     <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-circle-play" style="color: var(--accent);"></i> Tutorial / Promo Video</h3>
                     <div id="dash-video-player" style="border-radius: 14px; overflow: hidden; border: 1px solid var(--card-border); background: #050811;"></div>
                 </div>
             </section>
 
-            <!-- 2. PANEL (DYNAMIC CATEGORIES + PANEL LIST) -->
+            <!-- 2. PANEL -->
             <section id="section-shop" class="section">
                 <div class="panel-tabs" id="panel-tabs-container" role="tablist" aria-label="Panel Categories"></div>
                 <div class="products-grid" id="products-container"></div>
             </section>
 
-            <!-- 2B. FILES (EXE / APK) -->
+            <!-- 2B. FILES -->
             <section id="section-files" class="section">
                 <div class="card-panel" style="margin-bottom: 18px;">
                     <h3><i class="fa-solid fa-file-arrow-down" style="color: var(--secondary);"></i> Panel Files (MediaFire EXE / APK)</h3>
@@ -590,16 +605,16 @@
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Quick Add Panel (Reseller)</h3>
                     <form id="reseller-add-product-form" class="form-grid">
-                        <input type="text" id="res-prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <select id="res-prod-platform" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="res-prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <select id="res-prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                             <option value="PHONE">PHONE</option>
                             <option value="PC">PC</option>
                         </select>
-                        <select id="res-prod-cat" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;"></select>
-                        <input type="number" id="res-prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="text" id="res-prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="text" id="res-prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="text" id="res-prod-secret" placeholder="Key / Login Info" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <select id="res-prod-cat" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></select>
+                        <input type="number" id="res-prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="text" id="res-prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="text" id="res-prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="text" id="res-prod-secret" placeholder="Key / Login Info" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <button type="submit" class="btn btn-primary">Add Panel</button>
                     </form>
                 </div>
@@ -624,15 +639,14 @@
                     </form>
                 </div>
 
-                <!-- Add Multiple Notices (Keeps previous notices saved) -->
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-bullhorn" style="color: var(--warning);"></i> Add Dashboard Notice (আগেরগুলো সেভ থাকবে)</h3>
                     <form id="add-notice-form" class="form-grid">
-                        <input type="text" id="notice-title" placeholder="Notice Title (e.g. Free Panel Giveaway)" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="notice-title" placeholder="Notice Title (e.g. Free Panel Giveaway)" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-muted);">
                             <input type="checkbox" id="notice-pinned"> Pin to Top
                         </label>
-                        <textarea id="notice-body" rows="2" placeholder="Notice / Rules text..." required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;"></textarea>
+                        <textarea id="notice-body" rows="2" placeholder="Notice / Rules text..." required style="grid-column: 1 / -1; padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></textarea>
                         <button type="submit" class="btn btn-warning"><i class="fa-solid fa-plus"></i> Add New Notice</button>
                     </form>
                     <table>
@@ -644,11 +658,11 @@
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-user-shield" style="color: var(--accent);"></i> Reseller Accounts (1-Device Lock & Auto Expiry)</h3>
                     <form id="add-reseller-form" class="form-grid">
-                        <input type="text" id="res-name" placeholder="Reseller Name" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="email" id="res-email" placeholder="Reseller Gmail" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="text" id="res-password" placeholder="Reseller Password" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="number" id="res-days" placeholder="Duration (Days, e.g. 30)" min="1" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="number" id="res-balance" placeholder="Initial Balance (BDT)" min="0" value="0" style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="res-name" placeholder="Reseller Name" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="email" id="res-email" placeholder="Reseller Gmail" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="text" id="res-password" placeholder="Reseller Password" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="number" id="res-days" placeholder="Duration (Days, e.g. 30)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="number" id="res-balance" placeholder="Initial Balance (BDT)" min="0" value="0" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Create Reseller</button>
                     </form>
                     <table>
@@ -660,7 +674,7 @@
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-folder-plus" style="color: var(--secondary);"></i> Manage PANEL Categories (Live in Main Shop)</h3>
                     <form id="add-category-form" class="form-grid">
-                        <input type="text" id="new-cat-name" placeholder="New Category Name (e.g. BYPASS, EMULATOR, VIP)" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="new-cat-name" placeholder="New Category Name (e.g. BYPASS, EMULATOR, VIP)" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <button type="submit" class="btn btn-success"><i class="fa-solid fa-plus"></i> Add Category to PANEL</button>
                     </form>
                     <div class="cat-chip-list" id="admin-categories-list"></div>
@@ -677,16 +691,16 @@
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Add New Panel (Select PHONE or PC)</h3>
                     <form id="add-product-form" class="form-grid">
-                        <input type="text" id="prod-name" placeholder="Panel Name (e.g. SAS ROOT VIP)" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <select id="prod-platform" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="prod-name" placeholder="Panel Name (e.g. SAS ROOT VIP)" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <select id="prod-platform" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                             <option value="PHONE">PHONE</option>
                             <option value="PC">PC</option>
                         </select>
-                        <select id="prod-cat" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;"></select>
-                        <input type="number" id="prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="text" id="prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500 বা শুধু 15)" style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="text" id="prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <input type="text" id="prod-secret" placeholder="Key / Login Info" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <select id="prod-cat" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;"></select>
+                        <input type="number" id="prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="text" id="prod-plans" placeholder="Durations (e.g. 10 Days:500, 30 Days:1500 বা শুধু 15)" style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="text" id="prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <input type="text" id="prod-secret" placeholder="Key / Login Info" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <button type="submit" class="btn btn-primary">Add Panel to Shop</button>
                     </form>
                 </div>
@@ -694,12 +708,12 @@
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-file-circle-plus" style="color: var(--secondary);"></i> Add MediaFire File (EXE / APK)</h3>
                     <form id="add-file-form" class="form-grid">
-                        <input type="text" id="file-name" placeholder="Panel Name (e.g. SAS Bypass PC)" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
-                        <select id="file-type" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="file-name" placeholder="Panel Name (e.g. SAS Bypass PC)" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
+                        <select id="file-type" required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                             <option value="EXE">PC EXE</option>
                             <option value="APK">Android APK</option>
                         </select>
-                        <input type="url" id="file-url" placeholder="https://www.mediafire.com/file/..." required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="url" id="file-url" placeholder="https://www.mediafire.com/file/..." required style="padding: 11px; border-radius: 10px; background: var(--surface-solid); border: 1px solid rgba(148, 163, 184, 0.26); color: white;">
                         <button type="submit" class="btn btn-success">Add File Link</button>
                     </form>
                     <table>
@@ -737,6 +751,111 @@
             </section>
         </main>
     </div>
+
+    <!-- ==================== SMOOTH CONSTELLATION DOT BACKGROUND ==================== -->
+    <script>
+        (function initSmoothConstellationBackground() {
+            const canvas = document.getElementById('live-bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
+            if (!ctx) return;
+
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let width = 0, height = 0, scanY = 0, lastTime = 0, resizeTimer = null;
+            const nodes = [];
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function seedNodes() {
+                nodes.length = 0;
+                const count = Math.min(82, Math.max(36, Math.floor((width * height) / 17000)));
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 0.42 + Math.random() * 0.42;
+                    nodes.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        r: 2.6 + Math.random() * 2.6,
+                        cyan: i % 2 === 0
+                    });
+                }
+            }
+
+            function render(now) {
+                if (now - lastTime < 16) {
+                    if (!reducedMotion) requestAnimationFrame(render);
+                    return;
+                }
+                lastTime = now;
+                ctx.clearRect(0, 0, width, height);
+
+                // Gentle horizontal neon scan beam
+                scanY = (scanY + 1.1) % (height + 160);
+                const grad = ctx.createLinearGradient(0, scanY - 80, 0, scanY + 80);
+                grad.addColorStop(0, 'rgba(0, 229, 223, 0)');
+                grad.addColorStop(0.5, 'rgba(0, 229, 223, 0.06)');
+                grad.addColorStop(1, 'rgba(0, 229, 223, 0)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, scanY - 80, width, 160);
+
+                // Smooth connected dots
+                const maxDist = 185;
+                const maxDistSq = maxDist * maxDist;
+                ctx.lineWidth = 1.25;
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const a = nodes[i];
+                    a.x += a.vx;
+                    a.y += a.vy;
+                    if (a.x < 0) { a.x = 0; a.vx *= -1; }
+                    else if (a.x > width) { a.x = width; a.vx *= -1; }
+                    if (a.y < 0) { a.y = 0; a.vy *= -1; }
+                    else if (a.y > height) { a.y = height; a.vy *= -1; }
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const b = nodes[j];
+                        const dx = a.x - b.x;
+                        const dy = a.y - b.y;
+                        const distSq = dx * dx + dy * dy;
+                        if (distSq < maxDistSq) {
+                            const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.38;
+                            ctx.strokeStyle = a.cyan
+                                ? `rgba(0, 229, 223, ${alpha.toFixed(3)})`
+                                : `rgba(124, 108, 255, ${alpha.toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                    ctx.fillStyle = a.cyan ? 'rgba(0, 229, 223, 0.88)' : 'rgba(124, 108, 255, 0.86)';
+                    ctx.fill();
+                }
+
+                if (!reducedMotion) requestAnimationFrame(render);
+            }
+
+            resize();
+            seedNodes();
+            requestAnimationFrame(render);
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => { resize(); seedNodes(); }, 100);
+            }, { passive: true });
+        })();
+    </script>
 
     <!-- ==================== FIREBASE FIRESTORE & AUTH SDK ==================== -->
     <script type="module">
@@ -906,13 +1025,11 @@
             return buffer;
         }
 
-        // Premium V12 Supercar Ignition + Twin-Turbo Whoosh + Deep Exhaust Roar
         async function playPremiumCarSound() {
             try {
                 const ctx = await unlockAudioContext(); if (!ctx) return;
                 const now = ctx.currentTime + 0.03;
 
-                // 1. Starter & Ignition Catch
                 const starter = ctx.createOscillator();
                 const starterGain = ctx.createGain();
                 starter.type = 'triangle';
@@ -924,7 +1041,6 @@
                 starter.connect(starterGain).connect(ctx.destination);
                 starter.start(now); starter.stop(now + 0.45);
 
-                // 2. Smooth V12 Harmonic Sweep
                 const filter = ctx.createBiquadFilter();
                 filter.type = 'lowpass';
                 filter.Q.setValueAtTime(2.6, now + 0.3);
@@ -953,7 +1069,6 @@
                 sub.frequency.exponentialRampToValueAtTime(112, now + 2.25);
                 sub.frequency.exponentialRampToValueAtTime(58, now + 3.8);
 
-                // 3. Turbo Whoosh
                 const turbo = ctx.createBufferSource(); turbo.buffer = createNoiseBuffer(ctx, 1.5);
                 const bandpass = ctx.createBiquadFilter();
                 bandpass.type = 'bandpass'; bandpass.Q.setValueAtTime(6.5, now + 1.35);
@@ -1458,7 +1573,6 @@
             }
         }
 
-        // Multiple Notices Handlers
         document.getElementById('add-notice-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             await addDoc(collection(db, "notices"), {
