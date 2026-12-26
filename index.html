@@ -151,13 +151,13 @@
         .auth-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 25px; }
         .input-group { position: relative; margin-bottom: 16px; text-align: left; }
         .input-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-        .input-group input, .input-group select {
+        .input-group input, .input-group select, .input-group textarea {
             width: 100%; padding: 12px 15px; background: rgba(9, 14, 26, 0.9);
             border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 12px; color: var(--text-main); font-size: 14px; outline: none;
             transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .input-group input:focus, .input-group select:focus {
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.2);
         }
@@ -362,7 +362,7 @@
         .status-badge { padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; }
         .status-pending { background: rgba(255, 209, 102, 0.18); color: var(--warning); }
         .status-approved { background: rgba(0, 208, 156, 0.18); color: var(--success); }
-        .status-rejected { background: rgba(255, 77, 109, 0.18); color: var(--danger); }
+        .status-rejected, .status-expired, .status-locked { background: rgba(255, 77, 109, 0.18); color: var(--danger); }
 
         .support-dock { position: fixed; bottom: 16px; right: 20px; display: flex; flex-direction: row; gap: 10px; z-index: 950; flex-wrap: wrap; }
         .support-btn {
@@ -510,9 +510,14 @@
                 <li><a onclick="window.showSection('files')" id="nav-files"><i class="fa-solid fa-file-arrow-down"></i> Files (EXE / APK)</a></li>
                 <li><a onclick="window.showSection('add-money')" id="nav-add-money"><i class="fa-solid fa-wallet"></i> Add Money</a></li>
                 <li><a onclick="window.showSection('orders')" id="nav-orders"><i class="fa-solid fa-box-open"></i> My Orders</a></li>
+                <li id="reseller-menu-item" style="display: none;">
+                    <a onclick="window.showSection('reseller')" id="nav-reseller" style="color: var(--secondary);">
+                        <i class="fa-solid fa-user-tie"></i> Reseller Panel
+                    </a>
+                </li>
                 <li id="admin-menu-item" style="display: none;">
                     <a onclick="window.showSection('admin')" id="nav-admin" style="color: var(--accent);">
-                        <i class="fa-solid fa-shield-halved"></i> Admin Panel
+                        <i class="fa-solid fa-shield-halved"></i> Main Admin
                     </a>
                 </li>
                 <li class="nav-logout">
@@ -531,6 +536,7 @@
                 </div>
                 <div class="user-info">
                     <div class="balance-badge"><i class="fa-solid fa-coins"></i> ৳ <span id="user-balance">0</span></div>
+                    <span id="reseller-expiry-badge" class="status-badge status-pending" style="display: none;"></span>
                     <span id="display-username" style="font-weight: 600; font-size: 14px;">User</span>
                     <button type="button" class="btn btn-danger btn-sm" onclick="window.logout()">
                         <i class="fa-solid fa-right-from-bracket"></i> Logout
@@ -554,6 +560,19 @@
                         <i class="fa-solid fa-server stat-icon" style="color: var(--secondary);"></i>
                     </div>
                 </div>
+
+                <div class="card-panel" id="dashboard-notice-card">
+                    <h3><i class="fa-solid fa-bullhorn" style="color: var(--warning);"></i> Notice & Rules</h3>
+                    <div id="dash-notice-text" style="color: var(--text-muted); font-size: 14px; margin-top: 8px; line-height: 1.7; white-space: pre-line;">
+                        ১. পেমেন্ট করার পর সঠিক TrxID দিন।
+                        ২. প্যানেল কি/লগইন শেয়ার করা যাবে না।
+                    </div>
+                    <div id="dash-video-wrap" style="margin-top: 16px; display: none;">
+                        <h4 style="margin-bottom: 10px;"><i class="fa-solid fa-circle-play" style="color: var(--secondary);"></i> Tutorial / Promo Video</h4>
+                        <div id="dash-video-player" style="border-radius: 14px; overflow: hidden; border: 1px solid var(--card-border); background: #050811;"></div>
+                    </div>
+                </div>
+
                 <div class="card-panel">
                     <h3><i class="fa-solid fa-cloud" style="color: var(--secondary);"></i> Live Cloud Sync Active</h3>
                     <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px; line-height: 1.7;">
@@ -635,20 +654,61 @@
                 </div>
             </section>
 
-            <!-- 5. ADMIN PANEL -->
+            <!-- 5. RESELLER PANEL -->
+            <section id="section-reseller" class="section">
+                <div class="card-panel">
+                    <h3><i class="fa-solid fa-user-tie" style="color: var(--secondary);"></i> Reseller Access & Device Lock</h3>
+                    <p id="reseller-status-info" style="color: var(--text-muted); font-size: 13px; margin-top: 8px; line-height: 1.7;"></p>
+                </div>
+                <div class="card-panel">
+                    <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary);"></i> Quick Add Panel (Reseller)</h3>
+                    <form id="reseller-add-product-form" class="form-grid">
+                        <input type="text" id="res-prod-name" placeholder="Panel Name" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <select id="res-prod-cat" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;"></select>
+                        <input type="number" id="res-prod-price" placeholder="Base Price (BDT)" min="1" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="res-prod-plans" placeholder="Durations (e.g. 7 Days:500, 30 Days:1500)" style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="res-prod-desc" placeholder="Short Description" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="res-prod-secret" placeholder="Key / Login Info" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <button type="submit" class="btn btn-primary">Add Panel</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 6. MAIN ADMIN PANEL -->
             <section id="section-admin" class="section">
                 <div class="card-panel">
-                    <h3><i class="fa-solid fa-sliders" style="color: var(--secondary);"></i> Global Shop Settings (Syncs to All Users)</h3>
+                    <h3><i class="fa-solid fa-sliders" style="color: var(--secondary);"></i> Global Shop Settings, Notice & Video</h3>
                     <form id="settings-form" class="form-grid">
                         <div class="input-group" style="margin-bottom:0;"><label>bKash Number</label><input type="text" id="set-bkash" required></div>
                         <div class="input-group" style="margin-bottom:0;"><label>Nagad Number</label><input type="text" id="set-nagad" required></div>
                         <div class="input-group" style="margin-bottom:0;"><label>Rocket Number</label><input type="text" id="set-rocket" required></div>
                         <div class="input-group" style="margin-bottom:0;"><label>WhatsApp Link</label><input type="text" id="set-wa" required></div>
                         <div class="input-group" style="margin-bottom:0;"><label>Discord Invite Link</label><input type="text" id="set-dc" required></div>
+                        <div class="input-group" style="margin-bottom:0;"><label>Video Link (YouTube or .mp4)</label><input type="text" id="set-video" placeholder="https://youtu.be/... or https://.../video.mp4"></div>
+                        <div class="input-group" style="margin-bottom:0; grid-column: 1 / -1;">
+                            <label>Dashboard Notice / Rules</label>
+                            <textarea id="set-notice" rows="3" placeholder="Write rules, notices, or announcements..."></textarea>
+                        </div>
                         <div style="display:flex; align-items:flex-end;">
                             <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Save Global Settings</button>
                         </div>
                     </form>
+                </div>
+
+                <div class="card-panel">
+                    <h3><i class="fa-solid fa-user-shield" style="color: var(--accent);"></i> Reseller Accounts (1-Device Lock & Auto Expiry)</h3>
+                    <form id="add-reseller-form" class="form-grid">
+                        <input type="text" id="res-name" placeholder="Reseller Name" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="email" id="res-email" placeholder="Reseller Gmail" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="text" id="res-password" placeholder="Reseller Password" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="number" id="res-days" placeholder="Duration (Days, e.g. 30)" min="1" required style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <input type="number" id="res-balance" placeholder="Initial Balance (BDT)" min="0" value="0" style="padding: 11px; border-radius: 10px; background: rgba(9, 14, 26, 0.9); border: 1px solid rgba(148, 163, 184, 0.22); color: white;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Create Reseller</button>
+                    </form>
+                    <table>
+                        <thead><tr><th>Name</th><th>Gmail</th><th>Status</th><th>Expires At</th><th>Locked Device</th><th>Actions</th></tr></thead>
+                        <tbody id="admin-resellers-table"></tbody>
+                    </table>
                 </div>
 
                 <div class="card-panel">
@@ -749,18 +809,63 @@
         googleProvider.setCustomParameters({ prompt: "select_account" });
 
         const DEFAULT_CATEGORIES = ['NON ROOT', 'ROOT', 'IOS', 'PC'];
+        const DEVICE_STORAGE_KEY = 'sas_panel_device_id_v1';
 
         let currentUser = null;
         let cachedCategories = [...DEFAULT_CATEGORIES];
         let cachedProducts = [];
         let cachedFiles = [];
-        let cachedSettings = { bkash: "01700-000000", nagad: "01800-000000", rocket: "01900-000000" };
+        let cachedSettings = { bkash: "01700-000000", nagad: "01800-000000", rocket: "01900-000000", notice: "", videoUrl: "" };
         let unsubscribers = [];
         let sfxCtx = null;
         let pendingBuyProduct = null;
         let selectedPlanIndex = 0;
         let activePanelCategory = 'NON ROOT';
         let introTimer = null;
+        let expiryInterval = null;
+
+        function getDeviceId() {
+            let id = localStorage.getItem(DEVICE_STORAGE_KEY);
+            if (!id) {
+                id = 'dev_' + (crypto?.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10)));
+                localStorage.setItem(DEVICE_STORAGE_KEY, id);
+            }
+            return id;
+        }
+
+        function toYouTubeEmbedUrl(url) {
+            if (!url) return "";
+            const shortMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+            if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+            const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+            if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+            if (url.includes("youtube.com/embed/")) return url;
+            return "";
+        }
+
+        function renderDashboardNoticeAndVideo(settingsData = {}) {
+            const noticeEl = document.getElementById("dash-notice-text");
+            const wrapEl = document.getElementById("dash-video-wrap");
+            const playerEl = document.getElementById("dash-video-player");
+            if (!noticeEl || !wrapEl || !playerEl) return;
+
+            if (typeof settingsData.notice === "string" && settingsData.notice.trim()) {
+                noticeEl.textContent = settingsData.notice.trim();
+            }
+
+            const rawVideo = (settingsData.videoUrl || "").trim();
+            const ytEmbed = toYouTubeEmbedUrl(rawVideo);
+            if (ytEmbed) {
+                playerEl.innerHTML = `<iframe src="${ytEmbed}" style="width:100%; aspect-ratio:16/9; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                wrapEl.style.display = "block";
+            } else if (/\.mp4(\?|$)/i.test(rawVideo) && /^https?:\/\//i.test(rawVideo)) {
+                playerEl.innerHTML = `<video src="${rawVideo}" controls playsinline preload="metadata" style="width:100%; max-height:360px; display:block;"></video>`;
+                wrapEl.style.display = "block";
+            } else {
+                playerEl.innerHTML = "";
+                wrapEl.style.display = "none";
+            }
+        }
 
         async function unlockAudioContext() {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -878,7 +983,7 @@
             toast.style.background = isError ? '#ff4d6d' : '#00d09c';
             toast.style.color = isError ? '#ffffff' : '#051310';
             toast.style.display = 'block';
-            setTimeout(() => toast.style.display = 'none', 3200);
+            setTimeout(() => toast.style.display = 'none', 3400);
         }
 
         function normalizeCategory(cat) {
@@ -899,13 +1004,15 @@
 
         function syncCategorySelects(selectedEditValue = null) {
             const optionsHtml = cachedCategories.map(c => `<option value="${c}">${c}</option>`).join('');
-            const addSelect = document.getElementById('prod-cat');
+            ['prod-cat', 'res-prod-cat'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const prev = el.value;
+                    el.innerHTML = optionsHtml;
+                    if (cachedCategories.includes(prev)) el.value = prev;
+                }
+            });
             const editSelect = document.getElementById('edit-prod-cat');
-            if (addSelect) {
-                const prev = addSelect.value;
-                addSelect.innerHTML = optionsHtml;
-                if (cachedCategories.includes(prev)) addSelect.value = prev;
-            }
             if (editSelect) {
                 editSelect.innerHTML = optionsHtml;
                 if (selectedEditValue && cachedCategories.includes(selectedEditValue)) {
@@ -1004,7 +1111,9 @@
                     nagad: "01800-000000",
                     rocket: "01900-000000",
                     whatsapp: "https://wa.me/8801700000000",
-                    discord: "https://discord.gg/saspanel"
+                    discord: "https://discord.gg/saspanel",
+                    notice: "১. পেমেন্ট করার পর সঠিক TrxID দিন।\n২. প্যানেল কি/লগইন শেয়ার করা যাবে না।",
+                    videoUrl: ""
                 });
             }
             for (const cat of DEFAULT_CATEGORIES) {
@@ -1037,13 +1146,16 @@
             cachedSettings = {
                 bkash: s.bkash || "01700-000000",
                 nagad: s.nagad || "01800-000000",
-                rocket: s.rocket || "01900-000000"
+                rocket: s.rocket || "01900-000000",
+                notice: s.notice || "",
+                videoUrl: s.videoUrl || ""
             };
             document.getElementById('display-bkash').textContent = cachedSettings.bkash;
             document.getElementById('display-nagad').textContent = cachedSettings.nagad;
             document.getElementById('display-rocket').textContent = cachedSettings.rocket;
             document.getElementById('support-wa-link').href = s.whatsapp || "https://wa.me/8801700000000";
             document.getElementById('support-dc-link').href = s.discord || "https://discord.gg/saspanel";
+            renderDashboardNoticeAndVideo(cachedSettings);
 
             if (currentUser && currentUser.role === 'admin') {
                 document.getElementById('set-bkash').value = cachedSettings.bkash;
@@ -1051,6 +1163,8 @@
                 document.getElementById('set-rocket').value = cachedSettings.rocket;
                 document.getElementById('set-wa').value = s.whatsapp || "";
                 document.getElementById('set-dc').value = s.discord || "";
+                document.getElementById('set-video').value = cachedSettings.videoUrl;
+                document.getElementById('set-notice').value = cachedSettings.notice;
             }
         });
 
@@ -1066,6 +1180,41 @@
             renderFiles();
             if (currentUser && currentUser.role === 'admin') renderAdminFiles();
         });
+
+        async function validateAndLockReseller(userData, email) {
+            if (userData.role !== 'reseller') return { ok: true, data: userData };
+
+            const now = Date.now();
+            const expiresAt = Number(userData.expiresAt || 0);
+            if (userData.status === 'expired' || (expiresAt > 0 && now >= expiresAt)) {
+                await updateDoc(doc(db, "users", email), { status: 'expired' }).catch(() => {});
+                return { ok: false, reason: 'Reseller duration expired! Login disabled.' };
+            }
+
+            const thisDeviceId = getDeviceId();
+            const lockedDeviceId = userData.lockedDeviceId || '';
+
+            if (!lockedDeviceId) {
+                const updated = {
+                    ...userData,
+                    lockedDeviceId: thisDeviceId,
+                    lockedAt: now,
+                    status: 'active'
+                };
+                await setDoc(doc(db, "users", email), {
+                    lockedDeviceId: thisDeviceId,
+                    lockedAt: now,
+                    status: 'active'
+                }, { merge: true });
+                return { ok: true, data: updated };
+            }
+
+            if (lockedDeviceId !== thisDeviceId) {
+                return { ok: false, reason: 'Login limit reached! Already locked to another device.' };
+            }
+
+            return { ok: true, data: userData };
+        }
 
         async function syncGoogleUserAndLogin(user) {
             if (!user || !user.email) return showToast('Google account email পাওয়া যায়নি!', true);
@@ -1084,21 +1233,29 @@
                 };
                 await setDoc(userRef, newUser, { merge: true });
                 currentUser = newUser;
-            } else {
-                const existing = snap.data();
-                currentUser = {
-                    ...existing,
-                    name: existing.name || user.displayName || email.split("@")[0],
-                    email,
-                    provider: "google",
-                    uid: user.uid
-                };
-                await setDoc(userRef, {
-                    name: currentUser.name,
-                    provider: "google",
-                    uid: user.uid
-                }, { merge: true });
+                playLoginIntro(email);
+                return;
             }
+
+            const existing = snap.data();
+            const check = await validateAndLockReseller(existing, email);
+            if (!check.ok) {
+                try { await signOut(auth); } catch (_) {}
+                return showToast(check.reason, true);
+            }
+
+            currentUser = {
+                ...check.data,
+                name: check.data.name || user.displayName || email.split("@")[0],
+                email,
+                provider: "google",
+                uid: user.uid
+            };
+            await setDoc(userRef, {
+                name: currentUser.name,
+                provider: "google",
+                uid: user.uid
+            }, { merge: true });
             playLoginIntro(email);
         }
 
@@ -1156,7 +1313,8 @@
                 files: 'Files (EXE / APK)',
                 'add-money': 'Add Money',
                 orders: 'My Orders',
-                admin: 'Admin Control Panel'
+                reseller: 'Reseller Panel',
+                admin: 'Main Admin Panel'
             };
             document.getElementById('page-title').textContent = titles[sectionId];
             document.getElementById('sidebar').classList.remove('open');
@@ -1198,36 +1356,84 @@
             if (!snap.exists() || snap.data().password !== password) {
                 return showToast('Wrong Gmail or Password!', true);
             }
-            currentUser = snap.data();
+
+            const userData = snap.data();
+            const check = await validateAndLockReseller(userData, email);
+            if (!check.ok) {
+                return showToast(check.reason, true);
+            }
+
+            currentUser = check.data;
             playLoginIntro(email);
         });
 
-        window.logout = async () => {
+        async function forceAutoLogout(reasonMsg) {
+            showToast(reasonMsg, true);
+            await window.logout(true);
+        }
+
+        window.logout = async (silentToast = false) => {
             clearTimeout(introTimer);
+            clearInterval(expiryInterval);
+            expiryInterval = null;
             document.getElementById('intro-splash').classList.remove('show');
             unsubscribers.forEach(unsub => unsub());
             unsubscribers = [];
             currentUser = null;
+            document.getElementById('reseller-expiry-badge').style.display = 'none';
             try { await signOut(auth); } catch (_) {}
             document.getElementById('login-form').reset();
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('app-screen').style.display = 'none';
             document.getElementById('auth-screen').style.display = 'flex';
-            showToast('Logged out successfully!');
+            if (!silentToast) showToast('Logged out successfully!');
         };
 
         function finishLogin(email) {
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('app-screen').style.display = 'block';
-            document.getElementById('admin-menu-item').style.display = currentUser.role === 'admin' ? 'block' : 'none';
-            document.getElementById('role-label').textContent = currentUser.role === 'admin' ? 'Administrator' : 'Customer Panel';
+            const isAdmin = currentUser.role === 'admin';
+            const isReseller = currentUser.role === 'reseller';
+            document.getElementById('admin-menu-item').style.display = isAdmin ? 'block' : 'none';
+            document.getElementById('reseller-menu-item').style.display = isReseller ? 'block' : 'none';
+            document.getElementById('role-label').textContent = isAdmin ? 'Main Administrator' : (isReseller ? 'Reseller Panel' : 'Customer Panel');
             renderPanelTabs();
             syncCategorySelects();
             window.showSection('shop');
 
-            unsubscribers.push(onSnapshot(doc(db, "users", email), (snap) => {
+            clearInterval(expiryInterval);
+            if (isReseller) {
+                expiryInterval = setInterval(async () => {
+                    if (!currentUser || currentUser.role !== 'reseller') return;
+                    const exp = Number(currentUser.expiresAt || 0);
+                    if (currentUser.status === 'expired' || (exp > 0 && Date.now() >= exp)) {
+                        await updateDoc(doc(db, "users", email), { status: 'expired' }).catch(() => {});
+                        await forceAutoLogout('Reseller duration expired! Auto logged out.');
+                    }
+                }, 5000);
+            }
+
+            unsubscribers.push(onSnapshot(doc(db, "users", email), async (snap) => {
                 if (!snap.exists()) return;
-                currentUser = snap.data();
+                const latest = snap.data();
+                if (latest.role === 'reseller') {
+                    const exp = Number(latest.expiresAt || 0);
+                    if (latest.status === 'expired' || (exp > 0 && Date.now() >= exp)) {
+                        await forceAutoLogout('Reseller duration expired! Auto logged out.');
+                        return;
+                    }
+                    if (latest.lockedDeviceId && latest.lockedDeviceId !== getDeviceId()) {
+                        await forceAutoLogout('Login limit reached! Logged out from this device.');
+                        return;
+                    }
+                    const badge = document.getElementById('reseller-expiry-badge');
+                    const remDays = Math.max(0, Math.ceil((exp - Date.now()) / (1000 * 60 * 60 * 24)));
+                    badge.textContent = `Reseller: ${remDays}d left`;
+                    badge.style.display = 'inline-block';
+                    document.getElementById('reseller-status-info').textContent =
+                        `Expires: ${exp ? new Date(exp).toLocaleString() : 'N/A'} | Locked Device ID: ${latest.lockedDeviceId || 'Will lock on first login'}`;
+                }
+                currentUser = latest;
                 document.getElementById('display-username').textContent = currentUser.name;
                 document.getElementById('user-balance').textContent = currentUser.balance;
                 document.getElementById('stat-balance').textContent = currentUser.balance;
@@ -1257,7 +1463,7 @@
                 `).join('') : `<tr><td colspan="4" style="text-align:center; color:#64748b;">No orders yet.</td></tr>`;
             }));
 
-            if (currentUser.role === 'admin') {
+            if (isAdmin) {
                 unsubscribers.push(onSnapshot(collection(db, "deposits"), (snap) => {
                     const allDeps = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     document.getElementById('admin-deposits-table').innerHTML = allDeps.length ? allDeps.map(d => `
@@ -1275,14 +1481,36 @@
                 }));
 
                 unsubscribers.push(onSnapshot(collection(db, "users"), (snap) => {
-                    const users = snap.docs.map(d => d.data());
-                    document.getElementById('admin-users-table').innerHTML = users.map(u => `
+                    const allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    document.getElementById('admin-users-table').innerHTML = allUsers.map(u => `
                         <tr>
                             <td>${u.name}</td><td>${u.email}</td>
-                            <td><span class="status-badge ${u.role === 'admin' ? 'status-approved' : 'status-pending'}">${u.role.toUpperCase()}</span></td>
-                            <td>৳ ${u.balance}</td>
+                            <td><span class="status-badge ${u.role === 'admin' ? 'status-approved' : 'status-pending'}">${(u.role || 'user').toUpperCase()}</span></td>
+                            <td>৳ ${u.balance || 0}</td>
                         </tr>
                     `).join('');
+
+                    const resellers = allUsers.filter(u => u.role === 'reseller');
+                    document.getElementById('admin-resellers-table').innerHTML = resellers.length ? resellers.map(r => {
+                        const exp = Number(r.expiresAt || 0);
+                        const isExpired = r.status === 'expired' || (exp > 0 && Date.now() >= exp);
+                        const statusText = isExpired ? 'EXPIRED' : 'ACTIVE';
+                        const badgeClass = isExpired ? 'status-expired' : 'status-approved';
+                        return `
+                            <tr>
+                                <td><b>${r.name}</b></td>
+                                <td>${r.email}</td>
+                                <td><span class="status-badge ${badgeClass}">${statusText}</span></td>
+                                <td>${exp ? new Date(exp).toLocaleDateString() : '-'}</td>
+                                <td style="font-family:monospace; color:var(--secondary);">${r.lockedDeviceId ? r.lockedDeviceId.slice(0, 14) + '...' : 'Not locked yet'}</td>
+                                <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                                    <button class="btn btn-warning btn-sm" onclick="window.extendResellerDays('${r.email}', 7)">+7d</button>
+                                    <button class="btn btn-success btn-sm" onclick="window.extendResellerDays('${r.email}', 30)">+30d</button>
+                                    <button class="btn btn-danger btn-sm" onclick="window.revokeReseller('${r.email}')">Revoke</button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('') : `<tr><td colspan="6" style="text-align:center; color:#64748b;">No resellers created yet.</td></tr>`;
                 }));
 
                 renderAdminCategories();
@@ -1290,6 +1518,68 @@
                 renderAdminFiles();
             }
         }
+
+        document.getElementById('add-reseller-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value.trim();
+            const email = document.getElementById('res-email').value.trim().toLowerCase();
+            const password = document.getElementById('res-password').value;
+            const days = Math.max(1, parseInt(document.getElementById('res-days').value, 10) || 30);
+            const balance = Math.max(0, parseInt(document.getElementById('res-balance').value, 10) || 0);
+            const expiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
+
+            await setDoc(doc(db, "users", email), {
+                name,
+                email,
+                password,
+                role: 'reseller',
+                status: 'active',
+                balance,
+                durationDays: days,
+                expiresAt,
+                lockedDeviceId: '',
+                createdAt: Date.now()
+            }, { merge: true });
+
+            e.target.reset();
+            showToast(`Reseller ${email} created for ${days} days (1-device lock ready)!`);
+        });
+
+        window.extendResellerDays = async (email, addDays) => {
+            const ref = doc(db, "users", email);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) return;
+            const base = Math.max(Date.now(), Number(snap.data().expiresAt || 0));
+            const nextExp = base + addDays * 24 * 60 * 60 * 1000;
+            await updateDoc(ref, { expiresAt: nextExp, status: 'active' });
+            showToast(`Extended ${email} by +${addDays} days!`);
+        };
+
+        window.revokeReseller = async (email) => {
+            await updateDoc(doc(db, "users", email), { status: 'expired', expiresAt: Date.now() - 1000 });
+            showToast(`Revoked & expired ${email}!`, true);
+        };
+
+        document.getElementById('reseller-add-product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || currentUser.role !== 'reseller') return showToast('Reseller access required!', true);
+            const basePrice = parseInt(document.getElementById('res-prod-price').value, 10);
+            const rawPlans = document.getElementById('res-prod-plans').value.trim();
+            const plansText = rawPlans || `7 Days:${basePrice}, 15 Days:${basePrice * 2}, 30 Days:${basePrice * 3}`;
+            const category = normalizeCategory(document.getElementById('res-prod-cat').value);
+
+            await addDoc(collection(db, "products"), {
+                name: document.getElementById('res-prod-name').value.trim(),
+                category,
+                price: basePrice,
+                plansText,
+                desc: document.getElementById('res-prod-desc').value.trim(),
+                secret: document.getElementById('res-prod-secret').value.trim(),
+                createdBy: currentUser.email
+            });
+            e.target.reset();
+            showToast('Panel added by reseller!');
+        });
 
         document.getElementById('add-category-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1455,9 +1745,11 @@
                 nagad: document.getElementById('set-nagad').value.trim(),
                 rocket: document.getElementById('set-rocket').value.trim(),
                 whatsapp: document.getElementById('set-wa').value.trim(),
-                discord: document.getElementById('set-dc').value.trim()
-            });
-            showToast('Global settings updated for ALL users!');
+                discord: document.getElementById('set-dc').value.trim(),
+                videoUrl: document.getElementById('set-video').value.trim(),
+                notice: document.getElementById('set-notice').value.trim()
+            }, { merge: true });
+            showToast('Global settings, notice & video updated for ALL users!');
         });
 
         window.handleDepositAction = async (depId, userEmail, amount, action) => {
